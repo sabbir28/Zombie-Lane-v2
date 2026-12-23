@@ -42,7 +42,21 @@ JADX source is decompiled output; unresolved methods and control-flow mistakes a
 
 ## Rebuild and sign a decoded APK
 
-The provided Apktool project can be reassembled independently of `build.py`:
+Use `rebuild.py` (or `rebuild.bat` on Windows) to rebuild `recovered/fixed-apktool` with any enabled overlays in `features/`:
+
+```sh
+python3 rebuild.py
+```
+
+Options:
+- `--clean`: remove `build/` and `output/` before building
+- `--no-features`: build `recovered/fixed-apktool` without `features/` overlays
+- `--no-sign`: produce only the unsigned APK
+- `--out NAME`: custom base filename in `output/`
+
+See [`features/README.md`](../features/README.md) for how to add new features using `features/_template/`.
+
+The provided Apktool project can also be reassembled manually:
 
 ```sh
 java -jar tools/apktool_2.12.1.jar b -p tools/framework \

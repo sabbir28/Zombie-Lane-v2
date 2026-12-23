@@ -1,0 +1,6 @@
+{
+  "name": "Launch Popup",
+  "version": "1.0.0",
+  "description": "Displays maintainer notice on app launch: This application is currently updated and maintained by sabbir28.github.io",
+  "enabled": true
+}

@@ -1,4 +1,6 @@
 
 /output/
+/build/
 __pycache__/
 *.py[cod]
+*.jks

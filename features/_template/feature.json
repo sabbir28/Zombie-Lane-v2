@@ -1,0 +1,6 @@
+{
+  "name": "Feature Template",
+  "version": "1.0.0",
+  "description": "Copy this folder to features/<your-feature-name> and set enabled to true.",
+  "enabled": false
+}

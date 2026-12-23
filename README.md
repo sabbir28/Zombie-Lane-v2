@@ -11,7 +11,7 @@ Both builds target Android 15 (API 35). They include compatibility changes for A
 
 Immersive fullscreen and display-cutout handling are optional. To include them, run `python3 build.py --fullscreen` on Mac/Linux or `build.bat --fullscreen` from a Windows command prompt. Without the flag, the build keeps the original screen behavior.
 
-**No game files are in this repository.** You need your own APK. The kit was tested with the APKPure file `Zombie Lane_1.0.33_Apkpure.apk`, SHA-256 `39b93f6f…0ad6`, and also supports the `Zombie Lane Reboot` 1.0.01 variant. Other copies may work too; if a patch doesn't fit, the script stops safely without building anything.
+This source repository contains the patch toolkit and documentation, not the game's original or decompiled source, APKs, or loose assets. Build outputs are generated locally in the Git-ignored `output/` directory. The kit was tested with the APKPure `Zombie Lane_1.0.33_Apkpure.apk` (SHA-256 `39b93f6f…0ad6`) and also supports the `Zombie Lane Reboot` 1.0.01 variant. Other copies may work; if a patch does not fit, the script stops rather than guessing.
 
 ## How to build
 
@@ -32,7 +32,7 @@ Install Python 3 and Java 11+, download and unzip this kit, put your APK in the 
 
 If something is missing, the window tells you what and how to fix it.
 
-On its first run the script downloads two well-known open-source tools, [Apktool](https://github.com/iBotPeaches/Apktool) 2.10.0 and [uber-apk-signer](https://github.com/patrickfav/uber-apk-signer) 1.3.0, and checks their SHA-256. It also creates `my-signing-key.jks`. **Keep that file.** Later builds signed with it install over the top and keep your save. Both builds share it, so you can switch between fixed and modded without losing progress.
+The script uses pinned [Apktool](https://github.com/iBotPeaches/Apktool) 2.12.1 and [uber-apk-signer](https://github.com/patrickfav/uber-apk-signer) 1.3.0 releases and verifies their SHA-256, downloading a missing tool if needed. It also creates `my-signing-key.jks`. **Keep that file.** Later builds signed with it install over the top and keep your save. Both builds share it, so you can switch between fixed and modded without losing progress.
 
 If the original Zombie Lane is already on your phone, uninstall it first, because Android won't let a differently-signed copy install over it.
 
@@ -68,5 +68,9 @@ Neighbours, gifts, Facebook, in-app purchases and local Wi-Fi multiplayer all ne
 
 ## Licence
 
-The code in this repository is MIT licensed (see `LICENSE`). Zombie Lane itself belongs to its rights holders. This kit includes none of it.
+The repository-authored kit code is MIT licensed (see `LICENSE`). Zombie Lane code and assets in any APK you supply or build remain the property of their respective rights holders; this license does not apply to those materials.
+
+## APK reconstruction notes
+
+The fixed APK analyzed for these notes is not tracked in this repository; its hash and findings are recorded in [`docs/`](docs/APK_ANALYSIS.md). It was already patched and cannot be passed to `build.py` as if it were the unmodified input. Decompiled game code and extracted assets remain local-only under the ignored `recovered/` directory and are not included for public contribution. The inspection, recovery limits, asset inventory, architecture, and reproducible commands are documented in [`docs/`](docs/README.md).
 # Zombie-Lane-v2

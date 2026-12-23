@@ -1,0 +1,44 @@
+.class public abstract Lcom/flurry/org/codehaus/jackson/map/jsontype/impl/TypeSerializerBase;
+.super Lcom/flurry/org/codehaus/jackson/map/TypeSerializer;
+.source "TypeSerializerBase.java"
+
+
+# instance fields
+.field protected final _idResolver:Lcom/flurry/org/codehaus/jackson/map/jsontype/TypeIdResolver;
+
+.field protected final _property:Lcom/flurry/org/codehaus/jackson/map/BeanProperty;
+
+
+# direct methods
+.method protected constructor <init>(Lcom/flurry/org/codehaus/jackson/map/jsontype/TypeIdResolver;Lcom/flurry/org/codehaus/jackson/map/BeanProperty;)V
+    .locals 0
+
+    invoke-direct {p0}, Lcom/flurry/org/codehaus/jackson/map/TypeSerializer;-><init>()V
+
+    iput-object p1, p0, Lcom/flurry/org/codehaus/jackson/map/jsontype/impl/TypeSerializerBase;->_idResolver:Lcom/flurry/org/codehaus/jackson/map/jsontype/TypeIdResolver;
+
+    iput-object p2, p0, Lcom/flurry/org/codehaus/jackson/map/jsontype/impl/TypeSerializerBase;->_property:Lcom/flurry/org/codehaus/jackson/map/BeanProperty;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public getPropertyName()Ljava/lang/String;
+    .locals 1
+
+    const/4 v0, 0x0
+
+    return-object v0
+.end method
+
+.method public getTypeIdResolver()Lcom/flurry/org/codehaus/jackson/map/jsontype/TypeIdResolver;
+    .locals 1
+
+    iget-object v0, p0, Lcom/flurry/org/codehaus/jackson/map/jsontype/impl/TypeSerializerBase;->_idResolver:Lcom/flurry/org/codehaus/jackson/map/jsontype/TypeIdResolver;
+
+    return-object v0
+.end method
+
+.method public abstract getTypeInclusion()Lcom/flurry/org/codehaus/jackson/annotate/JsonTypeInfo$As;
+.end method

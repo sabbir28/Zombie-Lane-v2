@@ -1,0 +1,472 @@
+.class final Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;
+.super Ljava/lang/Object;
+.source "POJOPropertyBuilder.java"
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x1a
+    name = "Node"
+.end annotation
+
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "<T:",
+        "Ljava/lang/Object;",
+        ">",
+        "Ljava/lang/Object;"
+    }
+.end annotation
+
+
+# instance fields
+.field public final explicitName:Ljava/lang/String;
+
+.field public final isMarkedIgnored:Z
+
+.field public final isVisible:Z
+
+.field public final next:Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node",
+            "<TT;>;"
+        }
+    .end annotation
+.end field
+
+.field public final value:Ljava/lang/Object;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "TT;"
+        }
+    .end annotation
+.end field
+
+
+# direct methods
+.method public constructor <init>(Ljava/lang/Object;Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;Ljava/lang/String;ZZ)V
+    .locals 2
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(TT;",
+            "Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node",
+            "<TT;>;",
+            "Ljava/lang/String;",
+            "ZZ)V"
+        }
+    .end annotation
+
+    const/4 v0, 0x0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;->value:Ljava/lang/Object;
+
+    iput-object p2, p0, Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;->next:Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;
+
+    if-nez p3, :cond_0
+
+    iput-object v0, p0, Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;->explicitName:Ljava/lang/String;
+
+    :goto_0
+    iput-boolean p4, p0, Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;->isVisible:Z
+
+    iput-boolean p5, p0, Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;->isMarkedIgnored:Z
+
+    return-void
+
+    :cond_0
+    invoke-virtual {p3}, Ljava/lang/String;->length()I
+
+    move-result v1
+
+    if-nez v1, :cond_1
+
+    move-object p3, v0
+
+    :cond_1
+    iput-object p3, p0, Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;->explicitName:Ljava/lang/String;
+
+    goto :goto_0
+.end method
+
+.method static synthetic access$000(Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;)Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;
+    .locals 1
+
+    invoke-direct {p0, p1}, Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;->append(Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;)Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method private append(Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;)Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;
+    .locals 1
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node",
+            "<TT;>;)",
+            "Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node",
+            "<TT;>;"
+        }
+    .end annotation
+
+    iget-object v0, p0, Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;->next:Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;
+
+    if-nez v0, :cond_0
+
+    invoke-virtual {p0, p1}, Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;->withNext(Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;)Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;
+
+    move-result-object v0
+
+    :goto_0
+    return-object v0
+
+    :cond_0
+    iget-object v0, p0, Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;->next:Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;
+
+    invoke-direct {v0, p1}, Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;->append(Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;)Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;
+
+    move-result-object v0
+
+    invoke-virtual {p0, v0}, Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;->withNext(Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;)Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;
+
+    move-result-object v0
+
+    goto :goto_0
+.end method
+
+
+# virtual methods
+.method public toString()Ljava/lang/String;
+    .locals 3
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    iget-object v2, p0, Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;->value:Ljava/lang/Object;
+
+    invoke-virtual {v2}, Ljava/lang/Object;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    const-string v2, "[visible="
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    iget-boolean v2, p0, Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;->isVisible:Z
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    const-string v2, "]"
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    iget-object v1, p0, Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;->next:Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;
+
+    if-eqz v1, :cond_0
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    const-string v2, ", "
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    iget-object v2, p0, Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;->next:Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;
+
+    invoke-virtual {v2}, Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    :cond_0
+    return-object v0
+.end method
+
+.method public trimByVisibility()Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;
+    .locals 4
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()",
+            "Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node",
+            "<TT;>;"
+        }
+    .end annotation
+
+    const/4 v3, 0x0
+
+    iget-object v1, p0, Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;->next:Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;
+
+    if-nez v1, :cond_1
+
+    move-object v0, p0
+
+    :cond_0
+    :goto_0
+    return-object v0
+
+    :cond_1
+    iget-object v1, p0, Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;->next:Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;
+
+    invoke-virtual {v1}, Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;->trimByVisibility()Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;
+
+    move-result-object v0
+
+    iget-object v1, p0, Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;->explicitName:Ljava/lang/String;
+
+    if-eqz v1, :cond_3
+
+    iget-object v1, v0, Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;->explicitName:Ljava/lang/String;
+
+    if-nez v1, :cond_2
+
+    invoke-virtual {p0, v3}, Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;->withNext(Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;)Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;
+
+    move-result-object v0
+
+    goto :goto_0
+
+    :cond_2
+    invoke-virtual {p0, v0}, Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;->withNext(Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;)Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;
+
+    move-result-object v0
+
+    goto :goto_0
+
+    :cond_3
+    iget-object v1, v0, Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;->explicitName:Ljava/lang/String;
+
+    if-nez v1, :cond_0
+
+    iget-boolean v1, p0, Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;->isVisible:Z
+
+    iget-boolean v2, v0, Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;->isVisible:Z
+
+    if-ne v1, v2, :cond_4
+
+    invoke-virtual {p0, v0}, Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;->withNext(Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;)Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;
+
+    move-result-object v0
+
+    goto :goto_0
+
+    :cond_4
+    iget-boolean v1, p0, Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;->isVisible:Z
+
+    if-eqz v1, :cond_0
+
+    invoke-virtual {p0, v3}, Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;->withNext(Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;)Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;
+
+    move-result-object v0
+
+    goto :goto_0
+.end method
+
+.method public withNext(Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;)Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;
+    .locals 6
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node",
+            "<TT;>;)",
+            "Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node",
+            "<TT;>;"
+        }
+    .end annotation
+
+    iget-object v0, p0, Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;->next:Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;
+
+    if-ne p1, v0, :cond_0
+
+    :goto_0
+    return-object p0
+
+    :cond_0
+    new-instance v0, Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;
+
+    iget-object v1, p0, Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;->value:Ljava/lang/Object;
+
+    iget-object v3, p0, Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;->explicitName:Ljava/lang/String;
+
+    iget-boolean v4, p0, Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;->isVisible:Z
+
+    iget-boolean v5, p0, Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;->isMarkedIgnored:Z
+
+    move-object v2, p1
+
+    invoke-direct/range {v0 .. v5}, Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;-><init>(Ljava/lang/Object;Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;Ljava/lang/String;ZZ)V
+
+    move-object p0, v0
+
+    goto :goto_0
+.end method
+
+.method public withValue(Ljava/lang/Object;)Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;
+    .locals 6
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(TT;)",
+            "Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node",
+            "<TT;>;"
+        }
+    .end annotation
+
+    iget-object v0, p0, Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;->value:Ljava/lang/Object;
+
+    if-ne p1, v0, :cond_0
+
+    :goto_0
+    return-object p0
+
+    :cond_0
+    new-instance v0, Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;
+
+    iget-object v2, p0, Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;->next:Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;
+
+    iget-object v3, p0, Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;->explicitName:Ljava/lang/String;
+
+    iget-boolean v4, p0, Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;->isVisible:Z
+
+    iget-boolean v5, p0, Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;->isMarkedIgnored:Z
+
+    move-object v1, p1
+
+    invoke-direct/range {v0 .. v5}, Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;-><init>(Ljava/lang/Object;Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;Ljava/lang/String;ZZ)V
+
+    move-object p0, v0
+
+    goto :goto_0
+.end method
+
+.method public withoutIgnored()Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;
+    .locals 2
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()",
+            "Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node",
+            "<TT;>;"
+        }
+    .end annotation
+
+    iget-boolean v1, p0, Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;->isMarkedIgnored:Z
+
+    if-eqz v1, :cond_1
+
+    iget-object v1, p0, Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;->next:Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;
+
+    if-nez v1, :cond_0
+
+    const/4 v1, 0x0
+
+    :goto_0
+    return-object v1
+
+    :cond_0
+    iget-object v1, p0, Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;->next:Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;
+
+    invoke-virtual {v1}, Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;->withoutIgnored()Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;
+
+    move-result-object v1
+
+    goto :goto_0
+
+    :cond_1
+    iget-object v1, p0, Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;->next:Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;
+
+    if-eqz v1, :cond_2
+
+    iget-object v1, p0, Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;->next:Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;
+
+    invoke-virtual {v1}, Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;->withoutIgnored()Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;
+
+    move-result-object v0
+
+    iget-object v1, p0, Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;->next:Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;
+
+    if-eq v0, v1, :cond_2
+
+    invoke-virtual {p0, v0}, Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;->withNext(Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;)Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;
+
+    move-result-object v1
+
+    goto :goto_0
+
+    :cond_2
+    move-object v1, p0
+
+    goto :goto_0
+.end method
+
+.method public withoutNonVisible()Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;
+    .locals 2
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()",
+            "Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node",
+            "<TT;>;"
+        }
+    .end annotation
+
+    iget-object v1, p0, Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;->next:Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;
+
+    if-nez v1, :cond_1
+
+    const/4 v0, 0x0
+
+    :goto_0
+    iget-boolean v1, p0, Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;->isVisible:Z
+
+    if-eqz v1, :cond_0
+
+    invoke-virtual {p0, v0}, Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;->withNext(Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;)Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;
+
+    move-result-object v0
+
+    :cond_0
+    return-object v0
+
+    :cond_1
+    iget-object v1, p0, Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;->next:Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;
+
+    invoke-virtual {v1}, Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;->withoutNonVisible()Lcom/flurry/org/codehaus/jackson/map/introspect/POJOPropertyBuilder$Node;
+
+    move-result-object v0
+
+    goto :goto_0
+.end method

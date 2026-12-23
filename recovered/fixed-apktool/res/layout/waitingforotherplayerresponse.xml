@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:theme="@android:style/Theme.Dialog" android:state_window_focused="false" android:gravity="center" android:orientation="vertical" android:id="@id/LinearLayout01" android:background="#ffffffff" android:layout_width="300.0dip" android:layout_height="240.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:textSize="25.0sp" android:textStyle="bold" android:textColor="#ff655e5e" android:gravity="center" android:layout_gravity="top" android:id="@id/WaitingforotherplayerresponseTextView" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text=" Waiting for response from " />
+    <ProgressBar android:id="@id/progressBar2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20.0dip" android:layout_marginBottom="20.0dip" android:indeterminateDrawable="@drawable/my_progress_indeterminate" android:drawable="@drawable/image_for_rotation" />
+    <Button android:textSize="20.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:layout_gravity="center|bottom" android:id="@id/waitingforotherplayerresponse_canclebutton" android:background="@drawable/android_button" android:layout_width="120.0dip" android:layout_height="wrap_content" android:layout_marginBottom="20.0dip" android:text="Cancel" />
+</LinearLayout>

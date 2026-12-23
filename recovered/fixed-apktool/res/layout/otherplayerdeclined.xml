@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:theme="@android:style/Theme.Dialog" android:state_window_focused="false" android:gravity="center" android:orientation="vertical" android:id="@id/LinearLayout01" android:background="#ffffffff" android:layout_width="300.0dip" android:layout_height="240.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:textSize="25.0sp" android:textStyle="bold" android:textColor="#ff655e5e" android:gravity="center" android:layout_gravity="top" android:id="@id/OtherPlayerDeclinedTextView" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="10.0dip" android:text="has declined your request" android:layout_alignParentTop="true" />
+    <Button android:textSize="20.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:id="@id/OtherPlayerDeclined_Okbutton" android:background="@drawable/android_button" android:layout_width="120.0dip" android:layout_height="wrap_content" android:layout_marginBottom="20.0dip" android:text="Ok" android:layout_alignParentBottom="true" android:layout_centerInParent="true" />
+</RelativeLayout>

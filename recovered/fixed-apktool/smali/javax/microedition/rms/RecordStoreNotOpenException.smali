@@ -1,0 +1,12 @@
+.class public Ljavax/microedition/rms/RecordStoreNotOpenException;
+.super Ljavax/microedition/rms/RecordStoreException;
+
+
+# direct methods
+.method public constructor <init>(Ljava/lang/String;)V
+    .locals 0
+
+    invoke-direct {p0, p1}, Ljavax/microedition/rms/RecordStoreException;-><init>(Ljava/lang/String;)V
+
+    return-void
+.end method

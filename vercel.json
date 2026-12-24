@@ -1,8 +1,8 @@
 {
   "version": 2,
   "rewrites": [
-    { "source": "/", "destination": "/backend/api/index" },
-    { "source": "/auth/login", "destination": "/backend/api/auth/login" },
-    { "source": "/save", "destination": "/backend/api/save" }
+    { "source": "/", "destination": "/api/index" },
+    { "source": "/auth/login", "destination": "/api/auth/login" },
+    { "source": "/save", "destination": "/api/save" }
   ]
 }

@@ -4,7 +4,7 @@
 
 
 # static fields
-.field public static final DEFAULT_BASE_URL:Ljava/lang/String; = "https://api.sabbir28.github.io"
+.field public static final DEFAULT_BASE_URL:Ljava/lang/String; = "https://zombie-lane-v2-backend.vercel.app"
 
 .field public static final PREFS_NAME:Ljava/lang/String; = "online_save_prefs"
 
@@ -31,7 +31,7 @@
 
     const-string v1, "base_url"
 
-    const-string v2, "https://api.sabbir28.github.io"
+    const-string v2, "https://zombie-lane-v2-backend.vercel.app"
 
     invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 

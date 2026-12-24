@@ -1,0 +1,7 @@
+{
+  "version": 2,
+  "rewrites": [
+    { "source": "/auth/login", "destination": "/api/auth/login" },
+    { "source": "/save", "destination": "/api/save" }
+  ]
+}

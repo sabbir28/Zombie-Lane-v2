@@ -151,6 +151,10 @@
 
     iget-object v0, p0, Lcom/dchoc/compat/OnlineSaveManager$4;->val$context:Landroid/content/Context;
 
+    invoke-static {v0}, Lcom/dchoc/compat/OnlineSaveManager;->downloadSave(Landroid/content/Context;)V
+
+    iget-object v0, p0, Lcom/dchoc/compat/OnlineSaveManager$4;->val$context:Landroid/content/Context;
+
     const-string v1, "Login successful!"
 
     invoke-static {v0, v1}, Lcom/dchoc/compat/OnlineSaveManager;->showToast(Landroid/content/Context;Ljava/lang/String;)V

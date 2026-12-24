@@ -1,0 +1,6 @@
+{
+  "name": "Free In-App Purchases",
+  "version": "1.0.0",
+  "description": "Bypasses Play Store billing in BillingService.requestPurchase and immediately fulfills Coins/Cash purchases for free.",
+  "enabled": true
+}

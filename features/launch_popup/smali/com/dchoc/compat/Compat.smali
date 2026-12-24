@@ -343,6 +343,16 @@
 
     move-result-object v0
 
+    const-string v1, "Online Save / Login"
+
+    new-instance v2, Lcom/dchoc/compat/Compat$1;
+
+    invoke-direct {v2, p0}, Lcom/dchoc/compat/Compat$1;-><init>(Landroid/content/Context;)V
+
+    invoke-virtual {v0, v1, v2}, Landroid/app/AlertDialog$Builder;->setNeutralButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+
+    move-result-object v0
+
     invoke-virtual {v0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
 
     move-result-object v0

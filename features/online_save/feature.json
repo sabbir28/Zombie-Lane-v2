@@ -1,0 +1,6 @@
+{
+  "name": "Online Save & Login",
+  "version": "1.0.0",
+  "description": "Adds native Android Login and Cloud Save/Load UI backed by a configurable REST API.",
+  "enabled": true
+}

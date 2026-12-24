@@ -1,0 +1,6 @@
+{
+  "name": "Starter Farming Pack",
+  "version": "1.0.0",
+  "description": "Grants a one-time +500 Cash and full energy starter farming boost when PlayerProfile is initialized.",
+  "enabled": true
+}

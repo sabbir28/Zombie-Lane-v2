@@ -87,7 +87,9 @@
 
     new-instance v0, Landroid/app/AlertDialog$Builder;
 
-    invoke-direct {v0, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
+    const v2, 0x103023a
+
+    invoke-direct {v0, p0, v2}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;I)V
 
     const-string v1, "Online Save & Login"
 
@@ -123,7 +125,9 @@
 
     new-instance v0, Landroid/app/AlertDialog$Builder;
 
-    invoke-direct {v0, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
+    const v2, 0x103023a
+
+    invoke-direct {v0, p0, v2}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;I)V
 
     const-string v2, "Online Save & Login"
 
@@ -155,6 +159,10 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
+    const v1, -0xe5e1e4
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
+
     const/16 v1, 0x20
 
     const/16 v2, 0x10
@@ -169,6 +177,14 @@
 
     invoke-virtual {v1, v2}, Landroid/widget/EditText;->setHint(Ljava/lang/CharSequence;)V
 
+    const/4 v2, -0x1
+
+    invoke-virtual {v1, v2}, Landroid/widget/EditText;->setTextColor(I)V
+
+    const v2, -0x616162
+
+    invoke-virtual {v1, v2}, Landroid/widget/EditText;->setHintTextColor(I)V
+
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     new-instance v2, Landroid/widget/EditText;
@@ -179,6 +195,14 @@
 
     invoke-virtual {v2, v3}, Landroid/widget/EditText;->setHint(Ljava/lang/CharSequence;)V
 
+    const/4 v3, -0x1
+
+    invoke-virtual {v2, v3}, Landroid/widget/EditText;->setTextColor(I)V
+
+    const v3, -0x616162
+
+    invoke-virtual {v2, v3}, Landroid/widget/EditText;->setHintTextColor(I)V
+
     const/16 v3, 0x81
 
     invoke-virtual {v2, v3}, Landroid/widget/EditText;->setInputType(I)V
@@ -187,7 +211,9 @@
 
     new-instance v3, Landroid/app/AlertDialog$Builder;
 
-    invoke-direct {v3, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
+    const v4, 0x103023a
+
+    invoke-direct {v3, p0, v4}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;I)V
 
     const-string v4, "Online Login"
 

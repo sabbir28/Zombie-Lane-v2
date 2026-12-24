@@ -1,8 +1,11 @@
 const { Pool } = require("pg");
 const crypto = require("crypto");
 
+const DEFAULT_DATABASE_URL =
+  "postgresql://default:1I9sgaDrLdlt@ep-steep-sky-a4ok2e01-pooler.us-east-1.aws.neon.tech/verceldb?sslmode=require&channel_binding=require";
+
 const pool = new Pool({
-  connectionString: process.env.DATABASE_URL,
+  connectionString: process.env.DATABASE_URL || DEFAULT_DATABASE_URL,
   ssl: { rejectUnauthorized: false }
 });
 

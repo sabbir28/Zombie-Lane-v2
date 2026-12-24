@@ -107,11 +107,9 @@
 
     const-string v2, "save_data"
 
-    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+    iget-object v3, p0, Lcom/dchoc/compat/OnlineSaveManager$5;->val$context:Landroid/content/Context;
 
-    move-result-wide v4
-
-    invoke-static {v4, v5}, Ljava/lang/String;->valueOf(J)Ljava/lang/String;
+    invoke-static {v3}, Lcom/dchoc/compat/OnlineSaveManager;->packSaveData(Landroid/content/Context;)Ljava/lang/String;
 
     move-result-object v3
 

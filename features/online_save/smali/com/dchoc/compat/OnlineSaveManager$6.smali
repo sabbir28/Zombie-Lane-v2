@@ -93,11 +93,33 @@
 
     invoke-virtual {v0}, Ljava/net/HttpURLConnection;->getResponseCode()I
 
-    move-result v0
+    move-result v1
 
-    const/16 v1, 0xc8
+    const/16 v2, 0xc8
 
-    if-ne v0, v1, :cond_0
+    if-ne v1, v2, :cond_0
+
+    invoke-virtual {v0}, Ljava/net/HttpURLConnection;->getInputStream()Ljava/io/InputStream;
+
+    move-result-object v0
+
+    invoke-static {v0}, Lcom/dchoc/compat/OnlineSaveManager;->readStream(Ljava/io/InputStream;)Ljava/lang/String;
+
+    move-result-object v0
+
+    new-instance v1, Lorg/json/JSONObject;
+
+    invoke-direct {v1, v0}, Lorg/json/JSONObject;-><init>(Ljava/lang/String;)V
+
+    const-string v0, "save_data"
+
+    invoke-virtual {v1, v0}, Lorg/json/JSONObject;->getString(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    iget-object v1, p0, Lcom/dchoc/compat/OnlineSaveManager$6;->val$context:Landroid/content/Context;
+
+    invoke-static {v1, v0}, Lcom/dchoc/compat/OnlineSaveManager;->unpackSaveData(Landroid/content/Context;Ljava/lang/String;)V
 
     iget-object v0, p0, Lcom/dchoc/compat/OnlineSaveManager$6;->val$context:Landroid/content/Context;
 

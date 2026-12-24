@@ -40,6 +40,75 @@
     return-object v0
 .end method
 
+.method public static saveToken(Landroid/content/Context;Ljava/lang/String;)V
+    .locals 2
+
+    const-string v0, "online_save_prefs"
+
+    const/4 v1, 0x0
+
+    invoke-virtual {p0, v0, v1}, Landroid/content/Context;->getSharedPreferences(Ljava/lang/String;I)Landroid/content/SharedPreferences;
+
+    move-result-object v0
+
+    invoke-interface {v0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v0
+
+    const-string v1, "auth_token"
+
+    invoke-interface {v0, v1, p1}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v0
+
+    invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
+
+    return-void
+.end method
+
+.method public static readStream(Ljava/io/InputStream;)Ljava/lang/String;
+    .locals 4
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/io/IOException;
+        }
+    .end annotation
+
+    new-instance v0, Ljava/io/ByteArrayOutputStream;
+
+    invoke-direct {v0}, Ljava/io/ByteArrayOutputStream;-><init>()V
+
+    const/16 v1, 0x400
+
+    new-array v1, v1, [B
+
+    :goto_0
+    invoke-virtual {p0, v1}, Ljava/io/InputStream;->read([B)I
+
+    move-result v2
+
+    const/4 v3, -0x1
+
+    if-eq v2, v3, :cond_0
+
+    const/4 v3, 0x0
+
+    invoke-virtual {v0, v1, v3, v2}, Ljava/io/ByteArrayOutputStream;->write([BII)V
+
+    goto :goto_0
+
+    :cond_0
+    invoke-virtual {p0}, Ljava/io/InputStream;->close()V
+
+    const-string v1, "UTF-8"
+
+    invoke-virtual {v0, v1}, Ljava/io/ByteArrayOutputStream;->toString(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
 .method public static getToken(Landroid/content/Context;)Ljava/lang/String;
     .locals 3
 
@@ -56,6 +125,75 @@
     const-string v2, ""
 
     invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method public static saveToken(Landroid/content/Context;Ljava/lang/String;)V
+    .locals 2
+
+    const-string v0, "online_save_prefs"
+
+    const/4 v1, 0x0
+
+    invoke-virtual {p0, v0, v1}, Landroid/content/Context;->getSharedPreferences(Ljava/lang/String;I)Landroid/content/SharedPreferences;
+
+    move-result-object v0
+
+    invoke-interface {v0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v0
+
+    const-string v1, "auth_token"
+
+    invoke-interface {v0, v1, p1}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v0
+
+    invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
+
+    return-void
+.end method
+
+.method public static readStream(Ljava/io/InputStream;)Ljava/lang/String;
+    .locals 4
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/io/IOException;
+        }
+    .end annotation
+
+    new-instance v0, Ljava/io/ByteArrayOutputStream;
+
+    invoke-direct {v0}, Ljava/io/ByteArrayOutputStream;-><init>()V
+
+    const/16 v1, 0x400
+
+    new-array v1, v1, [B
+
+    :goto_0
+    invoke-virtual {p0, v1}, Ljava/io/InputStream;->read([B)I
+
+    move-result v2
+
+    const/4 v3, -0x1
+
+    if-eq v2, v3, :cond_0
+
+    const/4 v3, 0x0
+
+    invoke-virtual {v0, v1, v3, v2}, Ljava/io/ByteArrayOutputStream;->write([BII)V
+
+    goto :goto_0
+
+    :cond_0
+    invoke-virtual {p0}, Ljava/io/InputStream;->close()V
+
+    const-string v1, "UTF-8"
+
+    invoke-virtual {v0, v1}, Ljava/io/ByteArrayOutputStream;->toString(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
@@ -292,6 +430,16 @@
 
     invoke-static {p0, v0}, Lcom/dchoc/compat/OnlineSaveManager;->showToast(Landroid/content/Context;Ljava/lang/String;)V
 
+    new-instance v0, Ljava/lang/Thread;
+
+    new-instance v1, Lcom/dchoc/compat/OnlineSaveManager$5;
+
+    invoke-direct {v1, p0}, Lcom/dchoc/compat/OnlineSaveManager$5;-><init>(Landroid/content/Context;)V
+
+    invoke-direct {v0, v1}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;)V
+
+    invoke-virtual {v0}, Ljava/lang/Thread;->start()V
+
     return-void
 .end method
 
@@ -318,6 +466,16 @@
     const-string v0, "Downloading save..."
 
     invoke-static {p0, v0}, Lcom/dchoc/compat/OnlineSaveManager;->showToast(Landroid/content/Context;Ljava/lang/String;)V
+
+    new-instance v0, Ljava/lang/Thread;
+
+    new-instance v1, Lcom/dchoc/compat/OnlineSaveManager$6;
+
+    invoke-direct {v1, p0}, Lcom/dchoc/compat/OnlineSaveManager$6;-><init>(Landroid/content/Context;)V
+
+    invoke-direct {v0, v1}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;)V
+
+    invoke-virtual {v0}, Ljava/lang/Thread;->start()V
 
     return-void
 .end method

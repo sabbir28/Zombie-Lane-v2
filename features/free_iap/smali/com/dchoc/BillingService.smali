@@ -447,13 +447,9 @@
 .method public checkBillingSupported()Z
     .locals 1
 
-    new-instance v0, Lcom/dchoc/BillingService$CheckBillingSupported;
+    const/4 v0, 0x1
 
-    invoke-direct {v0, p0}, Lcom/dchoc/BillingService$CheckBillingSupported;-><init>(Lcom/dchoc/BillingService;)V
-
-    invoke-virtual {v0}, Lcom/dchoc/BillingService$CheckBillingSupported;->runRequest()Z
-
-    move-result v0
+    invoke-static {v0}, Lcom/dchoc/ResponseHandler;->checkBillingSupportedResponse(Z)V
 
     return v0
 .end method

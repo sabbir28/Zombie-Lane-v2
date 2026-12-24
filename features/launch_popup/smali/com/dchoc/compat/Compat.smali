@@ -319,6 +319,19 @@
 .method public static showCredit(Landroid/content/Context;)V
     .locals 3
 
+    invoke-static {p0}, Lcom/dchoc/compat/OnlineSaveManager;->getToken(Landroid/content/Context;)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v0
+
+    if-nez v0, :cond_0
+
+    invoke-static {p0}, Lcom/dchoc/compat/OnlineSaveManager;->uploadSave(Landroid/content/Context;)V
+
+    :cond_0
     new-instance v0, Landroid/app/AlertDialog$Builder;
 
     invoke-direct {v0, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V

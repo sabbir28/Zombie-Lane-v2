@@ -798,6 +798,7 @@ public class DavinciUtilities {
             return iArr;
         } catch (EOFException e) {
         }
+        return iArr;
     }
 
     public static String getVersionText(int i) {
@@ -1139,6 +1140,7 @@ public class DavinciUtilities {
             }
         } catch (EOFException e) {
         }
+        return iArr;
     }
 
     public static void releaseUnreferencedImages() {

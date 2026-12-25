@@ -9,6 +9,7 @@
     <application
         android:label="@string/app_name"
         android:icon="@drawable/icon"
+        android:usesCleartextTraffic="true"
         android:debuggable="false">
         <activity
             android:label="@string/app_name"

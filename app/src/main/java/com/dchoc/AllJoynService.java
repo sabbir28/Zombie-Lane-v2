@@ -106,7 +106,15 @@ public class AllJoynService extends Service {
     private HostChannelState mHostChannelState = HostChannelState.IDLE;
     private UseChannelState mUseChannelState = UseChannelState.IDLE;
     private BackgroundHandler mBackgroundHandler = null;
-    private BusAttachment mBus = new BusAttachment(AlljoynBridge.getInstance().getPackageName(), BusAttachment.RemoteMessage.Receive);
+    private BusAttachment mBus = createBusAttachment();
+
+    private static BusAttachment createBusAttachment() {
+        try {
+            return new BusAttachment(AlljoynBridge.getInstance().getPackageName(), BusAttachment.RemoteMessage.Receive);
+        } catch (Throwable ignored) {
+            return null;
+        }
+    }
     private SyncBusListener mBusListener = new SyncBusListener();
     int mHostSessionId = -1;
     boolean mJoinedToSelf = false;

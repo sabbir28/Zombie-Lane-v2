@@ -111,10 +111,8 @@ public class Pathfinder {
                             i3 = i4 + 1;
                         }
                     }
-                    i = i2 + 1;
                 }
             }
-            pathNodeRemoveFromOpen.setClosed(true);
         }
         return false;
     }

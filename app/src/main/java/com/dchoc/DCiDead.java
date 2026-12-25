@@ -2185,9 +2185,9 @@ public class DCiDead extends DChocMIDlet implements ApplicationControl {
     }
 
     public static void initializeLoadingScreen() {
-        smLoadingScreen = new SpriteObject(DavinciUtilities.loadAnimation(ResourceIDs.ANM_SPLASH_SCREEN, true, 0));
+        smLoadingScreen = new SpriteObject(DavinciUtilities.loadAnimation(ResourceIDs.ANM_SPLASH_SCREEN, false, 0));
         if (smResumeScreen == null) {
-            smResumeScreen = new SpriteObject(DavinciUtilities.loadAnimation(ResourceIDs.ANM_SPLASH_SCREEN, true, 0));
+            smResumeScreen = new SpriteObject(DavinciUtilities.loadAnimation(ResourceIDs.ANM_SPLASH_SCREEN, false, 0));
         }
         if (Toolkit.getScreenWidth() == 960) {
             smLoadingScreen.getCurrentAnimationData().setCustomScaleValue(1.13f);
@@ -2198,8 +2198,8 @@ public class DCiDead extends DChocMIDlet implements ApplicationControl {
         } else if (Toolkit.getScreenWidth() == 1794 || Toolkit.getScreenWidth() == 1920) {
             smLoadingScreen.getCurrentAnimationData().setCustomScaleValue(2.0f);
         }
-        smProgressBackground = new SpriteObject(DavinciUtilities.loadAnimation(ResourceIDs.ANM_LIFESTRIP_PROGRESS_BAR, true, 0));
-        smProgressFill = new SpriteObject(DavinciUtilities.loadAnimation(ResourceIDs.ANM_LIFESTRIP_PROGRESS_BAR_FILL, true, 0));
+        smProgressBackground = new SpriteObject(DavinciUtilities.loadAnimation(ResourceIDs.ANM_LIFESTRIP_PROGRESS_BAR, false, 0));
+        smProgressFill = new SpriteObject(DavinciUtilities.loadAnimation(ResourceIDs.ANM_LIFESTRIP_PROGRESS_BAR_FILL, false, 0));
     }
 
     private void initializePaymentManager() {

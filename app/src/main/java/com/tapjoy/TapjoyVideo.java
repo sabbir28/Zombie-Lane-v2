@@ -59,10 +59,10 @@ public class TapjoyVideo {
         new Thread(new Runnable() { // from class: com.tapjoy.TapjoyVideo.3
             @Override // java.lang.Runnable
             public void run() {
-                BufferedInputStream bufferedInputStream;
-                BufferedInputStream bufferedInputStream2;
-                boolean z;
-                boolean z2;
+                BufferedInputStream bufferedInputStream = null;
+                BufferedInputStream bufferedInputStream2 = null;
+                boolean z = false;
+                boolean z2 = false;
                 FileOutputStream fileOutputStream = null;
                 long jCurrentTimeMillis = System.currentTimeMillis();
                 try {
@@ -115,14 +115,11 @@ public class TapjoyVideo {
                             z = true;
                             z2 = false;
                         }
-                    } catch (SocketTimeoutException e3) {
+                    } catch (Exception e3) {
                         bufferedInputStream2 = bufferedInputStream;
-                    } catch (Exception e4) {
                     }
-                } catch (SocketTimeoutException e5) {
+                } catch (Exception e5) {
                     bufferedInputStream2 = null;
-                } catch (Exception e6) {
-                    bufferedInputStream = null;
                 }
                 if (z2) {
                     TapjoyLog.i(TapjoyVideo.TAPJOY_VIDEO, "Network timeout");
@@ -181,6 +178,7 @@ public class TapjoyVideo {
                             TapjoyLog.i(TapjoyVideo.TAPJOY_VIDEO, "created directory at: " + file3.getPath());
                         }
                         file = new File(TapjoyVideo.this.videoCacheDir, strSubstring3);
+                        fileOutputStream2 = null;
                         try {
                             fileOutputStream2 = new FileOutputStream(file);
                             try {
@@ -222,21 +220,15 @@ public class TapjoyVideo {
                                 z2 = true;
                                 fileOutputStream2 = fileOutputStream4;
                             }
-                        } catch (SocketTimeoutException e4) {
-                            e = e4;
+                        } catch (Exception e4) {
                             file2 = file;
                             fileOutputStream = null;
                             bufferedInputStream2 = bufferedInputStream;
-                        } catch (Exception e5) {
-                            e = e5;
                         }
-                    } catch (SocketTimeoutException e6) {
-                        e = e6;
+                    } catch (Exception e6) {
+                        file = null;
                         fileOutputStream = null;
                         bufferedInputStream2 = bufferedInputStream;
-                    } catch (Exception e7) {
-                        file = null;
-                        e = e7;
                     }
                 } catch (SocketTimeoutException e8) {
                     e = e8;

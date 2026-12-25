@@ -2399,12 +2399,20 @@ public class DCiDead extends DChocMIDlet implements ApplicationControl {
     }
 
     public static boolean updateInAppSale(Context context) {
-        SharedPreferences sharedPreferences = context.getSharedPreferences("inappsale", 0);
+        Context ctx = context != null ? context : com.dchoc.toolkit.AndroidAssetLoader.getContext();
+        if (ctx == null) {
+            return false;
+        }
+        SharedPreferences sharedPreferences = ctx.getSharedPreferences("inappsale", 0);
         return (sharedPreferences.getBoolean("inapp_purchased", false) || sharedPreferences.getInt("insale_launch_count", 0) % 2 == 0) ? false : true;
     }
 
     public static boolean updateRateApp(Context context) {
-        SharedPreferences sharedPreferences = context.getSharedPreferences("rateapp", 0);
+        Context ctx = context != null ? context : com.dchoc.toolkit.AndroidAssetLoader.getContext();
+        if (ctx == null) {
+            return false;
+        }
+        SharedPreferences sharedPreferences = ctx.getSharedPreferences("rateapp", 0);
         if (sharedPreferences.getBoolean("dontshowagain", false)) {
             return false;
         }
@@ -2417,7 +2425,11 @@ public class DCiDead extends DChocMIDlet implements ApplicationControl {
     }
 
     public static void updateRemindCounter(Context context) {
-        SharedPreferences sharedPreferences = context.getSharedPreferences("rateapp", 0);
+        Context ctx = context != null ? context : com.dchoc.toolkit.AndroidAssetLoader.getContext();
+        if (ctx == null) {
+            return;
+        }
+        SharedPreferences sharedPreferences = ctx.getSharedPreferences("rateapp", 0);
         if (sharedPreferences.getBoolean("dontshowagain", false)) {
             return;
         }

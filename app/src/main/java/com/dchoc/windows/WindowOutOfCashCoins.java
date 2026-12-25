@@ -117,14 +117,16 @@ public final class WindowOutOfCashCoins extends Window {
         }
         LinkedHashMap linkedHashMap2 = new LinkedHashMap();
         linkedHashMap2.clear();
-        if (mMode == 0) {
-            linkedHashMap2.put(Constants.EventParameter.USER_ACTION, Constants.UserAction.CONFIRMED.getId());
-            linkedHashMap2.put(Constants.EventParameter.PARAM_1, "Level:" + PlayerProfile.getLevel());
-            DCiDead.aMBInstance.trackEvent(CRMEvents.GAME, "Out Of Cash Shown", linkedHashMap2);
-        } else if (mMode == 1) {
-            linkedHashMap2.put(Constants.EventParameter.USER_ACTION, Constants.UserAction.CONFIRMED.getId());
-            linkedHashMap2.put(Constants.EventParameter.PARAM_1, "Level:" + PlayerProfile.getLevel());
-            DCiDead.aMBInstance.trackEvent(CRMEvents.GAME, "Out Of Coins Shown", linkedHashMap2);
+        if (DCiDead.aMBInstance != null) {
+            if (mMode == 0) {
+                linkedHashMap2.put(Constants.EventParameter.USER_ACTION, Constants.UserAction.CONFIRMED.getId());
+                linkedHashMap2.put(Constants.EventParameter.PARAM_1, "Level:" + PlayerProfile.getLevel());
+                DCiDead.aMBInstance.trackEvent(CRMEvents.GAME, "Out Of Cash Shown", linkedHashMap2);
+            } else if (mMode == 1) {
+                linkedHashMap2.put(Constants.EventParameter.USER_ACTION, Constants.UserAction.CONFIRMED.getId());
+                linkedHashMap2.put(Constants.EventParameter.PARAM_1, "Level:" + PlayerProfile.getLevel());
+                DCiDead.aMBInstance.trackEvent(CRMEvents.GAME, "Out Of Coins Shown", linkedHashMap2);
+            }
         }
     }
 }

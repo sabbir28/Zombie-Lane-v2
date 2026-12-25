@@ -56,7 +56,7 @@ public class AndroidAudioManager {
     }
 
     public static void playLoopingmusic(int i) {
-        if (mSoundPoolMap.get(Integer.valueOf(i)) == null) {
+        if (mSoundPoolMap == null || mSoundPoolMap.get(Integer.valueOf(i)) == null) {
             return;
         }
         if (mMediaPlayer == null) {

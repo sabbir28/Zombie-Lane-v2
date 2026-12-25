@@ -8,7 +8,7 @@ android {
 
     defaultConfig {
         applicationId 'com.dchoc'
-        minSdk 9
+        minSdk 14
         //noinspection ExpiringTargetSdkVersion,ExpiredTargetSdkVersion
         targetSdk 34
         versionCode 10340

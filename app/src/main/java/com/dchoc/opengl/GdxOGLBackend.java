@@ -93,6 +93,13 @@ public final class GdxOGLBackend {
         Gdx.gl.glScissor(x, screenH - y - height, Math.max(0, width), Math.max(0, height));
     }
 
+    private static float getAlpha(OGLParameters params) {
+        if (params == null) {
+            return 1.0f;
+        }
+        return ((params.getColorModification() >>> 24) & 255) / 255.0f;
+    }
+
     public static void drawTexture(OGLRegion region, float x, float y, int transform, int anchor, OGLParameters params, float screenScaleX, float screenScaleY) {
         if (!sActive || !sBatchOpen || region == null || region.getTexture() == null) {
             return;
@@ -112,7 +119,7 @@ public final class GdxOGLBackend {
         float pivotX = params != null ? params.getPivotX() : 0.0f;
         float pivotY = params != null ? params.getPivotY() : 0.0f;
         float angleDeg = params != null ? params.getAngle() * 0.005493164f : 0.0f;
-        float alpha = params != null ? params.getAlpha() : 1.0f;
+        float alpha = getAlpha(params);
 
         float drawW = srcW * scaleX * screenScaleX;
         float drawH = srcH * scaleY * screenScaleY;
@@ -165,7 +172,7 @@ public final class GdxOGLBackend {
         float pivotY = params != null ? params.getPivotY() : 0.0f;
         float alpha = ((argbColor >>> 24) & 255) / 255f;
         if (params != null) {
-            alpha *= params.getAlpha();
+            alpha *= getAlpha(params);
         }
         float r = ((argbColor >>> 16) & 255) / 255f;
         float g = ((argbColor >>> 8) & 255) / 255f;
@@ -202,7 +209,7 @@ public final class GdxOGLBackend {
         float angle = (float) Math.toDegrees(Math.atan2(dy, dx));
         float alpha = ((argbColor >>> 24) & 255) / 255f;
         if (params != null) {
-            alpha *= params.getAlpha();
+            alpha *= getAlpha(params);
         }
         float r = ((argbColor >>> 16) & 255) / 255f;
         float g = ((argbColor >>> 8) & 255) / 255f;

@@ -2507,6 +2507,14 @@ public class DCiDead extends DChocMIDlet implements ApplicationControl {
         if (GameEngine.reloading) {
             drawLoadingScreen(GameEngine.getInstance().getLoadingStep());
         }
+        if (GameEngine.getInstance() != null && GameEngine.getInstance().getState() == 2 && !smLoggedFirstDraw) {
+            smLoggedFirstDraw = true;
+            android.util.Log.i("ZombieInit", "doDraw: glReady=" + Toolkit.isGlReady()
+                    + " disableDraw=" + smDisableDrawing
+                    + " mLoading=" + mLoading
+                    + " initPct=" + mInitialFlowLoadingPercentage
+                    + " flowPct=" + (mCurrentFlowProcessor != null ? mCurrentFlowProcessor.getLoadingPercentage() : -99));
+        }
         if (Toolkit.isGlReady() && !smDisableDrawing) {
             OGL.applyDefaults();
             if (mLoading) {

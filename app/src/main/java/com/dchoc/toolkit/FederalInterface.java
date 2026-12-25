@@ -122,7 +122,11 @@ public class FederalInterface {
 
     /* JADX INFO: Access modifiers changed from: private */
     public static void startSessionInFed() {
-        String deviceId = ((TelephonyManager) MIDlet.getMIDletInstance().getSystemService("phone")).getDeviceId();
+        String deviceId = null;
+        try {
+            deviceId = ((TelephonyManager) MIDlet.getMIDletInstance().getSystemService("phone")).getDeviceId();
+        } catch (Exception e) {
+        }
         if (deviceId == null || deviceId.length() == 0) {
             deviceId = DeviceWrapper.getUDID();
         }
@@ -163,7 +167,11 @@ public class FederalInterface {
 
     /* JADX INFO: Access modifiers changed from: private */
     public static void trackPurchase(int i, String str, int i2, String str2, String str3, int i3) {
-        String deviceId = ((TelephonyManager) MIDlet.getMIDletInstance().getSystemService("phone")).getDeviceId();
+        String deviceId = null;
+        try {
+            deviceId = ((TelephonyManager) MIDlet.getMIDletInstance().getSystemService("phone")).getDeviceId();
+        } catch (Exception e) {
+        }
         if (deviceId == null || deviceId.length() == 0) {
             deviceId = DeviceWrapper.getUDID();
         }

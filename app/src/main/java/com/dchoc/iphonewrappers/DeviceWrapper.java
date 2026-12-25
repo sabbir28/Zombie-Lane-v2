@@ -45,8 +45,18 @@ public class DeviceWrapper {
     }
 
     public static String getUDID() {
-        String deviceId = ((TelephonyManager) MIDlet.getMIDletInstance().getSystemService("phone")).getDeviceId();
-        return (deviceId == null || deviceId.length() == 0) ? ((WifiManager) MIDlet.getMIDletInstance().getSystemService("wifi")).getConnectionInfo().getMacAddress() : deviceId;
+        String deviceId = null;
+        try {
+            deviceId = ((TelephonyManager) MIDlet.getMIDletInstance().getSystemService("phone")).getDeviceId();
+        } catch (Exception e) {
+        }
+        if (deviceId == null || deviceId.length() == 0) {
+            try {
+                deviceId = android.provider.Settings.Secure.getString(MIDlet.getMIDletInstance().getContentResolver(), android.provider.Settings.Secure.ANDROID_ID);
+            } catch (Exception e) {
+            }
+        }
+        return (deviceId == null || deviceId.length() == 0) ? "000000000000000" : deviceId;
     }
 
     public static boolean isIOS3() {

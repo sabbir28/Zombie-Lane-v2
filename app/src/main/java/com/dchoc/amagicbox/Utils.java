@@ -98,8 +98,12 @@ public class Utils {
     }
 
     public static String getNumber(Context cont) {
-        TelephonyManager telephonyManager = (TelephonyManager) cont.getSystemService("phone");
-        return telephonyManager.getDeviceId();
+        try {
+            TelephonyManager telephonyManager = (TelephonyManager) cont.getSystemService("phone");
+            return telephonyManager.getDeviceId();
+        } catch (Exception e) {
+            return android.provider.Settings.Secure.getString(cont.getContentResolver(), android.provider.Settings.Secure.ANDROID_ID);
+        }
     }
 
     public static boolean isEmptyOrNull(String obj) {

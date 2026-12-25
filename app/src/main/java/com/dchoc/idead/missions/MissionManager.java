@@ -470,27 +470,20 @@ public class MissionManager {
             Mission mission = (Mission) smMissions.elementAt(i);
             if (mission.getState() == 0 && mission.getRequiredLevel() <= level) {
                 int[] requiredMissions = mission.getRequiredMissions();
+                boolean missingRequirement = false;
                 if (requiredMissions != null) {
-                    int i2 = 0;
-                    while (true) {
-                        if (i2 < requiredMissions.length) {
-                            Mission mission2 = getMission(requiredMissions[i2]);
-                            if (mission2 == null || mission2.getState() != 3) {
-                                if (mission2 == null) {
-                                    Logger.message("MissionManager", "Invalid required mission " + requiredMissions[i2]);
-                                }
-                                z = true;
-                            } else {
-                                i2++;
+                    for (int i2 = 0; i2 < requiredMissions.length; i2++) {
+                        Mission mission2 = getMission(requiredMissions[i2]);
+                        if (mission2 == null || mission2.getState() != 3) {
+                            if (mission2 == null) {
+                                Logger.message("MissionManager", "Invalid required mission " + requiredMissions[i2]);
                             }
-                        } else {
-                            z = false;
+                            missingRequirement = true;
+                            break;
                         }
                     }
-                } else {
-                    z = false;
                 }
-                if (!z) {
+                if (!missingRequirement) {
                     mission.activate();
                     if (mission.getType() == 2292 || mission.getType() == 3008) {
                         HUD.getMissions().addMission(mission);

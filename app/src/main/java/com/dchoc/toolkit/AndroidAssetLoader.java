@@ -18,6 +18,10 @@ public final class AndroidAssetLoader {
         sContext = context != null ? context.getApplicationContext() : null;
     }
 
+    public static Context getContext() {
+        return sContext != null ? sContext : DChocMIDlet.getInstance();
+    }
+
     public static InputStream open(String path) {
         if (path == null) {
             return null;

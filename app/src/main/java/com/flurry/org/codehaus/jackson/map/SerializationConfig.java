@@ -17,7 +17,7 @@ import java.text.DateFormat;
 import java.util.HashMap;
 
 /* JADX INFO: loaded from: classes.dex */
-public class SerializationConfig extends MapperConfig.Impl<Feature, SerializationConfig> {
+public class SerializationConfig extends MapperConfig.Impl<SerializationConfig.Feature, SerializationConfig> {
     protected FilterProvider _filterProvider;
     protected JsonSerialize.Inclusion _serializationInclusion;
     protected Class<?> _serializationView;

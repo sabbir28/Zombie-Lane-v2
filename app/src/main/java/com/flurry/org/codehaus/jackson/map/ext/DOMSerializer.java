@@ -7,7 +7,6 @@ import com.flurry.org.codehaus.jackson.map.ser.std.SerializerBase;
 import java.io.IOException;
 import java.lang.reflect.Type;
 import org.w3c.dom.Node;
-import org.w3c.dom.bootstrap.DOMImplementationRegistry;
 import org.w3c.dom.ls.DOMImplementationLS;
 import org.w3c.dom.ls.LSSerializer;
 
@@ -17,12 +16,7 @@ public class DOMSerializer extends SerializerBase<Node> {
 
     public DOMSerializer() {
         super(Node.class);
-        try {
-            DOMImplementationRegistry registry = DOMImplementationRegistry.newInstance();
-            this._domImpl = (DOMImplementationLS) registry.getDOMImplementation("LS");
-        } catch (Exception e) {
-            throw new IllegalStateException("Could not instantiate DOMImplementationRegistry: " + e.getMessage(), e);
-        }
+        this._domImpl = null;
     }
 
     @Override // com.flurry.org.codehaus.jackson.map.ser.std.SerializerBase, com.flurry.org.codehaus.jackson.map.JsonSerializer

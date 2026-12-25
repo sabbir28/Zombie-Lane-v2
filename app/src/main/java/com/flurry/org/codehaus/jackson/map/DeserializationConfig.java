@@ -21,7 +21,7 @@ import java.text.DateFormat;
 import java.util.HashMap;
 
 /* JADX INFO: loaded from: classes.dex */
-public class DeserializationConfig extends MapperConfig.Impl<Feature, DeserializationConfig> {
+public class DeserializationConfig extends MapperConfig.Impl<DeserializationConfig.Feature, DeserializationConfig> {
     protected final JsonNodeFactory _nodeFactory;
     protected LinkedNode<DeserializationProblemHandler> _problemHandlers;
     protected boolean _sortPropertiesAlphabetically;

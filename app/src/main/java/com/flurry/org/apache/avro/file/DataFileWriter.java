@@ -20,7 +20,7 @@ import java.io.OutputStream;
 import java.io.RandomAccessFile;
 import java.io.UnsupportedEncodingException;
 import java.nio.ByteBuffer;
-import java.rmi.server.UID;
+import java.util.UUID;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.HashMap;
@@ -285,9 +285,9 @@ public class DataFileWriter<D> implements Closeable, Flushable {
     private class BufferedFileOutputStream extends BufferedOutputStream {
         private long position;
 
-        static /* synthetic */ long access$014(BufferedFileOutputStream x0, long x1) {
-            long j = x0.position + x1;
-            x0.position = j;
+        long addPosition(long x1) {
+            long j = this.position + x1;
+            this.position = j;
             return j;
         }
 

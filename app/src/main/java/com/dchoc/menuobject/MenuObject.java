@@ -1742,7 +1742,7 @@ public class MenuObject implements IMenu {
     /* JADX WARN: Code duplicated, block: B:86:0x0165  */
     @Override // com.dchoc.toolkit.IMenu
     public void keyEventOccurred(int i, int i2) {
-        int i3;
+        int i3 = -1;
         if (!this.mNewMenuEventAvailable) {
             switch (i2) {
                 case 0:
@@ -1830,9 +1830,6 @@ public class MenuObject implements IMenu {
                             i3 = 1;
                         }
                     }
-                    break;
-                default:
-                    i3 = -1;
                     break;
             }
         } else {

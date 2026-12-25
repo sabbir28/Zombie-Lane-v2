@@ -70,6 +70,7 @@ public abstract class MIDlet extends Activity {
     @Override // android.app.Activity
     protected void onCreate(Bundle bundle) {
         super.onCreate(bundle);
+        android.os.StrictMode.setThreadPolicy(new android.os.StrictMode.ThreadPolicy.Builder().permitAll().build());
         pids.add(Integer.valueOf(Process.myPid()));
         if (isCreated) {
             if (pids.size() > 1) {

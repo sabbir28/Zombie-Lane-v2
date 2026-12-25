@@ -99,6 +99,9 @@ public class FlowProcessor {
     }
 
     private void activateNextState() {
+        if (this.mNextState < 0 || this.mNextState >= this.mStateGroups.length) {
+            return;
+        }
         byte b = this.mStateGroups[this.mNextState];
         if (b != -1) {
             this.mStateGroupInMemory[b] = true;
@@ -109,15 +112,13 @@ public class FlowProcessor {
         this.mCurrentState = this.mNextState;
         this.mNextState = -1;
         int i2 = this.mStateHistoryPointer;
-        do {
+        while (i2 > 0) {
             i2--;
-            if (i2 >= 0) {
+            if (this.mStateHistory[i2] == this.mCurrentState) {
+                this.mStateHistoryPointer = i2;
+                break;
             }
-            activateState(this.mCurrentState);
-            this.mFlowHandler.switchState(i, this.mCurrentState, this.mCurrentMenu);
-            this.mFlowHandler.logicUpdate(this.mCurrentState, 0);
-        } while (this.mStateHistory[i2] != this.mCurrentState);
-        this.mStateHistoryPointer = i2;
+        }
         activateState(this.mCurrentState);
         this.mFlowHandler.switchState(i, this.mCurrentState, this.mCurrentMenu);
         this.mFlowHandler.logicUpdate(this.mCurrentState, 0);

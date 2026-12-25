@@ -64,20 +64,18 @@ public class OGLTexture {
     }
 
     public static void calculateBufferSize() {
-        smTotalSystemMemory = Runtime.getRuntime().totalMemory();
-        int i = 1048576;
-        int screenWidth = Toolkit.getScreenWidth();
+        smTotalSystemMemory = Runtime.getRuntime().maxMemory();
+        int bufferSize = 1048576;
+        int screenWidth = Gdx.graphics != null ? Gdx.graphics.getWidth() : Toolkit.getScreenWidth();
         smUsePreAllocatedBuffer = true;
-        if (smUsePreAllocatedBuffer) {
-            boolean z = screenWidth > 500;
-            if (smTotalSystemMemory >= 8388608 && z) {
-                i = 2097152;
-            }
-            if (smTotalSystemMemory >= 16777216 && z) {
-                i = 4194304;
-            }
-            smPreAllocatedBufferSize = i;
+        boolean isHighRes = screenWidth > 500;
+        if (smTotalSystemMemory >= 8388608L && isHighRes) {
+            bufferSize = 2097152;
         }
+        if (smTotalSystemMemory >= 16777216L && isHighRes) {
+            bufferSize = 4194304;
+        }
+        smPreAllocatedBufferSize = bufferSize;
     }
 
     private static int createTextureID(GL11 gl11) {

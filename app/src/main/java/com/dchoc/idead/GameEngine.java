@@ -747,10 +747,14 @@ public class GameEngine {
                 ItemManager.init();
                 break;
             case 50:
+                android.util.Log.i("ZombieGdx", "load(50): 50a PlayerProfile.init()");
                 PlayerProfile.init();
+                android.util.Log.i("ZombieGdx", "load(50): 50b CreateNewSessionServlet");
                 this.mCreateNewSessionServlet.init();
                 this.mCreateNewSessionServlet.execute();
+                android.util.Log.i("ZombieGdx", "load(50): 50c mScene.init()");
                 this.mScene.init();
+                android.util.Log.i("ZombieGdx", "load(50): 50d done");
                 break;
             case 60:
                 EventManager.init();

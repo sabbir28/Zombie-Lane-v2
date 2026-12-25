@@ -85,6 +85,20 @@ public class ZombieGdxGame extends ApplicationAdapter {
         engine.touchEventOccurred(pointers, actions);
     }
 
+    private static String getStepDescription(int step) {
+        if (step < 10) return "Tuner & Setup";
+        if (step < 20) return "Social Services";
+        if (step < 30) return "Animations Manager";
+        if (step < 50) return "Items & Collections";
+        if (step < 60) return "Player Profile & Isometric Scene";
+        if (step < 70) return "Events, Spawning & Missions";
+        if (step < 80) return "HUD & Interface";
+        if (step < 85) return "Gamefield Scene Loader";
+        if (step < 90) return "Missions & Payments";
+        if (step < 99) return "Tutorial Flow";
+        return "Starting Game World";
+    }
+
     @Override
     public void render() {
         Gdx.gl.glClearColor(0f, 0f, 0f, 1f);
@@ -93,16 +107,21 @@ public class ZombieGdxGame extends ApplicationAdapter {
         GameEngine engine = GameEngine.getInstance();
         if (engineActive && engine != null) {
             if (!loadingComplete) {
+                if (loadingStep == 0 || loadingStep == 10 || loadingStep == 20 || loadingStep == 30
+                        || loadingStep == 50 || loadingStep == 60 || loadingStep == 70
+                        || loadingStep == 80 || loadingStep == 85 || loadingStep == 90 || loadingStep == 99) {
+                    Gdx.app.log("ZombieGdx", "Starting load step " + loadingStep + " (" + getStepDescription(loadingStep) + ")");
+                }
                 try {
                     engine.load(loadingStep);
                 } catch (Throwable t) {
                     Gdx.app.error("ZombieGdx", "load(" + loadingStep + ") warning: " + t.getClass().getSimpleName() + ": " + t.getMessage(), t);
                 }
-                if (loadingStep == 0 || loadingStep == 20 || loadingStep == 50 || loadingStep == 80 || loadingStep == 99) {
+                if (loadingStep == 0 || loadingStep == 20 || loadingStep == 30 || loadingStep == 50 || loadingStep == 60 || loadingStep == 80 || loadingStep == 99) {
                     Gdx.app.log("ZombieGdx", "Completed load step " + loadingStep + " (state=" + engine.getState() + ")");
                 }
                 loadingStep++;
-                engineStatus = "Loading Zombie Lane: " + loadingStep + "%";
+                engineStatus = "Loading Zombie Lane: " + loadingStep + "% - " + getStepDescription(loadingStep);
                 if (loadingStep >= 100) {
                     loadingComplete = true;
                     try {

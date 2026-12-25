@@ -1,10 +1,14 @@
 package com.dchoc.idead;
 
 import com.dchoc.idead.isometric.IsometricScene;
-import com.dchoc.idead.isometric.objects.FarmingItem;
-import com.dchoc.idead.isometric.objects.FarmingObject;
+import com.dchoc.idead.items.FarmingItem;
 import com.dchoc.idead.missions.Mission;
 import com.dchoc.idead.missions.MissionManager;
+import com.dchoc.idead.notifications.LocalNotificationManager;
+import com.dchoc.idead.objects.FarmingObject;
+import com.dchoc.idead.player.PlayerProfile;
+import com.dchoc.idead.tuner.Tuner;
+import com.dchoc.idead.tutorial.TutorialFlow;
 import com.dchoc.toolkit.Toolkit;
 import com.tapjoy.TapjoyConstants;
 import java.util.Vector;

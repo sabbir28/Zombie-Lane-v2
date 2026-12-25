@@ -115,7 +115,15 @@ public class AllJoynService extends Service {
             return null;
         }
     }
-    private SyncBusListener mBusListener = new SyncBusListener();
+    private SyncBusListener mBusListener = createBusListener();
+
+    private SyncBusListener createBusListener() {
+        try {
+            return new SyncBusListener();
+        } catch (Throwable ignored) {
+            return null;
+        }
+    }
     int mHostSessionId = -1;
     boolean mJoinedToSelf = false;
     AlljoynSyncInterface mHostSyncInterface = null;

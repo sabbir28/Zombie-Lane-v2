@@ -204,10 +204,6 @@ public class IsometricUtils {
                         isometricTile3 = isometricTile;
                     }
                 }
-                i7++;
-                z5 = z6;
-                isometricTile2 = isometricTile3;
-                size = i3;
             }
             i4 = i5 + 1;
         }
@@ -263,7 +259,6 @@ public class IsometricUtils {
                     i5 = i6 + 1;
                 }
             }
-            i3 = i4 + 1;
         }
         if (smVector.isEmpty()) {
             return null;
@@ -667,7 +662,6 @@ public class IsometricUtils {
                     i5 = i6 + 1;
                 }
             }
-            i3 = i4 + 1;
         }
     }
 

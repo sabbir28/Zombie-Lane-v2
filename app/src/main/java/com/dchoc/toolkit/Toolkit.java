@@ -1066,6 +1066,9 @@ public final class Toolkit extends GameCanvas implements PlayerListener {
                     }
                 }
             }
+            vector = new Vector();
+            i = 0;
+            i2 = 0;
             while (true) {
                 setSelectedLanguage(i);
                 vector.addElement(getText(0));
@@ -1073,7 +1076,6 @@ public final class Toolkit extends GameCanvas implements PlayerListener {
                 vector.addElement(getText(0));
                 i2 = i + 1;
                 if (!loadFile("l" + i2 + "_0")) {
-                    break;
                     break;
                 }
                 i = i2;
@@ -1993,7 +1995,10 @@ public final class Toolkit extends GameCanvas implements PlayerListener {
                 if (sm_musicLoopsLeft == 0) {
                     stopMusic();
                 } else {
-                    sm_currentMusic.start();
+                    try {
+                        sm_currentMusic.start();
+                    } catch (MediaException ignored) {
+                    }
                 }
             }
             if (player == sm_currentMusic) {

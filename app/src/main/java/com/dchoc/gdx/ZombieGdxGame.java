@@ -8,7 +8,9 @@ import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.dchoc.idead.Game;
 import com.dchoc.idead.GameEngine;
+import com.dchoc.opengl.OGL;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -34,6 +36,7 @@ public class ZombieGdxGame extends ApplicationAdapter {
     private final List<String> textureNames = new ArrayList<>();
     private int currentTextureIndex = 0;
     private String statusText = "Initializing ZombieGdxGame...";
+    private String engineStatus = "Engine: not started";
     private boolean wasTouched = false;
 
     @Override
@@ -60,6 +63,16 @@ public class ZombieGdxGame extends ApplicationAdapter {
         statusText = "libGDX Active | Loaded " + textures.size() + " PNG sheets | r1: "
                 + (r1.exists() ? r1.length() + "B" : "missing") + " | Tap to cycle";
         Gdx.app.log("ZombieGdx", statusText);
+
+        try {
+            OGL.init();
+            Game.getInstance().init(new GdxApplicationControl());
+            engineStatus = GameEngine.getInstance() != null ? "Engine: READY" : "Engine: null";
+            Gdx.app.log("ZombieGdx", engineStatus);
+        } catch (Throwable t) {
+            engineStatus = "Engine init: " + t.getClass().getSimpleName() + ": " + t.getMessage();
+            Gdx.app.error("ZombieGdx", engineStatus, t);
+        }
     }
 
     @Override
@@ -96,16 +109,7 @@ public class ZombieGdxGame extends ApplicationAdapter {
         Gdx.gl.glClearColor(0.08f, 0.10f, 0.12f, 1f);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
 
-        GameEngine engine = GameEngine.getInstance();
-        if (engine != null) {
-            int deltaMs = Math.max(1, (int) (Gdx.graphics.getDeltaTime() * 1000f));
-            dispatchTouchInput(engine);
-            engine.logicUpdate(deltaMs);
-            engine.doDraw();
-            engine.doPostDraw();
-            return;
-        }
-
+        // Keep libGDX SpriteBatch rendering active until OGL.java is ported from GL11 to GL20
         if (Gdx.input.justTouched() && !textures.isEmpty()) {
             currentTextureIndex = (currentTextureIndex + 1) % textures.size();
         }
@@ -117,7 +121,7 @@ public class ZombieGdxGame extends ApplicationAdapter {
             Texture tex = textures.get(currentTextureIndex);
             float scale = Math.min(
                     (Gdx.graphics.getWidth() * 0.85f) / tex.getWidth(),
-                    (Gdx.graphics.getHeight() * 0.75f) / tex.getHeight()
+                    (Gdx.graphics.getHeight() * 0.70f) / tex.getHeight()
             );
             float drawW = tex.getWidth() * scale;
             float drawH = tex.getHeight() * scale;
@@ -129,8 +133,10 @@ public class ZombieGdxGame extends ApplicationAdapter {
                     + " (" + tex.getWidth() + "x" + tex.getHeight() + ") ["
                     + (currentTextureIndex + 1) + "/" + textures.size() + "] - Tap for next";
             font.draw(batch, label, 24f, Gdx.graphics.getHeight() - 24f);
+            font.draw(batch, engineStatus, 24f, 48f);
         } else {
             font.draw(batch, statusText, 40f, Gdx.graphics.getHeight() / 2f);
+            font.draw(batch, engineStatus, 40f, (Gdx.graphics.getHeight() / 2f) - 48f);
         }
         batch.end();
     }

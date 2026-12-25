@@ -10,12 +10,22 @@ import java.io.IOException;
 /**
  * Modern Android internal-storage helper replacing J2ME RecordStore in Toolkit.
  */
-final class AndroidStorage {
+public final class AndroidStorage {
+    private static Context sContext;
+
     private AndroidStorage() {
     }
 
+    public static void setContext(Context context) {
+        sContext = context != null ? context.getApplicationContext() : null;
+    }
+
+    private static Context getContext() {
+        return sContext != null ? sContext : DChocMIDlet.getInstance();
+    }
+
     static byte[] readRecord(String name) {
-        Context ctx = DChocMIDlet.getInstance();
+        Context ctx = getContext();
         if (ctx == null || name == null) {
             return null;
         }
@@ -34,7 +44,7 @@ final class AndroidStorage {
     }
 
     static void writeRecord(String name, byte[] data) {
-        Context ctx = DChocMIDlet.getInstance();
+        Context ctx = getContext();
         if (ctx == null || name == null) {
             return;
         }

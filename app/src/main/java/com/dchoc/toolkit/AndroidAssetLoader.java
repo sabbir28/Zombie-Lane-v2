@@ -9,7 +9,13 @@ import java.io.InputStream;
  * Modern Android AssetManager stream loader with classpath fallback.
  */
 public final class AndroidAssetLoader {
+    private static Context sContext;
+
     private AndroidAssetLoader() {
+    }
+
+    public static void setContext(Context context) {
+        sContext = context != null ? context.getApplicationContext() : null;
     }
 
     public static InputStream open(String path) {
@@ -24,7 +30,7 @@ public final class AndroidAssetLoader {
         } else if (assetPath.startsWith("/")) {
             assetPath = assetPath.substring(1);
         }
-        Context ctx = DChocMIDlet.getInstance();
+        Context ctx = sContext != null ? sContext : DChocMIDlet.getInstance();
         if (ctx != null) {
             try {
                 return ctx.getAssets().open(assetPath);

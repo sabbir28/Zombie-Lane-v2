@@ -232,128 +232,116 @@ public class MissionManager {
     /* JADX WARN: Code duplicated, block: B:11:0x0032 A[Catch: EOFException -> 0x0048, Exception -> 0x00dc, TryCatch #12 {EOFException -> 0x0048, Exception -> 0x00dc, blocks: (B:9:0x0027, B:11:0x0032, B:12:0x0037), top: B:64:0x0027 }] */
     /* JADX WARN: Code duplicated, block: B:77:0x0037 A[SYNTHETIC] */
     public static void loadData() {
-        DChocByteArray resourceByteArray;
-        MissionObjective missionObjective;
-        DChocByteArray resourceByteArray2 = Toolkit.getResourceByteArray(ResourceIDs.RID_CSV_BINARY_MISSIONS);
-        while (true) {
-            try {
-                Mission mission = new Mission(resourceByteArray2);
-                smMissions.addElement(mission);
-                if (mission.getType() == 2399) {
-                    smSurvivalTips.addElement(mission);
-                }
-            } catch (EOFException e) {
-                resourceByteArray = Toolkit.getResourceByteArray(ResourceIDs.RID_CSV_BINARY_MISSIONOBJECTIVES);
-                while (true) {
-                    try {
-                        missionObjective = new MissionObjective(resourceByteArray);
-                        if (!missionObjective.isResetCounter()) {
-                            smNoResetObjectives.addElement(missionObjective);
-                        }
-                        smObjectives.addElement(missionObjective);
-                        getMission(missionObjective.getMissionID()).addObjective(missionObjective);
-                    } catch (EOFException e2) {
-                        while (true) {
-                            try {
-                                smMissionSetups.addElement(new MissionSetup(Toolkit.getResourceByteArray(ResourceIDs.RID_CSV_BINARY_MISSIONSETUP)));
-                            } catch (EOFException e3) {
-                                while (true) {
-                                    try {
-                                        smMissionEvents.addElement(new MissionEvent(Toolkit.getResourceByteArray(ResourceIDs.RID_CSV_BINARY_DEFAULTMISSIONEVENTS), true));
-                                    } catch (EOFException e4) {
-                                        while (true) {
-                                            try {
-                                                smMissionEvents.addElement(new MissionEvent(Toolkit.getResourceByteArray(ResourceIDs.RID_CSV_BINARY_POSTMISSIONEVENTS), false));
-                                            } catch (EOFException e5) {
-                                                while (true) {
-                                                    try {
-                                                        ObjectiveEvent objectiveEvent = new ObjectiveEvent(Toolkit.getResourceByteArray(ResourceIDs.RID_CSV_BINARY_OBJECTIVEPROGRESSEVENTS));
-                                                        getMission(objectiveEvent.getMissionID()).getObjectiveByType(objectiveEvent.getType(), objectiveEvent.getValue()).addProgressEvent(objectiveEvent);
-                                                    } catch (EOFException e6) {
-                                                        while (true) {
-                                                            try {
-                                                                smAchievements.addElement(new Achievement(Toolkit.getResourceByteArray(ResourceIDs.RID_CSV_BINARY_ACHIEVEMENTS)));
-                                                            } catch (EOFException e7) {
-                                                                while (true) {
-                                                                    try {
-                                                                        AchievementObjective achievementObjective = new AchievementObjective(Toolkit.getResourceByteArray(ResourceIDs.RID_CSV_BINARY_ACHIEVEMENTTARGETS));
-                                                                        getAchievement(achievementObjective.getAchievementID()).addObjective(achievementObjective);
-                                                                    } catch (EOFException e8) {
-                                                                        return;
-                                                                    } catch (Exception e9) {
-                                                                        e9.printStackTrace();
-                                                                        return;
-                                                                    }
-                                                                }
-                                                            } catch (Exception e10) {
-                                                                e10.printStackTrace();
-                                                                try {
-                                                                    while (true) {
-                                                                        AchievementObjective achievementObjective2 = new AchievementObjective(Toolkit.getResourceByteArray(ResourceIDs.RID_CSV_BINARY_ACHIEVEMENTTARGETS));
-                                                                        getAchievement(achievementObjective2.getAchievementID()).addObjective(achievementObjective2);
-                                                                    }
-                                                                } catch (EOFException ignored) {}
-                                                            }
-                                                        }
-                                                    } catch (Exception e11) {
-                                                        e11.printStackTrace();
-                                                        try {
-                                                            while (true) {
-                                                                smAchievements.addElement(new Achievement(Toolkit.getResourceByteArray(ResourceIDs.RID_CSV_BINARY_ACHIEVEMENTS)));
-                                                            }
-                                                        } catch (EOFException ignored) {}
-                                                    }
-                                                }
-                                            } catch (Exception e12) {
-                                                e12.printStackTrace();
-                                                try {
-                                                    while (true) {
-                                                        ObjectiveEvent objectiveEvent2 = new ObjectiveEvent(Toolkit.getResourceByteArray(ResourceIDs.RID_CSV_BINARY_OBJECTIVEPROGRESSEVENTS));
-                                                        getMission(objectiveEvent2.getMissionID()).getObjectiveByType(objectiveEvent2.getType(), objectiveEvent2.getValue()).addProgressEvent(objectiveEvent2);
-                                                    }
-                                                } catch (EOFException ignored) {}
-                                            }
-                                        }
-                                    } catch (Exception e13) {
-                                        e13.printStackTrace();
-                                        try {
-                                            while (true) {
-                                                smMissionEvents.addElement(new MissionEvent(Toolkit.getResourceByteArray(ResourceIDs.RID_CSV_BINARY_POSTMISSIONEVENTS), false));
-                                            }
-                                        } catch (EOFException ignored) {}
-                                    }
-                                }
-                            } catch (Exception e14) {
-                                e14.printStackTrace();
-                                try {
-                                    while (true) {
-                                        smMissionEvents.addElement(new MissionEvent(Toolkit.getResourceByteArray(ResourceIDs.RID_CSV_BINARY_DEFAULTMISSIONEVENTS), true));
-                                    }
-                                } catch (EOFException ignored) {}
-                            }
-                        }
-                    } catch (Exception e15) {
-                        e15.printStackTrace();
-                        try {
-                            while (true) {
-                                smMissionSetups.addElement(new MissionSetup(Toolkit.getResourceByteArray(ResourceIDs.RID_CSV_BINARY_MISSIONSETUP)));
-                            }
-                        } catch (EOFException ignored) {}
-                    }
-                }
-            } catch (Exception e16) {
-                e16.printStackTrace();
-                resourceByteArray = Toolkit.getResourceByteArray(ResourceIDs.RID_CSV_BINARY_MISSIONOBJECTIVES);
+        DChocByteArray data;
+
+        data = Toolkit.getResourceByteArray(ResourceIDs.RID_CSV_BINARY_MISSIONS);
+        if (data != null) {
+            while (true) {
                 try {
-                    while (true) {
-                        missionObjective = new MissionObjective(resourceByteArray);
-                        if (!missionObjective.isResetCounter()) {
-                            smNoResetObjectives.addElement(missionObjective);
-                        }
-                        smObjectives.addElement(missionObjective);
-                        getMission(missionObjective.getMissionID()).addObjective(missionObjective);
+                    Mission mission = new Mission(data);
+                    smMissions.addElement(mission);
+                    if (mission.getType() == 2399) {
+                        smSurvivalTips.addElement(mission);
                     }
-                } catch (EOFException ignored) {}
+                } catch (Exception e) {
+                    break;
+                }
+            }
+        }
+
+        data = Toolkit.getResourceByteArray(ResourceIDs.RID_CSV_BINARY_MISSIONOBJECTIVES);
+        if (data != null) {
+            while (true) {
+                try {
+                    MissionObjective missionObjective = new MissionObjective(data);
+                    if (!missionObjective.isResetCounter()) {
+                        smNoResetObjectives.addElement(missionObjective);
+                    }
+                    smObjectives.addElement(missionObjective);
+                    Mission m = getMission(missionObjective.getMissionID());
+                    if (m != null) {
+                        m.addObjective(missionObjective);
+                    }
+                } catch (Exception e) {
+                    break;
+                }
+            }
+        }
+
+        data = Toolkit.getResourceByteArray(ResourceIDs.RID_CSV_BINARY_MISSIONSETUP);
+        if (data != null) {
+            while (true) {
+                try {
+                    smMissionSetups.addElement(new MissionSetup(data));
+                } catch (Exception e) {
+                    break;
+                }
+            }
+        }
+
+        data = Toolkit.getResourceByteArray(ResourceIDs.RID_CSV_BINARY_DEFAULTMISSIONEVENTS);
+        if (data != null) {
+            while (true) {
+                try {
+                    smMissionEvents.addElement(new MissionEvent(data, true));
+                } catch (Exception e) {
+                    break;
+                }
+            }
+        }
+
+        data = Toolkit.getResourceByteArray(ResourceIDs.RID_CSV_BINARY_POSTMISSIONEVENTS);
+        if (data != null) {
+            while (true) {
+                try {
+                    smMissionEvents.addElement(new MissionEvent(data, false));
+                } catch (Exception e) {
+                    break;
+                }
+            }
+        }
+
+        data = Toolkit.getResourceByteArray(ResourceIDs.RID_CSV_BINARY_OBJECTIVEPROGRESSEVENTS);
+        if (data != null) {
+            while (true) {
+                try {
+                    ObjectiveEvent objectiveEvent = new ObjectiveEvent(data);
+                    Mission m = getMission(objectiveEvent.getMissionID());
+                    if (m != null) {
+                        MissionObjective obj = m.getObjectiveByType(objectiveEvent.getType(), objectiveEvent.getValue());
+                        if (obj != null) {
+                            obj.addProgressEvent(objectiveEvent);
+                        }
+                    }
+                } catch (Exception e) {
+                    break;
+                }
+            }
+        }
+
+        data = Toolkit.getResourceByteArray(ResourceIDs.RID_CSV_BINARY_ACHIEVEMENTS);
+        if (data != null) {
+            while (true) {
+                try {
+                    smAchievements.addElement(new Achievement(data));
+                } catch (Exception e) {
+                    break;
+                }
+            }
+        }
+
+        data = Toolkit.getResourceByteArray(ResourceIDs.RID_CSV_BINARY_ACHIEVEMENTTARGETS);
+        if (data != null) {
+            while (true) {
+                try {
+                    AchievementObjective achievementObjective = new AchievementObjective(data);
+                    Achievement ach = getAchievement(achievementObjective.getAchievementID());
+                    if (ach != null) {
+                        ach.addObjective(achievementObjective);
+                    }
+                } catch (Exception e) {
+                    break;
+                }
             }
         }
     }

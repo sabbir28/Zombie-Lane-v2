@@ -179,97 +179,52 @@ public class ItemManager {
     }
 
     private static void loadData() {
-        while (true) {
-            try {
-                addItem(new DecorationItem(Toolkit.getResourceByteArray(ResourceIDs.RID_CSV_BINARY_DECORATIONITEMS)));
-            } catch (Exception e) {
-                while (true) {
-                    try {
-                        addItem(new PaymentItem(Toolkit.getResourceByteArray(ResourceIDs.RID_CSV_BINARY_PAYMENTITEMS)));
-                    } catch (Exception e2) {
-                        while (true) {
-                            try {
-                                addItem(new ConstructionItem(Toolkit.getResourceByteArray(ResourceIDs.RID_CSV_BINARY_CONSTRUCTIONITEMS)));
-                            } catch (Exception e3) {
-                                while (true) {
-                                    try {
-                                        addItem(new ZombieItem(Toolkit.getResourceByteArray(ResourceIDs.RID_CSV_BINARY_ZOMBIEITEMS)));
-                                    } catch (Exception e4) {
-                                        while (true) {
-                                            try {
-                                                addItem(new DestructibleItem(Toolkit.getResourceByteArray(ResourceIDs.RID_CSV_BINARY_DESTRUCTIBLEITEMS)));
-                                            } catch (Exception e5) {
-                                                while (true) {
-                                                    try {
-                                                        addItem(new AvatarItem(Toolkit.getResourceByteArray(ResourceIDs.RID_CSV_BINARY_AVATARITEMS)));
-                                                    } catch (Exception e6) {
-                                                        while (true) {
-                                                            try {
-                                                                addItem(new EdibleItem(Toolkit.getResourceByteArray(ResourceIDs.RID_CSV_BINARY_EDIBLEITEMS)));
-                                                            } catch (Exception e7) {
-                                                                while (true) {
-                                                                    try {
-                                                                        addItem(new WeaponItem(Toolkit.getResourceByteArray(ResourceIDs.RID_CSV_BINARY_WEAPONITEMS)));
-                                                                    } catch (Exception e8) {
-                                                                        while (true) {
-                                                                            try {
-                                                                                addItem(new PlayerItem(Toolkit.getResourceByteArray(ResourceIDs.RID_CSV_BINARY_PLAYERITEMS)));
-                                                                            } catch (Exception e9) {
-                                                                                while (true) {
-                                                                                    try {
-                                                                                        addItem(new CollectibleItem(Toolkit.getResourceByteArray(ResourceIDs.RID_CSV_BINARY_COLLECTIBLEITEMS)));
-                                                                                    } catch (Exception e10) {
-                                                                                        while (true) {
-                                                                                            try {
-                                                                                                addItem(new FarmingItem(Toolkit.getResourceByteArray(ResourceIDs.RID_CSV_BINARY_FARMINGITEMS)));
-                                                                                            } catch (Exception e11) {
-                                                                                                while (true) {
-                                                                                                    try {
-                                                                                                        addItem(new FenceItem(Toolkit.getResourceByteArray(ResourceIDs.RID_CSV_BINARY_FENCEITEMS)));
-                                                                                                    } catch (Exception e12) {
-                                                                                                        while (true) {
-                                                                                                            try {
-                                                                                                                addItem(new CraftingItem(Toolkit.getResourceByteArray(ResourceIDs.RID_CSV_BINARY_CRAFTINGITEMS)));
-                                                                                                            } catch (Exception e13) {
-                                                                                                                while (true) {
-                                                                                                                    try {
-                                                                                                                        addItem(new GiftItem(Toolkit.getResourceByteArray(ResourceIDs.RID_CSV_BINARY_GIFTITEMS)));
-                                                                                                                    } catch (Exception e14) {
-                                                                                                                        while (true) {
-                                                                                                                            try {
-                                                                                                                                smCollections.addElement(new Collection(Toolkit.getResourceByteArray(ResourceIDs.RID_CSV_BINARY_COLLECTIONS)));
-                                                                                                                            } catch (Exception e15) {
-                                                                                                                                return;
-                                                                                                                            }
-                                                                                                                        }
-                                                                                                                    }
-                                                                                                                }
-                                                                                                            }
-                                                                                                        }
-                                                                                                    }
-                                                                                                }
-                                                                                            }
-                                                                                        }
-                                                                                    }
-                                                                                }
-                                                                            }
-                                                                        }
-                                                                    }
-                                                                }
-                                                            }
-                                                        }
-                                                    }
-                                                }
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        }
+        DChocByteArray data;
+
+        data = Toolkit.getResourceByteArray(ResourceIDs.RID_CSV_BINARY_DECORATIONITEMS);
+        if (data != null) { while (true) { try { addItem(new DecorationItem(data)); } catch (Exception e) { break; } } }
+
+        data = Toolkit.getResourceByteArray(ResourceIDs.RID_CSV_BINARY_PAYMENTITEMS);
+        if (data != null) { while (true) { try { addItem(new PaymentItem(data)); } catch (Exception e) { break; } } }
+
+        data = Toolkit.getResourceByteArray(ResourceIDs.RID_CSV_BINARY_CONSTRUCTIONITEMS);
+        if (data != null) { while (true) { try { addItem(new ConstructionItem(data)); } catch (Exception e) { break; } } }
+
+        data = Toolkit.getResourceByteArray(ResourceIDs.RID_CSV_BINARY_ZOMBIEITEMS);
+        if (data != null) { while (true) { try { addItem(new ZombieItem(data)); } catch (Exception e) { break; } } }
+
+        data = Toolkit.getResourceByteArray(ResourceIDs.RID_CSV_BINARY_DESTRUCTIBLEITEMS);
+        if (data != null) { while (true) { try { addItem(new DestructibleItem(data)); } catch (Exception e) { break; } } }
+
+        data = Toolkit.getResourceByteArray(ResourceIDs.RID_CSV_BINARY_AVATARITEMS);
+        if (data != null) { while (true) { try { addItem(new AvatarItem(data)); } catch (Exception e) { break; } } }
+
+        data = Toolkit.getResourceByteArray(ResourceIDs.RID_CSV_BINARY_EDIBLEITEMS);
+        if (data != null) { while (true) { try { addItem(new EdibleItem(data)); } catch (Exception e) { break; } } }
+
+        data = Toolkit.getResourceByteArray(ResourceIDs.RID_CSV_BINARY_WEAPONITEMS);
+        if (data != null) { while (true) { try { addItem(new WeaponItem(data)); } catch (Exception e) { break; } } }
+
+        data = Toolkit.getResourceByteArray(ResourceIDs.RID_CSV_BINARY_PLAYERITEMS);
+        if (data != null) { while (true) { try { addItem(new PlayerItem(data)); } catch (Exception e) { break; } } }
+
+        data = Toolkit.getResourceByteArray(ResourceIDs.RID_CSV_BINARY_COLLECTIBLEITEMS);
+        if (data != null) { while (true) { try { addItem(new CollectibleItem(data)); } catch (Exception e) { break; } } }
+
+        data = Toolkit.getResourceByteArray(ResourceIDs.RID_CSV_BINARY_FARMINGITEMS);
+        if (data != null) { while (true) { try { addItem(new FarmingItem(data)); } catch (Exception e) { break; } } }
+
+        data = Toolkit.getResourceByteArray(ResourceIDs.RID_CSV_BINARY_FENCEITEMS);
+        if (data != null) { while (true) { try { addItem(new FenceItem(data)); } catch (Exception e) { break; } } }
+
+        data = Toolkit.getResourceByteArray(ResourceIDs.RID_CSV_BINARY_CRAFTINGITEMS);
+        if (data != null) { while (true) { try { addItem(new CraftingItem(data)); } catch (Exception e) { break; } } }
+
+        data = Toolkit.getResourceByteArray(ResourceIDs.RID_CSV_BINARY_GIFTITEMS);
+        if (data != null) { while (true) { try { addItem(new GiftItem(data)); } catch (Exception e) { break; } } }
+
+        data = Toolkit.getResourceByteArray(ResourceIDs.RID_CSV_BINARY_COLLECTIONS);
+        if (data != null) { while (true) { try { smCollections.addElement(new Collection(data)); } catch (Exception e) { break; } } }
     }
 
     public static int numberOfCompletedCollections(Collection collection) {

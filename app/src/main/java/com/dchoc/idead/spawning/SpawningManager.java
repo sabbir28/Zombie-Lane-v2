@@ -60,17 +60,26 @@ public class SpawningManager {
         smSpawnings = new Vector(64);
         smActiveSpawnings = new Vector(8);
         smLocations = new HashTable(32);
-        while (true) {
-            try {
-                smSpawnings.addElement(new SpawningDefinition(Toolkit.getResourceByteArray(ResourceIDs.RID_CSV_BINARY_SPAWNINGDEFINITIONS)));
-            } catch (Exception e) {
-                while (true) {
-                    try {
-                        LocationDefinition locationDefinition = new LocationDefinition(Toolkit.getResourceByteArray(ResourceIDs.RID_CSV_BINARY_LOCATIONDEFINITIONS));
-                        smLocations.add(locationDefinition.getID(), locationDefinition);
-                    } catch (Exception e2) {
-                        return;
-                    }
+
+        DChocByteArray spawningData = Toolkit.getResourceByteArray(ResourceIDs.RID_CSV_BINARY_SPAWNINGDEFINITIONS);
+        if (spawningData != null) {
+            while (true) {
+                try {
+                    smSpawnings.addElement(new SpawningDefinition(spawningData));
+                } catch (Exception e) {
+                    break;
+                }
+            }
+        }
+
+        DChocByteArray locationData = Toolkit.getResourceByteArray(ResourceIDs.RID_CSV_BINARY_LOCATIONDEFINITIONS);
+        if (locationData != null) {
+            while (true) {
+                try {
+                    LocationDefinition locationDefinition = new LocationDefinition(locationData);
+                    smLocations.add(locationDefinition.getID(), locationDefinition);
+                } catch (Exception e) {
+                    break;
                 }
             }
         }

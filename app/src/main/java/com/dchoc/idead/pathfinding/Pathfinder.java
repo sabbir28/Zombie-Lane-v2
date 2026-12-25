@@ -77,8 +77,12 @@ public class Pathfinder {
         while (!this.mOpen.isEmpty()) {
             PathNode pathNodeRemoveFromOpen = removeFromOpen();
             if (pathNodeRemoveFromOpen.getColumn() == tileAt2.getColumn() && pathNodeRemoveFromOpen.getRow() == tileAt2.getRow()) {
-                for (PathNode parent = pathNodeRemoveFromOpen; parent != null; parent = parent.getParent()) {
-                    if (parent != tileAt && parent != tileAt2) {
+                int maxSteps = 2500;
+                for (PathNode parent = pathNodeRemoveFromOpen; parent != null && maxSteps-- > 0; parent = parent.getParent()) {
+                    if (parent == tileAt) {
+                        break;
+                    }
+                    if (parent != tileAt2) {
                         vector.addElement(parent);
                     }
                 }

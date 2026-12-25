@@ -31,10 +31,10 @@ final class bc extends an {
     /* JADX WARN: Type inference failed for: r2v6 */
     @Override // com.flurry.android.an
     public final void a() throws Throwable {
-        ?? r2 = 0;
-        r2 = 0;
+        Closeable r2 = null;
+        r2 = null;
         List<String> value = null;
-        r2 = 0;
+        r2 = null;
         try {
             try {
                 File parentFile = this.b.b.getParentFile();

@@ -1160,7 +1160,7 @@ public final class FlurryAgent implements LocationListener {
         DataInputStream dataInputStream;
         String strC = c(context);
         if (this.q.exists()) {
-            ?? r1 = "loading persistent data: " + this.q.getAbsolutePath();
+            String r1 = "loading persistent data: " + this.q.getAbsolutePath();
             bm.c("FlurryAgent", r1);
             try {
                 try {
@@ -1474,8 +1474,8 @@ public final class FlurryAgent implements LocationListener {
                 return "AND" + string;
             }
             File fileStreamPath = context.getFileStreamPath(".flurryb.");
-            ?? Exists = fileStreamPath.exists();
-            if (Exists != 0) {
+            boolean Exists = fileStreamPath.exists();
+            if (Exists) {
                 try {
                     try {
                         dataInputStream = new DataInputStream(new FileInputStream(fileStreamPath));

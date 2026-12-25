@@ -135,11 +135,11 @@ public class StdDeserializerProvider extends DeserializerProvider {
     public KeyDeserializer findKeyDeserializer(DeserializationConfig deserializationConfig, JavaType javaType, BeanProperty beanProperty) throws JsonMappingException {
         Object objCreateKeyDeserializer = this._factory.createKeyDeserializer(deserializationConfig, javaType, beanProperty);
         boolean z = objCreateKeyDeserializer instanceof ContextualKeyDeserializer;
-        ?? CreateContextual = objCreateKeyDeserializer;
+        KeyDeserializer CreateContextual = (KeyDeserializer) objCreateKeyDeserializer;
         if (z) {
             CreateContextual = ((ContextualKeyDeserializer) objCreateKeyDeserializer).createContextual(deserializationConfig, beanProperty);
         }
-        if (CreateContextual == 0) {
+        if (CreateContextual == null) {
             return _handleUnknownKeyDeserializer(javaType);
         }
         return CreateContextual;

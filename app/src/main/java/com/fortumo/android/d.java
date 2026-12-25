@@ -772,7 +772,7 @@ public final class d implements LocationListener {
         DataInputStream dataInputStream;
         this.z = c(context);
         if (this.o.exists()) {
-            ?? r1 = "loading persistent data: " + this.o.getAbsolutePath();
+            String r1 = "loading persistent data: " + this.o.getAbsolutePath();
             i.c("FlurryAgent", r1);
             try {
                 try {
@@ -1007,9 +1007,9 @@ public final class d implements LocationListener {
             return "AND" + string;
         }
         File fileStreamPath = context.getFileStreamPath(".flurryb.");
-        ?? Exists = fileStreamPath.exists();
+        boolean Exists = fileStreamPath.exists();
         try {
-            if (Exists == 0) {
+            if (!Exists) {
                 return null;
             }
             try {

@@ -1412,33 +1412,15 @@ public final class Toolkit extends GameCanvas implements PlayerListener {
 
     /* JADX WARN: Multi-variable type inference failed */
     /* JADX WARN: Type inference failed for: r0v0 */
-    /* JADX WARN: Type inference failed for: r0v3 */
-    /* JADX WARN: Type inference failed for: r0v4, types: [java.lang.String] */
-    /* JADX WARN: Type inference failed for: r0v5, types: [java.lang.String] */
-    /* JADX WARN: Type inference failed for: r0v9 */
-    /* JADX WARN: Type inference failed for: r1v2 */
     public static String replaceParameters(String str, String[] strArr) {
-        ?? r0 = 0;
-        try {
-            if (strArr.length == 1) {
-                return replaceSubstring(str, "%U", strArr[0]);
-            }
-            while (true) {
-                try {
-                    ?? r1 = r0;
-                    r0 = str;
-                    if (r1 >= strArr.length) {
-                        return r0;
-                    }
-                    str = replaceSubstring(r0, "%" + (r1 == true ? 1 : 0) + "U", strArr[r1 == true ? 1 : 0]);
-                    r0 = (r1 == true ? 1 : 0) + 1;
-                } catch (Exception e) {
-                    return r0;
-                }
-            }
-        } catch (Exception e2) {
-            return str;
+        if (strArr.length == 1) {
+            return replaceSubstring(str, "%U", strArr[0]);
         }
+        String result = str;
+        for (int i = 0; i < strArr.length; i++) {
+            result = replaceSubstring(result, "%" + i + "U", strArr[i]);
+        }
+        return result;
     }
 
     public static String replaceSubstring(String str, String str2, String str3) {

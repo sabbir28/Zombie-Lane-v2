@@ -489,7 +489,9 @@ public final class ReaderBasedParser extends JsonParserBase {
         	at jadx.core.dex.visitors.InitCodeVariables.initCodeVars(InitCodeVariables.java:45)
         	at jadx.core.dex.visitors.InitCodeVariables.visit(InitCodeVariables.java:29)
         */
-    protected final com.flurry.org.codehaus.jackson.JsonToken parseNumberText(
+    protected final JsonToken parseNumberText(int ch) throws IOException {
+        throw new UnsupportedOperationException("Decompilation failed");
+    }
     /*  JADX ERROR: JadxRuntimeException in pass: InitCodeVariables
         jadx.core.utils.exceptions.JadxRuntimeException: Several immutable types in one variable: [int, char], vars: [r15v0 ??, r15v1 ??, r15v10 ??]
         	at jadx.core.dex.visitors.InitCodeVariables.setCodeVarType(InitCodeVariables.java:107)

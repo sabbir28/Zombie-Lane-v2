@@ -141,8 +141,8 @@ public final class a {
         ByteArrayOutputStream byteArrayOutputStream;
         String str = null;
         int i4 = i3 & 8;
-        ?? c0007a = i3 & 2;
-        ?? gZIPOutputStream = 2;
+        int c0007a = i3 & 2;
+        int gZIPOutputStream = 2;
         try {
             if (c0007a != 2) {
                 boolean z = i4 == 0;

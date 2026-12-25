@@ -2032,8 +2032,17 @@ public class DCiDead extends DChocMIDlet implements ApplicationControl {
                     initializeGraphics();
                     android.util.Log.i("ZombieInit", "5a: initializeGraphics done");
                     updateLoadingProgress(90, "Loading splash screen...");
-                    initializeLoadingScreen();
-                    android.util.Log.i("ZombieInit", "5b: initializeLoadingScreen done");
+                    new Thread(new Runnable() {
+                        @Override
+                        public void run() {
+                            try {
+                                initializeLoadingScreen();
+                                android.util.Log.i("ZombieInit", "5b: initializeLoadingScreen done");
+                            } catch (Throwable t) {
+                                android.util.Log.e("ZombieInit", "5b error", t);
+                            }
+                        }
+                    }).start();
                 } catch (Throwable t) {
                     android.util.Log.e("ZombieInit", "5 error", t);
                 }

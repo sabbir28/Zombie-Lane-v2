@@ -108,21 +108,11 @@ public class PaperDoll {
             i4 = i5 + 1;
         }
         if (!z2) {
-            int i6 = 0;
-            while (true) {
-                int i7 = i6;
-                if (i7 >= AvatarItem.DRAWING_ORDER.length) {
-                    break;
-                }
-                int i8 = 0;
-                while (true) {
-                    int i9 = i8;
-                    if (i9 < items.size()) {
-                        AvatarItem avatarItem3 = (AvatarItem) items.elementAt(i9);
-                        if (avatarItem3.getGender() == avatarDescription.getGender() && avatarItem3.getSubType() == AvatarItem.DRAWING_ORDER[i7] && (spriteObjectLoadShared = AnimationsManager.loadShared(avatarItem3.getIconAnimationID())) != null) {
-                            spriteObjectLoadShared.draw(i, i2, i3);
-                        }
-                        i8 = i9 + 1;
+            for (int i7 = 0; i7 < AvatarItem.DRAWING_ORDER.length; i7++) {
+                for (int i9 = 0; i9 < items.size(); i9++) {
+                    AvatarItem avatarItem3 = (AvatarItem) items.elementAt(i9);
+                    if (avatarItem3.getGender() == avatarDescription.getGender() && avatarItem3.getSubType() == AvatarItem.DRAWING_ORDER[i7] && (spriteObjectLoadShared = AnimationsManager.loadShared(avatarItem3.getIconAnimationID())) != null) {
+                        spriteObjectLoadShared.draw(i, i2, i3);
                     }
                 }
             }

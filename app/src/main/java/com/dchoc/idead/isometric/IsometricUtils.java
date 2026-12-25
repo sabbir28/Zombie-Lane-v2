@@ -175,36 +175,22 @@ public class IsometricUtils {
                 tileSizeX = (isometricObject2.getTileSizeX() + column) - 1;
                 i2 = column;
             }
-            int i7 = i2;
-            z5 = z3;
-            size = i6;
-            while (i7 <= tileSizeX) {
-                int i8 = tileSizeY2;
-                boolean z6 = z5;
-                IsometricTile isometricTile3 = isometricTile2;
-                while (true) {
-                    i3 = size;
-                    if (i8 <= tileSizeY) {
-                        IsometricTile tile3 = smScene.getTile(i7, i8);
-                        if (tile3 == null || (vectorFindPath = smScene.getPathfinder().findPath(x, y, tile3.getX(), tile3.getY(), z, z2)) == null || vectorFindPath.size() >= i3) {
-                            z4 = z6;
-                            isometricTile = isometricTile3;
-                            size = i3;
-                        } else {
-                            smVector.removeAllElements();
-                            for (int i9 = 0; i9 < vectorFindPath.size(); i9++) {
-                                smVector.addElement(vectorFindPath.elementAt(i9));
-                            }
-                            z4 = true;
-                            size = vectorFindPath.size();
-                            isometricTile = tile3;
+            for (int i7 = i2; i7 <= tileSizeX; i7++) {
+                for (int i8 = tileSizeY2; i8 <= tileSizeY; i8++) {
+                    IsometricTile tile3 = smScene.getTile(i7, i8);
+                    if (tile3 != null && (vectorFindPath = smScene.getPathfinder().findPath(x, y, tile3.getX(), tile3.getY(), z, z2)) != null && vectorFindPath.size() < size) {
+                        smVector.removeAllElements();
+                        for (int i9 = 0; i9 < vectorFindPath.size(); i9++) {
+                            smVector.addElement(vectorFindPath.elementAt(i9));
                         }
-                        i8++;
-                        z6 = z4;
-                        isometricTile3 = isometricTile;
+                        z5 = true;
+                        size = vectorFindPath.size();
+                        isometricTile2 = tile3;
                     }
                 }
             }
+            z3 = z5;
+            i6 = size;
             i4 = i5 + 1;
         }
         if (isometricTile2 == null || !z3) {
@@ -240,23 +226,13 @@ public class IsometricUtils {
             return null;
         }
         smVector.removeAllElements();
-        int i3 = i - 1;
-        while (true) {
-            int i4 = i3;
-            if (i4 > i + 1) {
-                break;
-            }
-            int i5 = i2 - 1;
-            while (true) {
-                int i6 = i5;
-                if (i6 <= i2 + 1) {
-                    if (i4 != i || i6 != i2) {
-                        IsometricTile tile = smScene.getTile(i4, i6);
-                        if (isValidTile(null, smScene.getTile(i4, i6), true, false, true, true, true, false, false)) {
-                            smVector.addElement(tile);
-                        }
+        for (int i4 = i - 1; i4 <= i + 1; i4++) {
+            for (int i6 = i2 - 1; i6 <= i2 + 1; i6++) {
+                if (i4 != i || i6 != i2) {
+                    IsometricTile tile = smScene.getTile(i4, i6);
+                    if (isValidTile(null, smScene.getTile(i4, i6), true, false, true, true, true, false, false)) {
+                        smVector.addElement(tile);
                     }
-                    i5 = i6 + 1;
                 }
             }
         }

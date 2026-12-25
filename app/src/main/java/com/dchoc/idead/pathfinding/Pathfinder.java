@@ -84,31 +84,22 @@ public class Pathfinder {
                 }
                 return true;
             }
-            int i = -1;
-            while (true) {
-                int i2 = i;
-                if (i2 < 2) {
-                    int i3 = -1;
-                    while (true) {
-                        int i4 = i3;
-                        if (i4 < 2) {
-                            if ((i2 != 0 || i4 != 0) && (tile = this.mScene.getTile((column = pathNodeRemoveFromOpen.getColumn() + i2), (row = pathNodeRemoveFromOpen.getRow() + i4))) != null) {
-                                tile.setPathID(this.mPathID, false);
-                                if (!tile.isOccupied() && !tile.isClosed() && ((z || (!z && !tile.hasFence())) && (z2 || (!z2 && !tile.hasZombie())))) {
-                                    short s = (column == pathNodeRemoveFromOpen.getColumn() || row == pathNodeRemoveFromOpen.getRow()) ? (short) 10 : (short) 14;
-                                    if (tile.isOpen()) {
-                                        short g = (short) (s + pathNodeRemoveFromOpen.getG());
-                                        if (tile.getG() > g) {
-                                            tile.setCost(g, tile.getH());
-                                            tile.setParent(pathNodeRemoveFromOpen);
-                                            this.mOpen.percolateUp(tile);
-                                        }
-                                    } else {
-                                        addToOpen(tile, s, calculateHeurestic(tile, tileAt2), pathNodeRemoveFromOpen);
-                                    }
+            for (int i2 = -1; i2 < 2; i2++) {
+                for (int i4 = -1; i4 < 2; i4++) {
+                    if ((i2 != 0 || i4 != 0) && (tile = this.mScene.getTile((column = pathNodeRemoveFromOpen.getColumn() + i2), (row = pathNodeRemoveFromOpen.getRow() + i4))) != null) {
+                        tile.setPathID(this.mPathID, false);
+                        if (!tile.isOccupied() && !tile.isClosed() && ((z || (!z && !tile.hasFence())) && (z2 || (!z2 && !tile.hasZombie())))) {
+                            short s = (column == pathNodeRemoveFromOpen.getColumn() || row == pathNodeRemoveFromOpen.getRow()) ? (short) 10 : (short) 14;
+                            if (tile.isOpen()) {
+                                short g = (short) (s + pathNodeRemoveFromOpen.getG());
+                                if (tile.getG() > g) {
+                                    tile.setCost(g, tile.getH());
+                                    tile.setParent(pathNodeRemoveFromOpen);
+                                    this.mOpen.percolateUp(tile);
                                 }
+                            } else {
+                                addToOpen(tile, s, calculateHeurestic(tile, tileAt2), pathNodeRemoveFromOpen);
                             }
-                            i3 = i4 + 1;
                         }
                     }
                 }

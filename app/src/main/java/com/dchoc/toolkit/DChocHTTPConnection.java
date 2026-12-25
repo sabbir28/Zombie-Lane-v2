@@ -32,6 +32,9 @@ public class DChocHTTPConnection implements IHTTPConnection, Runnable {
         HttpConnection httpConnection2;
         InputStream inputStream;
         DChocByteArray dChocByteArrayCreateByteArrayForReading = null;
+        responseCode = -1;
+        inputStream = null;
+        httpConnection2 = null;
         try {
             if (smCancelCurrentRequest) {
                 responseCode = -1;
@@ -39,7 +42,10 @@ public class DChocHTTPConnection implements IHTTPConnection, Runnable {
                 httpConnection2 = null;
             } else {
                 httpConnection = (HttpConnection) Connector.open(this.request.getURL());
-                try {
+                responseCode = -1;
+        inputStream = null;
+        httpConnection2 = null;
+        try {
                     httpConnection.setRequestProperty("Accept-Encoding", "identity");
                     if (this.request.getData() != null) {
                         httpConnection.setRequestMethod(HttpConnection.POST);
@@ -60,7 +66,10 @@ public class DChocHTTPConnection implements IHTTPConnection, Runnable {
                     if (this.request.getData() != null) {
                         DataOutputStream dataOutputStreamOpenDataOutputStream = httpConnection.openDataOutputStream();
                         dataOutputStreamOpenDataOutputStream.write(this.request.getData().getBytes());
-                        try {
+                        responseCode = -1;
+        inputStream = null;
+        httpConnection2 = null;
+        try {
                             dataOutputStreamOpenDataOutputStream.flush();
                             dataOutputStreamOpenDataOutputStream.close();
                         } catch (IOException e) {
@@ -72,7 +81,10 @@ public class DChocHTTPConnection implements IHTTPConnection, Runnable {
                     if (httpConnection.getResponseCode() == 200) {
                         int length = (int) httpConnection.getLength();
                         inputStreamOpenInputStream = httpConnection.openInputStream();
-                        try {
+                        responseCode = -1;
+        inputStream = null;
+        httpConnection2 = null;
+        try {
                             if (length > 0) {
                                 byte[] bArr = new byte[length];
                                 int i = 0;
@@ -113,13 +125,19 @@ public class DChocHTTPConnection implements IHTTPConnection, Runnable {
             httpConnection = null;
         }
         if (inputStream != null) {
-            try {
+            responseCode = -1;
+        inputStream = null;
+        httpConnection2 = null;
+        try {
                 inputStream.close();
             } catch (Exception e5) {
             }
         }
         if (httpConnection2 != null) {
-            try {
+            responseCode = -1;
+        inputStream = null;
+        httpConnection2 = null;
+        try {
                 httpConnection2.close();
             } catch (Exception e6) {
             }

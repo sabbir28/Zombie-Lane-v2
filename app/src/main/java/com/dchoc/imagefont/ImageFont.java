@@ -48,21 +48,16 @@ public class ImageFont {
         while (i3 > 0) {
             int unsignedByte = iByteArray.readUnsignedByte();
             char c = (char) ((iByteArray.readByte() << 8) | iByteArray.readUnsignedByte());
-            int i4 = i3;
-            while (true) {
-                int i5 = unsignedByte - 1;
-                if (unsignedByte > 0) {
-                    int i6 = i4 - 1;
-                    this.mCharacterXs[i6] = (int) ((iByteArray.readInt() * 1.0f) + regionX);
-                    this.mCharacterYs[i6] = (int) ((iByteArray.readInt() * 1.0f) + regionY);
-                    this.mCharacterWidths[i6] = (byte) (iByteArray.readByte() * 1.0f);
-                    this.mCharacterHeights[i6] = (byte) (iByteArray.readByte() * 1.0f);
-                    this.mCharacterAscents[i6] = (byte) (iByteArray.readByte() * 1.0f);
-                    hashTablePut(c, i6);
-                    c = (char) (c + 1);
-                    i4 = i6;
-                    unsignedByte = i5;
-                }
+            while (unsignedByte > 0 && i3 > 0) {
+                unsignedByte--;
+                i3--;
+                this.mCharacterXs[i3] = (int) ((iByteArray.readInt() * 1.0f) + regionX);
+                this.mCharacterYs[i3] = (int) ((iByteArray.readInt() * 1.0f) + regionY);
+                this.mCharacterWidths[i3] = (byte) (iByteArray.readByte() * 1.0f);
+                this.mCharacterHeights[i3] = (byte) (iByteArray.readByte() * 1.0f);
+                this.mCharacterAscents[i3] = (byte) (iByteArray.readByte() * 1.0f);
+                hashTablePut(c, i3);
+                c = (char) (c + 1);
             }
         }
     }

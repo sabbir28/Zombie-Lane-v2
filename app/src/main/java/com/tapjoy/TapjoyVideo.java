@@ -152,8 +152,8 @@ public class TapjoyVideo {
                 BufferedInputStream bufferedInputStream;
                 File file;
                 Exception e;
-                BufferedInputStream bufferedInputStream = null;
-                File file = null;
+                bufferedInputStream = null;
+                file = null;
                 BufferedInputStream bufferedInputStream2 = null;
                 FileOutputStream fileOutputStream = null;
                 boolean z = false;

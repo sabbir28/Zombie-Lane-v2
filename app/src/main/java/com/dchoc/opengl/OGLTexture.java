@@ -1,5 +1,8 @@
 package com.dchoc.opengl;
 
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.opengl.GLUtils;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.graphics.Texture;
@@ -129,49 +132,16 @@ public class OGLTexture {
             System.out.println("OGLTexture.load() - unable to load " + this.mFilePath);
             return;
         }
-        PNGDecoder.setup(inputStreamLoadFile);
-        this.mWidth = PNGDecoder.getWidth();
-        this.mHeight = PNGDecoder.getHeight();
-        int i = 6408;
-        int i2 = 5121;
         try {
-            switch (this.mColorDepth) {
-                case 1:
-                    i2 = 32820;
-                    z = true;
-                    break;
-                case 2:
-                    i2 = 32819;
-                    z = true;
-                    break;
-                case 3:
-                    i = 6407;
-                    i2 = 33635;
-                    z = true;
-                    break;
-                default:
-                    z = false;
-                    break;
-            }
-            int i3 = z ? this.mWidth * this.mHeight * 2 : this.mWidth * this.mHeight * 4;
-            boolean z2 = !smUsePreAllocatedBuffer || i3 > smPreAllocatedBufferSize || smPreAllocatedByteBuffer == null;
-            if (z2) {
-                smPreAllocatedByteBuffer = null;
-                byteBufferCreateByteBuffer = BufferUtils.createByteBuffer(i3);
+            Bitmap bitmap = BitmapFactory.decodeStream(inputStreamLoadFile);
+            if (bitmap != null) {
+                this.mWidth = bitmap.getWidth();
+                this.mHeight = bitmap.getHeight();
+                GLUtils.texImage2D(3553, 0, bitmap, 0);
+                bitmap.recycle();
             } else {
-                smPreAllocatedByteBuffer.clear();
-                byteBufferCreateByteBuffer = smPreAllocatedByteBuffer;
+                System.out.println("OGLTexture.load() - BitmapFactory returned null for " + this.mFilePath);
             }
-            if (z) {
-                ShortBuffer shortBufferAsShortBuffer = byteBufferCreateByteBuffer.order(ByteOrder.nativeOrder()).asShortBuffer();
-                PNGDecoder.decodeRGBAIntoShortBuffer(shortBufferAsShortBuffer, this.mColorDepth);
-                buffer = shortBufferAsShortBuffer;
-            } else {
-                PNGDecoder.decodeRGBA_8888(byteBufferCreateByteBuffer);
-                buffer = byteBufferCreateByteBuffer;
-            }
-            buffer.flip();
-            gl11.glTexImage2D(3553, 0, i, this.mWidth, this.mHeight, 0, i, i2, buffer);
         } catch (Exception e2) {
             System.out.println("OGLTexture.load() - decoder error " + e2);
         }

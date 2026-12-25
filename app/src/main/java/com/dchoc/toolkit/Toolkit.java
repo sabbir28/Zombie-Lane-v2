@@ -1084,6 +1084,7 @@ public final class Toolkit extends GameCanvas implements PlayerListener {
         }
         vector = new Vector();
         i = 0;
+        i2 = 0;
         sm_languageName = (String[][]) Array.newInstance((Class<?>) String.class, i2, 2);
         sm_languageCode = new String[i2];
         i3 = 0;

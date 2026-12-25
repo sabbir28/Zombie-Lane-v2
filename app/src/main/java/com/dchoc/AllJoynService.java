@@ -592,6 +592,9 @@ public class AllJoynService extends Service {
     @Override // android.app.Service
     public void onCreate() {
         Log.i(TAG, "onCreate()");
+        if (this.mBus == null) {
+            return;
+        }
         startBusThread();
         this.mBackgroundHandler.connect();
         this.mBackgroundHandler.startDiscovery();
@@ -601,6 +604,9 @@ public class AllJoynService extends Service {
     @Override // android.app.Service
     public void onDestroy() {
         Log.i(TAG, "onDestroy()");
+        if (this.mBus == null || this.mBackgroundHandler == null) {
+            return;
+        }
         this.mBackgroundHandler.cancelDiscovery();
         this.mBackgroundHandler.disconnect();
         stopBusThread();

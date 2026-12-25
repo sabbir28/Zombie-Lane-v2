@@ -40,6 +40,7 @@ public class DCSurfaceView extends GLSurfaceView implements View.OnTouchListener
         this.inputChars = new char[1];
         this.aKeyData = new KeyCharacterMap.KeyData();
         setEGLConfigChooser(8, 8, 8, 8, 0, 0);
+        setPreserveEGLContextOnPause(true);
         getHolder().setFormat(1);
         this.mRenderer = new DCRenderer(context, displayable);
         setRenderer(this.mRenderer);

@@ -805,9 +805,11 @@ public class GameEngine {
                 iWrapper.playMusic(R.raw.sound_file_bg);
                 loading = false;
                 textureLoading = false;
-                if (DCiDead.getUsername().length() == 0) {
+                if (!com.dchoc.opengl.GdxOGLBackend.isActive() && DCiDead.getUsername().length() == 0) {
                     Handler alljoynHandler = DCiDead.getAlljoynHandler();
-                    alljoynHandler.sendMessage(alljoynHandler.obtainMessage(0));
+                    if (alljoynHandler != null) {
+                        alljoynHandler.sendMessage(alljoynHandler.obtainMessage(0));
+                    }
                 }
                 break;
         }

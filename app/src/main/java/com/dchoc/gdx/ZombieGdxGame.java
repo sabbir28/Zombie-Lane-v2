@@ -6,6 +6,7 @@ import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.dchoc.DCiDead;
 import com.dchoc.idead.Game;
 import com.dchoc.idead.GameEngine;
 import com.dchoc.opengl.GdxOGLBackend;
@@ -40,6 +41,7 @@ public class ZombieGdxGame extends ApplicationAdapter {
             GdxOGLBackend.init();
             OGL.init();
             DavinciUtilities.initialize();
+            DCiDead.initializeFonts();
             Game.getInstance().init(new GdxApplicationControl());
             if (GameEngine.getInstance() != null) {
                 engineActive = true;

@@ -111,6 +111,7 @@ public class SceneLoader {
                     ObjectLoader.loadUncompressed(dChocByteArray);
                     i7++;
                 } catch (EOFException e2) {
+                    break;
                 } catch (Exception e3) {
                     e3.printStackTrace();
                     SpriteObject.enableTexturePurging();

@@ -752,32 +752,23 @@ public class DavinciUtilities {
             }
             if (!animation.isFrameReference(frameCount)) {
                 int[][] renderables = animation.getFrame(frameCount).getRenderables();
-                int length = renderables.length;
-                while (true) {
-                    int i2 = length - 1;
-                    if (i2 >= 0) {
-                        int[] iArr = renderables[i2];
-                        int i3 = iArr[0];
-                        if (i3 == 1) {
-                            int i4 = iArr[3];
-                            int i5 = smImageReferences[i4] + i;
-                            if (i5 < 0) {
-                                i5 = 0;
-                            }
-                            smImageReferences[i4] = (short) i5;
-                            if (smImageIDs[i4] == TRACK_PIXELDATA) {
-                            }
-                            if (i4 == TRACK_IMAGEINDEX) {
-                            }
-                        } else if (i3 == 9) {
-                            animRefChange(iArr[4], i);
-                        } else if (i3 == 10) {
-                            int i6 = iArr[2];
-                            for (int i7 = 0; i7 < i6; i7++) {
-                                animRefChange(iArr[i7 + 3], i);
-                            }
+                for (int i2 = renderables.length - 1; i2 >= 0; i2--) {
+                    int[] iArr = renderables[i2];
+                    int i3 = iArr[0];
+                    if (i3 == 1) {
+                        int i4 = iArr[3];
+                        int i5 = smImageReferences[i4] + i;
+                        if (i5 < 0) {
+                            i5 = 0;
                         }
-                        length = i2;
+                        smImageReferences[i4] = (short) i5;
+                    } else if (i3 == 9) {
+                        animRefChange(iArr[4], i);
+                    } else if (i3 == 10) {
+                        int i6 = iArr[2];
+                        for (int i7 = 0; i7 < i6; i7++) {
+                            animRefChange(iArr[i7 + 3], i);
+                        }
                     }
                 }
             }

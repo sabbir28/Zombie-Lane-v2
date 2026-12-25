@@ -10,6 +10,7 @@ import com.dchoc.idead.Game;
 import com.dchoc.idead.GameEngine;
 import com.dchoc.opengl.GdxOGLBackend;
 import com.dchoc.opengl.OGL;
+import com.dchoc.spriteobject.DavinciUtilities;
 import com.dchoc.toolkit.Toolkit;
 
 /**
@@ -38,6 +39,7 @@ public class ZombieGdxGame extends ApplicationAdapter {
             Toolkit.initialize();
             GdxOGLBackend.init();
             OGL.init();
+            DavinciUtilities.initialize();
             Game.getInstance().init(new GdxApplicationControl());
             if (GameEngine.getInstance() != null) {
                 engineActive = true;
@@ -95,6 +97,9 @@ public class ZombieGdxGame extends ApplicationAdapter {
                     engine.load(loadingStep);
                 } catch (Throwable t) {
                     Gdx.app.error("ZombieGdx", "load(" + loadingStep + ") warning: " + t.getClass().getSimpleName() + ": " + t.getMessage(), t);
+                }
+                if (loadingStep == 0 || loadingStep == 20 || loadingStep == 50 || loadingStep == 80 || loadingStep == 99) {
+                    Gdx.app.log("ZombieGdx", "Completed load step " + loadingStep + " (state=" + engine.getState() + ")");
                 }
                 loadingStep++;
                 engineStatus = "Loading Zombie Lane: " + loadingStep + "%";

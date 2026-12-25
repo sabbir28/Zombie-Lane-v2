@@ -3,6 +3,8 @@ package com.dchoc.gdx;
 import android.os.Bundle;
 import com.badlogic.gdx.backends.android.AndroidApplication;
 import com.badlogic.gdx.backends.android.AndroidApplicationConfiguration;
+import com.dchoc.DCiDead;
+import com.dchoc.amagicbox.AMagicBox;
 import com.dchoc.toolkit.AndroidAssetLoader;
 import com.dchoc.toolkit.AndroidStorage;
 
@@ -18,6 +20,9 @@ public class ZombieGdxLauncher extends AndroidApplication {
         // Ensure DCiDead static initializers (Handlers) run on the main Looper thread
         try {
             Class.forName("com.dchoc.DCiDead");
+            if (DCiDead.aMBInstance == null) {
+                DCiDead.aMBInstance = AMagicBox.createNoOpInstance();
+            }
         } catch (Throwable ignored) {
         }
         AndroidApplicationConfiguration config = new AndroidApplicationConfiguration();

@@ -33,6 +33,16 @@ public final class AMagicBox {
     private Constants.Env env;
     private CRMEventSender eventSender;
     private EventsQueue eventsQueue;
+    private boolean noOp = false;
+
+    private AMagicBox() {
+        this.ctx = null;
+        this.noOp = true;
+    }
+
+    public static AMagicBox createNoOpInstance() {
+        return new AMagicBox();
+    }
     private FederalJobsProcessor fedJobsProcessor;
     private BlockingQueue<FederalJob> federalQueue;
     private boolean hasGoodOffset;
@@ -98,6 +108,9 @@ public final class AMagicBox {
     }
 
     public boolean trackEvent(String group, String type, Map<Constants.EventParameter, String> params) {
+        if (this.noOp) {
+            return true;
+        }
         if (Utils.isEmptyOrNull(group) || Utils.isEmptyOrNull(type)) {
             if (logEnabled) {
                 Log.e(TAG, String.format("Invalid arguments: check group:%s, type:%s", group, type));

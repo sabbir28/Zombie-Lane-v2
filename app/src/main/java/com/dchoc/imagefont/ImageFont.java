@@ -64,7 +64,6 @@ public class ImageFont {
                     unsignedByte = i5;
                 }
             }
-            i3 = i4;
         }
     }
 

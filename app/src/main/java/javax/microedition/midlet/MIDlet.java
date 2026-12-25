@@ -71,6 +71,41 @@ public abstract class MIDlet extends Activity {
     protected void onCreate(Bundle bundle) {
         super.onCreate(bundle);
         android.os.StrictMode.setThreadPolicy(new android.os.StrictMode.ThreadPolicy.Builder().permitAll().build());
+        Thread.setDefaultUncaughtExceptionHandler(new Thread.UncaughtExceptionHandler() {
+            @Override
+            public void uncaughtException(Thread thread, Throwable throwable) {
+                final String trace = Log.getStackTraceString(throwable);
+                Log.e("ZombieLaneCrash", trace);
+                new Thread(new Runnable() {
+                    @Override
+                    public void run() {
+                        android.os.Looper.prepare();
+                        try {
+                            new android.app.AlertDialog.Builder(MIDlet.this)
+                                .setTitle("Crash Report")
+                                .setMessage(trace)
+                                .setCancelable(false)
+                                .setPositiveButton("Close", new android.content.DialogInterface.OnClickListener() {
+                                    @Override
+                                    public void onClick(android.content.DialogInterface dialog, int which) {
+                                        Process.killProcess(Process.myPid());
+                                        System.exit(1);
+                                    }
+                                })
+                                .show();
+                            android.os.Looper.loop();
+                        } catch (Throwable ignored) {
+                            Process.killProcess(Process.myPid());
+                            System.exit(1);
+                        }
+                    }
+                }).start();
+                try {
+                    Thread.sleep(60000L);
+                } catch (InterruptedException ignored) {
+                }
+            }
+        });
         pids.add(Integer.valueOf(Process.myPid()));
         if (isCreated) {
             if (pids.size() > 1) {

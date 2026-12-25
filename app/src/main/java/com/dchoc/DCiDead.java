@@ -2013,25 +2013,32 @@ public class DCiDead extends DChocMIDlet implements ApplicationControl {
             GameEngine.loading = true;
             GameEngine.textureLoading = true;
             smInitialLoading = true;
+            updateLoadingStatus("Initializing database...");
             android.util.Log.i("ZombieInit", "1: initDatabase");
             initDatabase();
+            updateLoadingStatus("Initializing audio...");
             android.util.Log.i("ZombieInit", "2: initSounds");
             initSounds();
+            updateLoadingStatus("Initializing OpenGL...");
             android.util.Log.i("ZombieInit", "3: OGL.init");
             OGL.init();
+            updateLoadingStatus("Loading settings...");
             android.util.Log.i("ZombieInit", "4: SettingsWrapper.init");
             SettingsWrapper.init();
+            updateLoadingStatus("Loading game assets & textures...");
             android.util.Log.i("ZombieInit", "5: initializeGraphics/LoadingScreen");
             if (!AssetServerPackageLoader.smScheduleDownload) {
                 try {
                     initializeGraphics();
                     android.util.Log.i("ZombieInit", "5a: initializeGraphics done");
+                    updateLoadingStatus("Loading splash screen...");
                     initializeLoadingScreen();
                     android.util.Log.i("ZombieInit", "5b: initializeLoadingScreen done");
                 } catch (Throwable t) {
                     android.util.Log.e("ZombieInit", "5 error", t);
                 }
             }
+            updateLoadingStatus("Starting game...");
             android.util.Log.i("ZombieInit", "6: Event.initialize");
             Event.initialize();
             android.util.Log.i("ZombieInit", "7: getFortumoPaymentPendingStatus");
@@ -2211,8 +2218,23 @@ public class DCiDead extends DChocMIDlet implements ApplicationControl {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
+    private static void updateLoadingStatus(final String status) {
+        progressHandler.post(new Runnable() {
+            @Override
+            public void run() {
+                if (smProgressDialog != null && smProgressDialog.isShowing()) {
+                    smProgressDialog.setMessage(status);
+                }
+            }
+        });
+    }
+
     public static void progressDialogShow() {
-        smProgressDialogShown = false;
+        if (smProgressDialog != null) {
+            smProgressDialog.setCancelable(true);
+            smProgressDialog.show();
+            smProgressDialogShown = true;
+        }
     }
 
     /* JADX INFO: Access modifiers changed from: private */

@@ -39,6 +39,10 @@ public class OGL {
     private static float[] smVertexBuffer;
 
     public static void applyDefaults() {
+        if (GdxOGLBackend.isActive()) {
+            setClip(0, 0, com.badlogic.gdx.Gdx.graphics.getWidth(), com.badlogic.gdx.Gdx.graphics.getHeight());
+            return;
+        }
         if (MIDlet.isPaused()) {
             return;
         }
@@ -70,6 +74,10 @@ public class OGL {
     }
 
     public static void drawLine(int i, int i2, int i3, int i4) {
+        if (GdxOGLBackend.isActive()) {
+            GdxOGLBackend.drawLine(i, i2, i3, i4, smColor, smParameters[smParametersIndex], smScreenScaleX, smScreenScaleY);
+            return;
+        }
         if (MIDlet.isPaused()) {
             return;
         }
@@ -106,6 +114,10 @@ public class OGL {
     }
 
     public static void drawRect(int i, int i2, int i3, int i4) {
+        if (GdxOGLBackend.isActive()) {
+            GdxOGLBackend.drawRect(i, i2, i3, i4, smColor, smParameters[smParametersIndex], smScreenScaleX, smScreenScaleY);
+            return;
+        }
         if (MIDlet.isPaused()) {
             return;
         }
@@ -153,6 +165,10 @@ public class OGL {
     }
 
     public static void drawTexture(OGLRegion oGLRegion, float f, float f2, int i, int i2, int i3) {
+        if (GdxOGLBackend.isActive()) {
+            GdxOGLBackend.drawTexture(oGLRegion, f, f2, i2, i3, smParameters[smParametersIndex], smScreenScaleX, smScreenScaleY);
+            return;
+        }
         float f3;
         int i4;
         float f4;
@@ -352,6 +368,10 @@ public class OGL {
     }
 
     public static void fillRect(int i, int i2, int i3, int i4) {
+        if (GdxOGLBackend.isActive()) {
+            GdxOGLBackend.fillRect(i, i2, i3, i4, smColor, smParameters[smParametersIndex], smScreenScaleX, smScreenScaleY);
+            return;
+        }
         if (MIDlet.isPaused()) {
             return;
         }
@@ -393,6 +413,10 @@ public class OGL {
     }
 
     public static void fillRectGradient(int i, int i2, int i3, int i4, boolean z) {
+        if (GdxOGLBackend.isActive()) {
+            GdxOGLBackend.fillRect(i, i2, i3, i4, smColor, smParameters[smParametersIndex], smScreenScaleX, smScreenScaleY);
+            return;
+        }
         if (MIDlet.isPaused()) {
             return;
         }
@@ -702,6 +726,14 @@ public class OGL {
     }
 
     public static void setClip(int i, int i2, int i3, int i4) {
+        if (GdxOGLBackend.isActive()) {
+            smClipX = i;
+            smClipY = i2;
+            smClipWidth = i3;
+            smClipHeight = i4;
+            GdxOGLBackend.setClip(i, i2, i3, i4);
+            return;
+        }
         if (MIDlet.isPaused()) {
             return;
         }

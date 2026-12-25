@@ -1250,6 +1250,9 @@ public class DavinciUtilities {
             smBundleType[i5] = 1;
         }
         for (int i7 = 0; i7 < i; i7++) {
+            if (i7 % 50 == 0 && i > 0) {
+                com.dchoc.DCiDead.updateLoadingProgress(20 + ((i7 * 65) / i), "Loading bundle " + (i7 + 1) + "/" + i + "...");
+            }
             try {
                 DChocByteArray resourceByteArray3 = Toolkit.getResourceByteArray(smBundleType[i7] == 0 ? BUNDLE_PREFIX + i7 + "/" + AppEventsConstants.EVENT_PARAM_VALUE_NO : ServerBundle.SERVER_FILES_LOCALPATH_PREFIX + BUNDLE_PREFIX + i7 + FileWrapper.FILE_SEPARATOR + getVersionText(smBundleVersions[i7]) + FileWrapper.FILE_SEPARATOR + AppEventsConstants.EVENT_PARAM_VALUE_NO);
                 if (resourceByteArray3 != null) {

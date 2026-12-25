@@ -2013,32 +2013,32 @@ public class DCiDead extends DChocMIDlet implements ApplicationControl {
             GameEngine.loading = true;
             GameEngine.textureLoading = true;
             smInitialLoading = true;
-            updateLoadingStatus("Initializing database...");
+            updateLoadingProgress(5, "Initializing database...");
             android.util.Log.i("ZombieInit", "1: initDatabase");
             initDatabase();
-            updateLoadingStatus("Initializing audio...");
+            updateLoadingProgress(10, "Initializing audio...");
             android.util.Log.i("ZombieInit", "2: initSounds");
             initSounds();
-            updateLoadingStatus("Initializing OpenGL...");
+            updateLoadingProgress(15, "Initializing OpenGL...");
             android.util.Log.i("ZombieInit", "3: OGL.init");
             OGL.init();
-            updateLoadingStatus("Loading settings...");
+            updateLoadingProgress(20, "Loading settings...");
             android.util.Log.i("ZombieInit", "4: SettingsWrapper.init");
             SettingsWrapper.init();
-            updateLoadingStatus("Loading game assets & textures...");
+            updateLoadingProgress(20, "Loading game assets & textures...");
             android.util.Log.i("ZombieInit", "5: initializeGraphics/LoadingScreen");
             if (!AssetServerPackageLoader.smScheduleDownload) {
                 try {
                     initializeGraphics();
                     android.util.Log.i("ZombieInit", "5a: initializeGraphics done");
-                    updateLoadingStatus("Loading splash screen...");
+                    updateLoadingProgress(90, "Loading splash screen...");
                     initializeLoadingScreen();
                     android.util.Log.i("ZombieInit", "5b: initializeLoadingScreen done");
                 } catch (Throwable t) {
                     android.util.Log.e("ZombieInit", "5 error", t);
                 }
             }
-            updateLoadingStatus("Starting game...");
+            updateLoadingProgress(95, "Starting game...");
             android.util.Log.i("ZombieInit", "6: Event.initialize");
             Event.initialize();
             android.util.Log.i("ZombieInit", "7: getFortumoPaymentPendingStatus");
@@ -2218,11 +2218,12 @@ public class DCiDead extends DChocMIDlet implements ApplicationControl {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    private static void updateLoadingStatus(final String status) {
+    public static void updateLoadingProgress(final int percent, final String status) {
         progressHandler.post(new Runnable() {
             @Override
             public void run() {
-                if (smProgressDialog != null && smProgressDialog.isShowing()) {
+                if (smProgressDialog != null) {
+                    smProgressDialog.setProgress(percent);
                     smProgressDialog.setMessage(status);
                 }
             }
@@ -2231,6 +2232,8 @@ public class DCiDead extends DChocMIDlet implements ApplicationControl {
 
     public static void progressDialogShow() {
         if (smProgressDialog != null) {
+            smProgressDialog.setProgressStyle(ProgressDialog.STYLE_HORIZONTAL);
+            smProgressDialog.setMax(100);
             smProgressDialog.setCancelable(true);
             smProgressDialog.show();
             smProgressDialogShown = true;

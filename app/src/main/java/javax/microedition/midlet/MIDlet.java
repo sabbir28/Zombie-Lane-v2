@@ -85,6 +85,16 @@ public abstract class MIDlet extends Activity {
                                 .setTitle("Crash Report")
                                 .setMessage(trace)
                                 .setCancelable(false)
+                                .setNeutralButton("Copy", new android.content.DialogInterface.OnClickListener() {
+                                    @Override
+                                    public void onClick(android.content.DialogInterface dialog, int which) {
+                                        android.content.ClipboardManager cm = (android.content.ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+                                        if (cm != null) {
+                                            cm.setPrimaryClip(android.content.ClipData.newPlainText("Crash Report", trace));
+                                        }
+                                        android.widget.Toast.makeText(MIDlet.this, "Copied to clipboard", android.widget.Toast.LENGTH_SHORT).show();
+                                    }
+                                })
                                 .setPositiveButton("Close", new android.content.DialogInterface.OnClickListener() {
                                     @Override
                                     public void onClick(android.content.DialogInterface dialog, int which) {

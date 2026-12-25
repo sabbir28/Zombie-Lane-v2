@@ -163,12 +163,12 @@ public class PlacePickerFragment extends PickerFragment<GraphPlace> {
                 /* JADX WARN: Type inference failed for: r5v1, types: [java.lang.Object[]] */
                 @Override // java.lang.Runnable
                 public void run() {
-                    ?? r1 = 0;
-                    r1 = 0;
-                    r1 = 0;
-                    r1 = 0;
-                    r1 = 0;
-                    r1 = 0;
+                    FacebookException r1 = null;
+                    r1 = null;
+                    r1 = null;
+                    r1 = null;
+                    r1 = null;
+                    r1 = null;
                     try {
                         try {
                             PlacePickerFragment.this.loadData(true);
@@ -206,9 +206,9 @@ public class PlacePickerFragment extends PickerFragment<GraphPlace> {
                             }
                         }
                     } catch (Throwable th) {
-                        if (r1 != 0) {
-                            ?? onErrorListener4 = PlacePickerFragment.this.getOnErrorListener();
-                            if (onErrorListener4 != 0) {
+                        if (r1 != null) {
+                            PickerFragment.OnErrorListener onErrorListener4 = PlacePickerFragment.this.getOnErrorListener();
+                            if (onErrorListener4 != null) {
                                 onErrorListener4.onError(PlacePickerFragment.this, r1);
                             } else {
                                 Logger.log(LoggingBehavior.REQUESTS, PlacePickerFragment.TAG, "Error loading data : %s", (Object[]) new Object[]{r1});

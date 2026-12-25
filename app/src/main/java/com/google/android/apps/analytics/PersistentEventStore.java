@@ -680,7 +680,7 @@ class PersistentEventStore implements EventStore {
     @Override // com.google.android.apps.analytics.EventStore
     public void startNewVisit() throws Throwable {
         Cursor cursorQuery;
-        ?? r1 = 1;
+        int r1 = 1;
         this.sessionUpdated = false;
         this.useStoredVisitorVars = true;
         this.numStoredEvents = getNumStoredEvents();

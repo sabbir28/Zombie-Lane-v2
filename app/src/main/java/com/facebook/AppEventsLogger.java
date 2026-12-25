@@ -318,9 +318,9 @@ public class AppEventsLogger {
             Exception e;
             ObjectInputStream objectInputStream2 = null;
             synchronized (staticLock) {
-                ?? r1 = isLoaded;
+                boolean r1 = isLoaded;
                 try {
-                    if (r1 == 0) {
+                    if (!r1) {
                         try {
                             objectInputStream = new ObjectInputStream(context.openFileInput(PERSISTED_SESSION_INFO_FILENAME));
                             try {

@@ -795,14 +795,32 @@ public final class Toolkit extends GameCanvas implements PlayerListener {
     }
 
     public static int getScreenHeight() {
-        int width = sm_instance.getWidth();
-        int height = sm_instance.getHeight();
+        int width;
+        int height;
+        if (sm_instance != null) {
+            width = sm_instance.getWidth();
+            height = sm_instance.getHeight();
+        } else if (com.badlogic.gdx.Gdx.graphics != null) {
+            width = com.badlogic.gdx.Gdx.graphics.getWidth();
+            height = com.badlogic.gdx.Gdx.graphics.getHeight();
+        } else {
+            return 480;
+        }
         return width < height ? width : height;
     }
 
     public static int getScreenWidth() {
-        int width = sm_instance.getWidth();
-        int height = sm_instance.getHeight();
+        int width;
+        int height;
+        if (sm_instance != null) {
+            width = sm_instance.getWidth();
+            height = sm_instance.getHeight();
+        } else if (com.badlogic.gdx.Gdx.graphics != null) {
+            width = com.badlogic.gdx.Gdx.graphics.getWidth();
+            height = com.badlogic.gdx.Gdx.graphics.getHeight();
+        } else {
+            return 800;
+        }
         return height > width ? height : width;
     }
 

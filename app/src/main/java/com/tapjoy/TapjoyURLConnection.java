@@ -50,7 +50,7 @@ public class TapjoyURLConnection {
                         }
                         sb.append(line + '\n');
                     }
-                    String string = sb.toString();
+                    string = sb.toString();
                     TapjoyLog.i(TAPJOY_URL_CONNECTION, "--------------------");
                     TapjoyLog.i(TAPJOY_URL_CONNECTION, "response size: " + string.length());
                     TapjoyLog.i(TAPJOY_URL_CONNECTION, "response: ");

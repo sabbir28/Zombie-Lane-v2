@@ -15,6 +15,18 @@ public class GoogleAnalyticsTracker {
     public void startNewSession(String accountId, int dispatchPeriod, Context context) {
     }
 
+    public void start(String accountId, int dispatchPeriod, Context context) {
+    }
+
+    public void addTransaction(Transaction transaction) {
+    }
+
+    public void addItem(Item item) {
+    }
+
+    public void trackTransactions() {
+    }
+
     public void trackPageView(String pageUrl) {
     }
 

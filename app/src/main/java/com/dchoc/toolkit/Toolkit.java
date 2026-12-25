@@ -942,6 +942,9 @@ public final class Toolkit extends GameCanvas implements PlayerListener {
     }
 
     public static String getToolkitProperty(int i) {
+        if (sm_properties == null || i < 1 || i > sm_properties.length) {
+            return null;
+        }
         return sm_properties[i - 1];
     }
 

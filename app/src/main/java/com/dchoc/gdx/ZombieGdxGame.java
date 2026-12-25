@@ -10,6 +10,7 @@ import com.dchoc.idead.Game;
 import com.dchoc.idead.GameEngine;
 import com.dchoc.opengl.GdxOGLBackend;
 import com.dchoc.opengl.OGL;
+import com.dchoc.toolkit.Toolkit;
 
 /**
  * Core libGDX ApplicationAdapter entry point for Zombie Lane.
@@ -34,6 +35,7 @@ public class ZombieGdxGame extends ApplicationAdapter {
         uiCamera.setToOrtho(false, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
 
         try {
+            Toolkit.initialize();
             GdxOGLBackend.init();
             OGL.init();
             Game.getInstance().init(new GdxApplicationControl());

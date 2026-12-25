@@ -110,6 +110,7 @@ public class GameEngine {
     private SocialGameCenter mGameCenter;
     private boolean mGetAccountInformation;
     private GetAccountInformation mGetAccountInformationServlet;
+    private boolean mFirstState2Logged = false;
     private boolean mGetTimers;
     private GetTimers mGetTimersServlet;
     private int mIntroTransitionTimer;
@@ -943,16 +944,23 @@ public class GameEngine {
                         }
                         this.mTouchManager.pushEvent(touchEventPopEvent);
                     }
+                    boolean trace = (this.mState == 2 && !this.mFirstState2Logged);
+                    if (trace) android.util.Log.i("ZombieInit", "S2: 1 Servlets/Profile/Anim");
                     ServletsManager.logicUpdate(i);
                     PlayerProfile.logicUpdate(i);
                     LocalNotificationManager.logicUpdate(i);
                     AnimationsManager.logicUpdate(i);
                     if (HUD.isSceneActive()) {
+                        if (trace) android.util.Log.i("ZombieInit", "S2: 2 MissionManager");
                         MissionManager.logicUpdate(i);
+                        if (trace) android.util.Log.i("ZombieInit", "S2: 3 EventManager");
                         EventManager.logicUpdate(i);
+                        if (trace) android.util.Log.i("ZombieInit", "S2: 4 SpawningManager");
                         SpawningManager.logicUpdate(i);
+                        if (trace) android.util.Log.i("ZombieInit", "S2: 5 mScene.logicUpdate");
                         this.mScene.logicUpdate(i);
                     }
+                    if (trace) android.util.Log.i("ZombieInit", "S2: 6 TutorialFlow");
                     if (TutorialFlow.isCompleted()) {
                         if (AlljoynBridge.getInstance().isServiceStarted() && !AlljoynBridge.channelStarted && PlayerProfile.getProfile().getUserID() != null) {
                             AlljoynBridge.getInstance().setConnectionState(1);
@@ -976,7 +984,12 @@ public class GameEngine {
                     } else {
                         TutorialFlow.logicUpdate(i);
                     }
+                    if (trace) android.util.Log.i("ZombieInit", "S2: 7 HUD.logicUpdate");
                     HUD.logicUpdate(i);
+                    if (trace) {
+                        android.util.Log.i("ZombieInit", "S2: 8 DONE");
+                        this.mFirstState2Logged = true;
+                    }
                     if (openRateMeWindow) {
                         WindowManager.openWindow(31);
                         openRateMeWindow = false;

@@ -197,7 +197,9 @@ public class Game implements FlowHandler {
             case 0:
                 OGL.setColorRGB(16777215);
                 OGL.fillRect(0, 0, Toolkit.getScreenWidth(), Toolkit.getScreenHeight());
-                this.mDChocLogo.draw(Toolkit.getScreenWidth() >> 1, Toolkit.getScreenHeight() >> 1);
+                if (this.mDChocLogo != null) {
+                    this.mDChocLogo.draw(Toolkit.getScreenWidth() >> 1, Toolkit.getScreenHeight() >> 1);
+                }
                 break;
             case 2:
                 if (this.mGameEngine != null) {

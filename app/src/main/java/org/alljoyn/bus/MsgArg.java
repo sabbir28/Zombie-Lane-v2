@@ -389,7 +389,6 @@ final class MsgArg {
                         th = th2;
                         break;
                     }
-                    break;
                 case 'b':
                     set(j, str, ((Boolean) obj).booleanValue());
                     return;

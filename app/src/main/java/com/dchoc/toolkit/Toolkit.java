@@ -1997,7 +1997,7 @@ public final class Toolkit extends GameCanvas implements PlayerListener {
                 } else {
                     try {
                         sm_currentMusic.start();
-                    } catch (MediaException ignored) {
+                    } catch (Exception ignored) {
                     }
                 }
             }

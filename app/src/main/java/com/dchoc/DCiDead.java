@@ -2013,16 +2013,27 @@ public class DCiDead extends DChocMIDlet implements ApplicationControl {
             GameEngine.loading = true;
             GameEngine.textureLoading = true;
             smInitialLoading = true;
+            android.util.Log.i("ZombieInit", "1: initDatabase");
             initDatabase();
+            android.util.Log.i("ZombieInit", "2: initSounds");
             initSounds();
+            android.util.Log.i("ZombieInit", "3: OGL.init");
             OGL.init();
+            android.util.Log.i("ZombieInit", "4: SettingsWrapper.init");
             SettingsWrapper.init();
+            android.util.Log.i("ZombieInit", "5: initializeGraphics/LoadingScreen");
             if (!AssetServerPackageLoader.smScheduleDownload) {
                 initializeGraphics();
                 initializeLoadingScreen();
             }
+            android.util.Log.i("ZombieInit", "6: Event.initialize");
             Event.initialize();
-            getFortumoPaymentPendingStatus();
+            android.util.Log.i("ZombieInit", "7: getFortumoPaymentPendingStatus");
+            try {
+                getFortumoPaymentPendingStatus();
+            } catch (Throwable ignored) {
+            }
+            android.util.Log.i("ZombieInit", "8: done initialize");
             mName = getSavedUserName();
             MultiplayerTutorial.getInstance().setCompleted(getMultiplayerTutorialState());
             mNeighboursNames = (HashMap) getNeighbourNames();

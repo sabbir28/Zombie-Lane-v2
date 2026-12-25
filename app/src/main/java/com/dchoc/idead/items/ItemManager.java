@@ -3,6 +3,7 @@ package com.dchoc.idead.items;
 import com.dchoc.collection.HashTable;
 import com.dchoc.idead.player.Inventory;
 import com.dchoc.idead.player.PlayerProfile;
+import com.dchoc.toolkit.DChocByteArray;
 import com.dchoc.toolkit.ResourceIDs;
 import com.dchoc.toolkit.Toolkit;
 import com.dchoc.toolkit.ToolkitHelpers;

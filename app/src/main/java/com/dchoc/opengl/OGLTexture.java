@@ -58,7 +58,7 @@ public class OGLTexture {
         if (smTotalSystemMemory == 0) {
             calculateBufferSize();
         }
-        if (smUsePreAllocatedBuffer && smPreAllocatedByteBuffer == null) {
+        if (!GdxOGLBackend.isActive() && smUsePreAllocatedBuffer && smPreAllocatedByteBuffer == null) {
             smPreAllocatedByteBuffer = ByteBuffer.allocateDirect(smPreAllocatedBufferSize);
         }
     }

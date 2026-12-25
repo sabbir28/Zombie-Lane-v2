@@ -4,6 +4,7 @@ import com.dchoc.DCiDead;
 import com.dchoc.collection.HashTable;
 import com.dchoc.idead.GameEngine;
 import com.dchoc.idead.isometric.IsometricScene;
+import com.dchoc.toolkit.DChocByteArray;
 import com.dchoc.toolkit.ResourceIDs;
 import com.dchoc.toolkit.Toolkit;
 import java.util.Vector;

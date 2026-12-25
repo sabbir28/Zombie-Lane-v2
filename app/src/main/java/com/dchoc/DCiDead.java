@@ -2023,10 +2023,14 @@ public class DCiDead extends DChocMIDlet implements ApplicationControl {
             SettingsWrapper.init();
             android.util.Log.i("ZombieInit", "5: initializeGraphics/LoadingScreen");
             if (!AssetServerPackageLoader.smScheduleDownload) {
-                initializeGraphics();
-                android.util.Log.i("ZombieInit", "5a: initializeGraphics done");
-                initializeLoadingScreen();
-                android.util.Log.i("ZombieInit", "5b: initializeLoadingScreen done");
+                try {
+                    initializeGraphics();
+                    android.util.Log.i("ZombieInit", "5a: initializeGraphics done");
+                    initializeLoadingScreen();
+                    android.util.Log.i("ZombieInit", "5b: initializeLoadingScreen done");
+                } catch (Throwable t) {
+                    android.util.Log.e("ZombieInit", "5 error", t);
+                }
             }
             android.util.Log.i("ZombieInit", "6: Event.initialize");
             Event.initialize();

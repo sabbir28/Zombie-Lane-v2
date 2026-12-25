@@ -2514,7 +2514,7 @@ public class DCiDead extends DChocMIDlet implements ApplicationControl {
             boolean logThis = !smLoggedFirstDraw;
             if (logThis) {
                 smLoggedFirstDraw = true;
-                android.util.Log.i("ZombieInit", "doDraw: 1 entering live GameEngine state 2! glReady=" + Toolkit.isGlReady() + " disable=" + smDisableDrawing);
+                android.util.Log.i("ZombieInit", "doDraw: 1 entering live GameEngine state 2! text(1242)=" + Toolkit.getText(1242));
             }
             if (Toolkit.isGlReady() && !smDisableDrawing) {
                 try {
@@ -3146,6 +3146,10 @@ public class DCiDead extends DChocMIDlet implements ApplicationControl {
 
     @Override // com.dchoc.toolkit.DChocMIDlet
     public void touchEventOccurred(int[][] iArr, int[] iArr2) {
+        if (GameEngine.getInstance() != null && GameEngine.getInstance().getState() == 2) {
+            GameEngine.getInstance().touchEventOccurred(iArr, iArr2);
+            return;
+        }
         if (mLoading || mCurrentFlowProcessor == null) {
             return;
         }

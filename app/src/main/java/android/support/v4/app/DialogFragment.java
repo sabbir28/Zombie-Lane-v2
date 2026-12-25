@@ -9,7 +9,6 @@ import android.support.annotation.IntDef;
 import android.support.annotation.NonNull;
 import android.view.LayoutInflater;
 import android.view.View;
-import com.flurry.org.apache.avro.Protocol;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 
@@ -36,7 +35,7 @@ public class DialogFragment extends Fragment implements DialogInterface.OnCancel
     int mBackStackId = -1;
 
     @Retention(RetentionPolicy.SOURCE)
-    @IntDef({0, Protocol.VERSION, 2, 3})
+    @IntDef({0, 1, 2, 3})
     private @interface DialogStyle {
     }
 

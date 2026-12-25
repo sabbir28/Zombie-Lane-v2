@@ -11,7 +11,6 @@ import android.util.Log;
 import android.view.View;
 import android.view.ViewParent;
 import android.view.accessibility.AccessibilityEvent;
-import com.flurry.org.apache.avro.Protocol;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.reflect.Method;
@@ -45,32 +44,32 @@ public class ViewCompat {
     private static final String TAG = "ViewCompat";
 
     @Retention(RetentionPolicy.SOURCE)
-    @IntDef({0, Protocol.VERSION, 2})
+    @IntDef({0, 1, 2})
     private @interface AccessibilityLiveRegion {
     }
 
     @Retention(RetentionPolicy.SOURCE)
-    @IntDef({0, Protocol.VERSION, 2, 4})
+    @IntDef({0, 1, 2, 4})
     private @interface ImportantForAccessibility {
     }
 
     @Retention(RetentionPolicy.SOURCE)
-    @IntDef({0, Protocol.VERSION, 2})
+    @IntDef({0, 1, 2})
     private @interface LayerType {
     }
 
     @Retention(RetentionPolicy.SOURCE)
-    @IntDef({0, Protocol.VERSION, 2, 3})
+    @IntDef({0, 1, 2, 3})
     private @interface LayoutDirectionMode {
     }
 
     @Retention(RetentionPolicy.SOURCE)
-    @IntDef({0, Protocol.VERSION, Protocol.VERSION})
+    @IntDef({0, 1, 1})
     private @interface OverScroll {
     }
 
     @Retention(RetentionPolicy.SOURCE)
-    @IntDef({0, Protocol.VERSION})
+    @IntDef({0, 1})
     private @interface ResolvedLayoutDirectionMode {
     }
 

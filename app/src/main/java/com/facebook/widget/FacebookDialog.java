@@ -697,10 +697,6 @@ public class FacebookDialog {
         }
 
         @Override // com.facebook.widget.FacebookDialog.PhotoDialogBuilderBase
-        public /* bridge */ /* synthetic */ PhotoDialogBuilderBase setFriends(List list) {
-            return setFriends((List<String>) list);
-        }
-
         @Override // com.facebook.widget.FacebookDialog.PhotoDialogBuilderBase
         public PhotoMessageDialogBuilder setFriends(List<String> list) {
             return this;

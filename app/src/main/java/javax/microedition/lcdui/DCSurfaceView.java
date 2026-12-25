@@ -72,7 +72,7 @@ public class DCSurfaceView extends GLSurfaceView implements View.OnTouchListener
     private float getDistance(MotionEvent motionEvent) {
         float x = motionEvent.getX(0) - motionEvent.getX(1);
         float y = motionEvent.getY(0) - motionEvent.getY(1);
-        return FloatMath.sqrt((x * x) + (y * y));
+        return (float) Math.sqrt((x * x) + (y * y));
     }
 
     private int getEventType(KeyEvent keyEvent) {

@@ -27,7 +27,7 @@ public class Task<TResult> {
     public static <TResult> Task<TResult>.TaskCompletionSource create() {
         Task<TResult> task = new Task<>();
         task.getClass();
-        return new TaskCompletionSource();
+        return task.new TaskCompletionSource();
     }
 
     public boolean isCompleted() {
@@ -98,7 +98,7 @@ public class Task<TResult> {
 
     /* JADX WARN: Multi-variable type inference failed */
     public <TOut> Task<TOut> cast() {
-        return this;
+        return (Task<TOut>) this;
     }
 
     public Task<Void> makeVoid() {
@@ -151,7 +151,7 @@ public class Task<TResult> {
         final AtomicInteger count = new AtomicInteger(tasks.size());
         final AtomicBoolean isCancelled = new AtomicBoolean(false);
         for (Task<?> task : tasks) {
-            task.continueWith(new Continuation<Object, Void>() { // from class: bolts.Task.3
+            ((Task<Object>) task).continueWith(new Continuation<Object, Void>() { // from class: bolts.Task.3
                 @Override // bolts.Continuation
                 public Void then(Task<Object> task2) {
                     if (task2.isFaulted()) {
@@ -192,7 +192,7 @@ public class Task<TResult> {
             /* JADX WARN: Can't rename method to resolve collision */
             @Override // bolts.Continuation
             public Task<Void> then(Task<Void> task) throws Exception {
-                return ((Boolean) predicate.call()).booleanValue() ? Task.forResult(null).onSuccessTask(continuation, executor).onSuccessTask((Continuation) predicateContinuation.get(), executor) : Task.forResult(null);
+                return ((Boolean) predicate.call()).booleanValue() ? Task.<Void>forResult(null).onSuccessTask(continuation, executor).onSuccessTask((Continuation) predicateContinuation.get(), executor) : Task.forResult(null);
             }
         });
         return makeVoid().continueWithTask((Continuation) predicateContinuation.get(), executor);

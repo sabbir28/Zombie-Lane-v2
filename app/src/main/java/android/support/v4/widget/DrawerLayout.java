@@ -25,7 +25,6 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.accessibility.AccessibilityEvent;
-import com.flurry.org.apache.avro.Protocol;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.util.List;
@@ -87,12 +86,12 @@ public class DrawerLayout extends ViewGroup {
     }
 
     @Retention(RetentionPolicy.SOURCE)
-    @IntDef({0, Protocol.VERSION, 2})
+    @IntDef({0, 1, 2})
     private @interface LockMode {
     }
 
     @Retention(RetentionPolicy.SOURCE)
-    @IntDef({0, Protocol.VERSION, 2})
+    @IntDef({0, 1, 2})
     private @interface State {
     }
 

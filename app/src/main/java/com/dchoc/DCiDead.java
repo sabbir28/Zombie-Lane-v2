@@ -3017,7 +3017,11 @@ public class DCiDead extends DChocMIDlet implements ApplicationControl {
         if (USE_FLURRY_ANALYTICS && !this.m_appStarted) {
             FlurryAgent.onStartSession(MIDlet.getMIDletInstance(), "ZPSIGPCAMTNG4LKQCXZ4");
             FlurryAgent.initializeAds(MIDlet.getMIDletInstance());
-            String deviceId = ((TelephonyManager) MIDlet.getMIDletInstance().getSystemService("phone")).getDeviceId();
+            String deviceId = null;
+            try {
+                deviceId = ((TelephonyManager) MIDlet.getMIDletInstance().getSystemService("phone")).getDeviceId();
+            } catch (Exception e) {
+            }
             if (deviceId == null || deviceId.length() == 0) {
                 deviceId = DeviceWrapper.getUDID();
             }

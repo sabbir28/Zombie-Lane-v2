@@ -19,4 +19,10 @@ public class PayPal {
     public Intent checkout(PayPalPayment payment, Context context) {
         return new Intent();
     }
+
+    public void setLanguage(String language) {
+    }
+
+    public void setShippingEnabled(boolean enabled) {
+    }
 }

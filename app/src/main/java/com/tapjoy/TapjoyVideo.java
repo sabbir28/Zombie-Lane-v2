@@ -103,7 +103,6 @@ public class TapjoyVideo {
                             z2 = file2.length() == 0;
                             z = false;
                         } catch (SocketTimeoutException e) {
-                            e = e;
                             fileOutputStream = fileOutputStream2;
                             bufferedInputStream2 = bufferedInputStream;
                             TapjoyLog.e(TapjoyVideo.TAPJOY_VIDEO, "Network timeout: " + e.toString());
@@ -111,23 +110,18 @@ public class TapjoyVideo {
                             z = true;
                             z2 = true;
                         } catch (Exception e2) {
-                            e = e2;
                             fileOutputStream = fileOutputStream2;
-                            TapjoyLog.e(TapjoyVideo.TAPJOY_VIDEO, "Error caching image file: " + e.toString());
+                            TapjoyLog.e(TapjoyVideo.TAPJOY_VIDEO, "Error caching image file: " + e2.toString());
                             z = true;
                             z2 = false;
                         }
                     } catch (SocketTimeoutException e3) {
-                        e = e3;
                         bufferedInputStream2 = bufferedInputStream;
                     } catch (Exception e4) {
-                        e = e4;
                     }
                 } catch (SocketTimeoutException e5) {
-                    e = e5;
                     bufferedInputStream2 = null;
                 } catch (Exception e6) {
-                    e = e6;
                     bufferedInputStream = null;
                 }
                 if (z2) {

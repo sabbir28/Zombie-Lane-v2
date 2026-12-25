@@ -21,4 +21,7 @@ public class PayPalPayment implements Serializable {
 
     public void setCustomID(String customId) {
     }
+
+    public void setDescription(String description) {
+    }
 }

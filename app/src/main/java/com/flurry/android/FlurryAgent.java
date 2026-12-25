@@ -50,6 +50,9 @@ public class FlurryAgent {
     public static void setUserId(String userId) {
     }
 
+    public static void setUserCookies(Map<String, String> cookies) {
+    }
+
     public static void setAge(int age) {
     }
 

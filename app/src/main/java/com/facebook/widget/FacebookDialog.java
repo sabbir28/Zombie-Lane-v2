@@ -697,7 +697,6 @@ public class FacebookDialog {
         }
 
         @Override // com.facebook.widget.FacebookDialog.PhotoDialogBuilderBase
-        @Override // com.facebook.widget.FacebookDialog.PhotoDialogBuilderBase
         public PhotoMessageDialogBuilder setFriends(List<String> list) {
             return this;
         }

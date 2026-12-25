@@ -489,13 +489,15 @@ public class IabHelper {
         new Thread(new Runnable() { // from class: com.dchoc.Utils.IabHelper.2
             @Override // java.lang.Runnable
             public void run() {
-                final IabResult iabResult = new IabResult(0, "Inventory refresh successful.");
-                final Inventory inventoryQueryInventory = null;
+                IabResult result = new IabResult(0, "Inventory refresh successful.");
+                Inventory inv = null;
                 try {
-                    inventoryQueryInventory = IabHelper.this.queryInventory(z, list);
+                    inv = IabHelper.this.queryInventory(z, list);
                 } catch (IabException e) {
-                    iabResult = e.getResult();
+                    result = e.getResult();
                 }
+                final IabResult iabResult = result;
+                final Inventory inventoryQueryInventory = inv;
                 IabHelper.this.flagEndAsync();
                 if (IabHelper.this.mDisposed || queryInventoryFinishedListener == null) {
                     return;

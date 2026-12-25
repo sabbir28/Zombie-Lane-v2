@@ -952,7 +952,7 @@ public class DCiDead extends DChocMIDlet implements ApplicationControl {
             switch (message.what) {
                 case 0:
                     createTextBox();
-                    this.dialog = new Dialog(MIDlet.getMIDletInstance(), android.R.style.Theme.Translucent.NoTitleBar.Fullscreen);
+                    this.dialog = new Dialog(MIDlet.getMIDletInstance(), android.R.style.Theme_Translucent_NoTitleBar_Fullscreen);
                     this.dialog.requestWindowFeature(1);
                     this.dialog.setContentView(this.layout);
                     this.dialog.setCancelable(false);
@@ -1124,7 +1124,7 @@ public class DCiDead extends DChocMIDlet implements ApplicationControl {
         @Override // android.os.Handler
         public void handleMessage(Message message) {
             enterFriendCode();
-            this.dialog = new Dialog(MIDlet.getMIDletInstance(), android.R.style.Theme.Translucent.NoTitleBar.Fullscreen);
+            this.dialog = new Dialog(MIDlet.getMIDletInstance(), android.R.style.Theme_Translucent_NoTitleBar_Fullscreen);
             this.dialog.requestWindowFeature(1);
             this.dialog.setContentView(this.layout);
             this.dialog.setCancelable(true);

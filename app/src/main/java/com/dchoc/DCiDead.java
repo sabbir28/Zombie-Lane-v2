@@ -201,6 +201,7 @@ public class DCiDead extends DChocMIDlet implements ApplicationControl {
     public static IabHelper mGoogleHandler;
     private static int mInitialFlowLoadingPercentage;
     public static boolean mLoading;
+    private static boolean smLoggedFirstDraw = false;
     public static PurchaseObject purchaseInfo;
     private static SpriteObject smActivityGlow;
     public static String[] smActivityTexts;

@@ -1898,7 +1898,6 @@ public class IsometricScene {
                             i7 = i8 + 1;
                         }
                     }
-                    i5 = i6 + 1;
                 }
                 i3 = i4 + 1;
             } else {
@@ -1944,7 +1943,6 @@ public class IsometricScene {
                                 i15 = i16 + 1;
                             }
                         }
-                        i13 = i14 + 1;
                     }
                 }
             }

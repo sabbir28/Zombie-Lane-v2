@@ -287,59 +287,73 @@ public class MissionManager {
                                                                 }
                                                             } catch (Exception e10) {
                                                                 e10.printStackTrace();
-                                                                while (true) {
-                                                                    AchievementObjective achievementObjective2 = new AchievementObjective(Toolkit.getResourceByteArray(ResourceIDs.RID_CSV_BINARY_ACHIEVEMENTTARGETS));
-                                                                    getAchievement(achievementObjective2.getAchievementID()).addObjective(achievementObjective2);
-                                                                }
+                                                                try {
+                                                                    while (true) {
+                                                                        AchievementObjective achievementObjective2 = new AchievementObjective(Toolkit.getResourceByteArray(ResourceIDs.RID_CSV_BINARY_ACHIEVEMENTTARGETS));
+                                                                        getAchievement(achievementObjective2.getAchievementID()).addObjective(achievementObjective2);
+                                                                    }
+                                                                } catch (EOFException ignored) {}
                                                             }
                                                         }
                                                     } catch (Exception e11) {
                                                         e11.printStackTrace();
-                                                        while (true) {
-                                                            smAchievements.addElement(new Achievement(Toolkit.getResourceByteArray(ResourceIDs.RID_CSV_BINARY_ACHIEVEMENTS)));
-                                                        }
+                                                        try {
+                                                            while (true) {
+                                                                smAchievements.addElement(new Achievement(Toolkit.getResourceByteArray(ResourceIDs.RID_CSV_BINARY_ACHIEVEMENTS)));
+                                                            }
+                                                        } catch (EOFException ignored) {}
                                                     }
                                                 }
                                             } catch (Exception e12) {
                                                 e12.printStackTrace();
-                                                while (true) {
-                                                    ObjectiveEvent objectiveEvent2 = new ObjectiveEvent(Toolkit.getResourceByteArray(ResourceIDs.RID_CSV_BINARY_OBJECTIVEPROGRESSEVENTS));
-                                                    getMission(objectiveEvent2.getMissionID()).getObjectiveByType(objectiveEvent2.getType(), objectiveEvent2.getValue()).addProgressEvent(objectiveEvent2);
-                                                }
+                                                try {
+                                                    while (true) {
+                                                        ObjectiveEvent objectiveEvent2 = new ObjectiveEvent(Toolkit.getResourceByteArray(ResourceIDs.RID_CSV_BINARY_OBJECTIVEPROGRESSEVENTS));
+                                                        getMission(objectiveEvent2.getMissionID()).getObjectiveByType(objectiveEvent2.getType(), objectiveEvent2.getValue()).addProgressEvent(objectiveEvent2);
+                                                    }
+                                                } catch (EOFException ignored) {}
                                             }
                                         }
                                     } catch (Exception e13) {
                                         e13.printStackTrace();
-                                        while (true) {
-                                            smMissionEvents.addElement(new MissionEvent(Toolkit.getResourceByteArray(ResourceIDs.RID_CSV_BINARY_POSTMISSIONEVENTS), false));
-                                        }
+                                        try {
+                                            while (true) {
+                                                smMissionEvents.addElement(new MissionEvent(Toolkit.getResourceByteArray(ResourceIDs.RID_CSV_BINARY_POSTMISSIONEVENTS), false));
+                                            }
+                                        } catch (EOFException ignored) {}
                                     }
                                 }
                             } catch (Exception e14) {
                                 e14.printStackTrace();
-                                while (true) {
-                                    smMissionEvents.addElement(new MissionEvent(Toolkit.getResourceByteArray(ResourceIDs.RID_CSV_BINARY_DEFAULTMISSIONEVENTS), true));
-                                }
+                                try {
+                                    while (true) {
+                                        smMissionEvents.addElement(new MissionEvent(Toolkit.getResourceByteArray(ResourceIDs.RID_CSV_BINARY_DEFAULTMISSIONEVENTS), true));
+                                    }
+                                } catch (EOFException ignored) {}
                             }
                         }
                     } catch (Exception e15) {
                         e15.printStackTrace();
-                        while (true) {
-                            smMissionSetups.addElement(new MissionSetup(Toolkit.getResourceByteArray(ResourceIDs.RID_CSV_BINARY_MISSIONSETUP)));
-                        }
+                        try {
+                            while (true) {
+                                smMissionSetups.addElement(new MissionSetup(Toolkit.getResourceByteArray(ResourceIDs.RID_CSV_BINARY_MISSIONSETUP)));
+                            }
+                        } catch (EOFException ignored) {}
                     }
                 }
             } catch (Exception e16) {
                 e16.printStackTrace();
                 resourceByteArray = Toolkit.getResourceByteArray(ResourceIDs.RID_CSV_BINARY_MISSIONOBJECTIVES);
-                while (true) {
-                    missionObjective = new MissionObjective(resourceByteArray);
-                    if (!missionObjective.isResetCounter()) {
-                        smNoResetObjectives.addElement(missionObjective);
+                try {
+                    while (true) {
+                        missionObjective = new MissionObjective(resourceByteArray);
+                        if (!missionObjective.isResetCounter()) {
+                            smNoResetObjectives.addElement(missionObjective);
+                        }
+                        smObjectives.addElement(missionObjective);
+                        getMission(missionObjective.getMissionID()).addObjective(missionObjective);
                     }
-                    smObjectives.addElement(missionObjective);
-                    getMission(missionObjective.getMissionID()).addObjective(missionObjective);
-                }
+                } catch (EOFException ignored) {}
             }
         }
     }

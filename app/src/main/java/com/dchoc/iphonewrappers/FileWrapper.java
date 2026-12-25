@@ -1,6 +1,8 @@
 package com.dchoc.iphonewrappers;
 
+import android.content.Context;
 import com.dchoc.spriteobject.ServerBundle;
+import com.dchoc.toolkit.AndroidAssetLoader;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
@@ -14,20 +16,28 @@ public class FileWrapper {
     public static final String FLAT_FILE_HIERARCHY_PREFIX_STR = "flat--";
     public static final int FLAT_HIERARCHY_IN_PRIVATE_APP_SPACE = 0;
 
+    private static Context getAppContext() {
+        Context ctx = MIDlet.getMIDletInstance();
+        return ctx != null ? ctx : AndroidAssetLoader.getContext();
+    }
+
     public static boolean deleteFile(String str) {
-        if (fileExists(str)) {
-            return MIDlet.getMIDletInstance().deleteFile(str);
+        Context ctx = getAppContext();
+        if (ctx != null && fileExists(str)) {
+            return ctx.deleteFile(str);
         }
         return false;
     }
 
     public static boolean fileExists(String str) {
-        return MIDlet.getMIDletInstance().getFileStreamPath(str).exists();
+        Context ctx = getAppContext();
+        return ctx != null && ctx.getFileStreamPath(str).exists();
     }
 
     public static FileInputStream loadFile(String str) {
         try {
-            return MIDlet.getMIDletInstance().openFileInput(str);
+            Context ctx = getAppContext();
+            return ctx != null ? ctx.openFileInput(str) : null;
         } catch (Exception e) {
             e.printStackTrace();
             return null;
@@ -46,7 +56,11 @@ public class FileWrapper {
 
     public static boolean saveFile(String str, byte[] bArr) {
         try {
-            FileOutputStream fileOutputStreamOpenFileOutput = MIDlet.getMIDletInstance().openFileOutput(str, 0);
+            Context ctx = getAppContext();
+            if (ctx == null) {
+                return false;
+            }
+            FileOutputStream fileOutputStreamOpenFileOutput = ctx.openFileOutput(str, 0);
             fileOutputStreamOpenFileOutput.write(bArr);
             fileOutputStreamOpenFileOutput.close();
             return true;

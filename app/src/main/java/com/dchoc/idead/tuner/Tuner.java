@@ -346,6 +346,7 @@ public class Tuner {
                 }
             } catch (Exception e3) {
             }
+            resourceByteArray = Toolkit.getResourceByteArray(ResourceIDs.RID_CSV_BINARY_DEFAULTGIFTITEMS);
             smGift0 = ToolkitHelpers.readIntArray(resourceByteArray);
             smGift1 = resourceByteArray.readInt();
             smGift2 = resourceByteArray.readInt();

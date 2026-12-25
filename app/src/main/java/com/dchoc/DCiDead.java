@@ -2047,6 +2047,12 @@ public class DCiDead extends DChocMIDlet implements ApplicationControl {
             } catch (Throwable ignored) {
             }
             android.util.Log.i("ZombieInit", "8: done initialize");
+            progressHandler.post(new Runnable() {
+                @Override
+                public void run() {
+                    progressDialogShutdown();
+                }
+            });
             mName = getSavedUserName();
             MultiplayerTutorial.getInstance().setCompleted(getMultiplayerTutorialState());
             mNeighboursNames = (HashMap) getNeighbourNames();

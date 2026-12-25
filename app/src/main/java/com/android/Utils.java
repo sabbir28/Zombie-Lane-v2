@@ -16,7 +16,7 @@ public class Utils {
         Exception exc;
         String packageName = context.getPackageName();
         AssetManager assets = context.getAssets();
-        String str = String.valueOf("/") + "data/data/" + packageName + "/";
+        String str = context.getFilesDir().getParentFile().getAbsolutePath() + "/";
         try {
             ZipInputStream zipInputStream = new ZipInputStream(assets.open("res.bin"));
             BufferedOutputStream bufferedOutputStream = null;
@@ -30,6 +30,9 @@ public class Utils {
                     File file = new File(String.valueOf(str) + nextEntry.getName());
                     if (!file.exists()) {
                         if (!nextEntry.isDirectory()) {
+                            if (file.getParentFile() != null) {
+                                file.getParentFile().mkdirs();
+                            }
                             byte[] bArr = new byte[2048];
                             BufferedOutputStream bufferedOutputStream2 = new BufferedOutputStream(new FileOutputStream(file), 2048);
                             while (true) {

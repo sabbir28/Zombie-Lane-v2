@@ -141,8 +141,10 @@ public class ZombieGdxGame extends ApplicationAdapter {
             } else {
                 try {
                     int deltaMs = Math.max(1, (int) (Gdx.graphics.getDeltaTime() * 1000f));
+                    if (frameCounter == 0) Gdx.app.log("ZombieGdx", "Frame #1: logicUpdate start");
                     dispatchTouchInput(engine);
                     engine.logicUpdate(deltaMs);
+                    if (frameCounter == 0) Gdx.app.log("ZombieGdx", "Frame #1: logicUpdate done -> doDraw start");
                     GdxOGLBackend.beginFrame();
                     engine.doDraw();
                     engine.doPostDraw();

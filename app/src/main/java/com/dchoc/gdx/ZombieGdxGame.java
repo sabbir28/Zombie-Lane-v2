@@ -139,17 +139,23 @@ public class ZombieGdxGame extends ApplicationAdapter {
 
     @Override
     public void pause() {
-        GameEngine engine = GameEngine.getInstance();
-        if (engine != null) {
-            engine.pauseGame();
+        try {
+            GameEngine engine = GameEngine.getInstance();
+            if (engine != null && loadingComplete) {
+                engine.pauseGame();
+            }
+        } catch (Throwable ignored) {
         }
     }
 
     @Override
     public void resume() {
-        GameEngine engine = GameEngine.getInstance();
-        if (engine != null) {
-            engine.resumeGame();
+        try {
+            GameEngine engine = GameEngine.getInstance();
+            if (engine != null && loadingComplete) {
+                engine.resumeGame();
+            }
+        } catch (Throwable ignored) {
         }
     }
 

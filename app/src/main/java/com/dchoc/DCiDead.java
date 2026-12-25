@@ -254,7 +254,7 @@ public class DCiDead extends DChocMIDlet implements ApplicationControl {
     public static boolean applicationLaunched = false;
     public static boolean setUserCookie = false;
     public static boolean mIsItemPurchased = false;
-    public static Handler flurryAdsHandler = new Handler();
+    public static Handler flurryAdsHandler = new Handler(android.os.Looper.getMainLooper());
     public static Runnable flurryAdsRunnable = new Runnable() { // from class: com.dchoc.DCiDead.1
         @Override // java.lang.Runnable
         public void run() {
@@ -267,7 +267,7 @@ public class DCiDead extends DChocMIDlet implements ApplicationControl {
     };
     public static boolean remindLaterClicked = false;
     public static boolean wentToRateApp = false;
-    public static Handler rateAppHandler = new Handler();
+    public static Handler rateAppHandler = new Handler(android.os.Looper.getMainLooper());
     public static Runnable rateAppRunnable = new Runnable() { // from class: com.dchoc.DCiDead.2
         @Override // java.lang.Runnable
         public void run() {
@@ -287,7 +287,7 @@ public class DCiDead extends DChocMIDlet implements ApplicationControl {
     private static String smProgressDialogLoadingStr = new String("Loading... Please wait.");
     private static String smProgressDialogHDAssetsLoadingStr = new String("Downloading HD assets... Please wait.");
     private static String smProgressDialogSkipButtonStr = new String("Skip");
-    public static Handler progressHandler = new Handler() { // from class: com.dchoc.DCiDead.6
+    public static Handler progressHandler = new Handler(android.os.Looper.getMainLooper()) { // from class: com.dchoc.DCiDead.6
         @Override // android.os.Handler
         public void handleMessage(Message message) {
             int i = message.arg1;

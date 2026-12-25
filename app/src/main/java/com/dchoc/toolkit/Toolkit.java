@@ -1378,6 +1378,10 @@ public final class Toolkit extends GameCanvas implements PlayerListener {
 
     public static DChocByteArray readRecordByteArray(String str) {
         byte[] record;
+        if (DCiDead.mAndroidDatabaseAdapter == null) {
+            record = readRecord(str);
+            return record != null ? DChocByteArray.createByteArrayForReading(record, 0, record.length) : null;
+        }
         Cursor data = DCiDead.mAndroidDatabaseAdapter.getData(str);
         int count = data.getCount();
         data.close();
@@ -1871,6 +1875,10 @@ public final class Toolkit extends GameCanvas implements PlayerListener {
 
     public static void writeRecordByteArrayToDB(String str, DChocByteArray dChocByteArray) {
         byte[] bytes = dChocByteArray != null ? dChocByteArray.getBytes() : null;
+        if (DCiDead.mAndroidDatabaseAdapter == null) {
+            writeRecord(str, bytes);
+            return;
+        }
         Cursor data = DCiDead.mAndroidDatabaseAdapter.getData(str);
         if (data.moveToNext()) {
             DCiDead.mAndroidDatabaseAdapter.updateData(str, bytes);

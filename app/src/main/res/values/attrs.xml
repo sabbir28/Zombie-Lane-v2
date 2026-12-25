@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <attr name="refreshSlot" format="integer">
+    </attr>
+    <attr name="bgColor" format="color">
+    </attr>
+    <attr name="txtColor" format="color">
+    </attr>
+    <attr name="isNoAd" format="boolean">
+    </attr>
+    <attr name="show_pictures" format="boolean">
+    </attr>
+    <attr name="extra_fields" format="string">
+    </attr>
+    <attr name="show_title_bar" format="boolean">
+    </attr>
+    <attr name="title_text" format="string">
+    </attr>
+    <attr name="done_button_text" format="string">
+    </attr>
+    <attr name="title_bar_background" format="reference">
+    </attr>
+    <attr name="done_button_background" format="reference">
+    </attr>
+    <attr name="multi_select" format="boolean">
+    </attr>
+    <attr name="radius_in_meters" format="integer">
+    </attr>
+    <attr name="results_limit" format="integer">
+    </attr>
+    <attr name="search_text" format="string">
+    </attr>
+    <attr name="show_search_box" format="boolean">
+    </attr>
+    <attr name="confirm_logout" format="boolean">
+    </attr>
+    <attr name="fetch_user_info" format="boolean">
+    </attr>
+    <attr name="login_text" format="string">
+    </attr>
+    <attr name="logout_text" format="string">
+    </attr>
+    <attr name="preset_size">
+        <enum name="small" value="-2" />
+        <enum name="normal" value="-3" />
+        <enum name="large" value="-4" />
+    </attr>
+    <attr name="is_cropped" format="boolean">
+    </attr>
+    <attr name="foreground_color" format="color">
+    </attr>
+    <attr name="object_id" format="string">
+    </attr>
+    <attr name="style">
+        <enum name="standard" value="0" />
+        <enum name="button" value="1" />
+        <enum name="box_count" value="2" />
+    </attr>
+    <attr name="auxiliary_view_position">
+        <enum name="bottom" value="0" />
+        <enum name="inline" value="1" />
+        <enum name="top" value="2" />
+    </attr>
+    <attr name="horizontal_alignment">
+        <enum name="center" value="0" />
+        <enum name="left" value="1" />
+        <enum name="right" value="2" />
+    </attr>
+</resources>

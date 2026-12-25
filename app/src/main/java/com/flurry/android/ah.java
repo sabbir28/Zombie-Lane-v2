@@ -1,0 +1,20 @@
+package com.flurry.android;
+
+import java.io.File;
+
+/* JADX INFO: loaded from: classes.dex */
+final class ah {
+    private static String a = "FlurryAgent";
+
+    ah() {
+    }
+
+    static boolean a(File file) {
+        File parentFile = file.getParentFile();
+        if (parentFile.mkdirs() || parentFile.exists()) {
+            return true;
+        }
+        bm.b(a, "Unable to create persistent dir: " + parentFile);
+        return false;
+    }
+}

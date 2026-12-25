@@ -1,0 +1,4417 @@
+Manifest-Version: 1.0
+Created-By: 1.0 (Android SignApk)
+
+Name: res/raw/sound_file_6.wav
+SHA1-Digest: AlC08tnmoAAQIxCZJ9MgkGnT2lA=
+
+Name: assets/bundle_1188/1.png
+SHA1-Digest: /E2qwN5X8HESRn7eSIJpfck74xA=
+
+Name: res/drawable/l3.png
+SHA1-Digest: JJaKjJAlWaLuX0bIKskpUomLAJI=
+
+Name: assets/bundle_513/1.png
+SHA1-Digest: 6ychUCSHmvyHjW/W3ganqNIuC48=
+
+Name: assets/bundle_99/1.png
+SHA1-Digest: PYkzG9QhmtDpzfaFvYMqV3uc944=
+
+Name: assets/bundle_500/1.png
+SHA1-Digest: m4OY4I1QlKVfPCCYZBDMr2UutGk=
+
+Name: assets/bundle_417/0
+SHA1-Digest: xeDrgmpPe7GODjNb7qRpnop9RM0=
+
+Name: res/drawable/l12.png
+SHA1-Digest: nN4A+5DScLeNbPcoy3/8QgcbSv4=
+
+Name: assets/bundle_183/1.png
+SHA1-Digest: HeVr2C5VmtsTFceqcMx1pj+qtm4=
+
+Name: assets/bundle_196/1.png
+SHA1-Digest: fgREHUZYYzMTIUqUnc/G1sisJ5A=
+
+Name: assets/bundle_195/4.png
+SHA1-Digest: yXkTGS1i2GgFdGnEoii6BIB0GrU=
+
+Name: assets/bundle_220/4.png
+SHA1-Digest: zJP9BJ20d/rh0VNhYKrzgxC/uIg=
+
+Name: res/layout/usejoindialog.xml
+SHA1-Digest: E8fCBi3UgPZwQLyWpWj7WMPZUeU=
+
+Name: assets/bundle_1083/0
+SHA1-Digest: NM+Udles/5AHVrTWxgSb9avExmQ=
+
+Name: assets/bundle_86/1.png
+SHA1-Digest: H2e00fj7fwCgcqmTf5ohQTvoKqc=
+
+Name: assets/bundle_221/1.png
+SHA1-Digest: urEeDdElFHUCg0I+8+h9KteNW7g=
+
+Name: assets/bundle_154/0
+SHA1-Digest: AHnt8v6/Leb/SY8mIX6k6yoQSUc=
+
+Name: assets/bundle_515/0
+SHA1-Digest: 54hoWDa2w0KLjn04K8/kEXoZH5I=
+
+Name: assets/bundle_1139/0
+SHA1-Digest: XEFrsxxWXP27VMOYgDvkpy3kJU4=
+
+Name: assets/bundle_1181/0
+SHA1-Digest: ejjOQbQbLE6cE0JmWYueECKqork=
+
+Name: res/raw/sound_file_45.wav
+SHA1-Digest: jqo8vVjqeBIdJV5+JlOM5H/RtiY=
+
+Name: assets/bundle_130/0
+SHA1-Digest: A7Bv+kUY5zp+9B2/7db5juxvG4Y=
+
+Name: assets/bundle_132/2.png
+SHA1-Digest: PAYmk1uHfmSvjZ3epX5zLtzkbeI=
+
+Name: assets/bundle_351/4.png
+SHA1-Digest: Dbhmc1z/KZm6Pvq2gr5Pp0chs60=
+
+Name: assets/bundle_92/0
+SHA1-Digest: 5FBBqKvSyq26e0aqqupfcl2MaWI=
+
+Name: assets/bundle_298/0
+SHA1-Digest: ympM28OImNS8ciyTXRR5tKkU5aw=
+
+Name: assets/bundle_352/1.png
+SHA1-Digest: EZ/u3btYChDqDne6Kk7MM2bGsCY=
+
+Name: assets/bundle_73/1.png
+SHA1-Digest: U4cS7jsXOdHtM7qwrgiPmcYFcLg=
+
+Name: assets/bundle_103/1.png
+SHA1-Digest: FwXwI3q0dp6okK1D/0oCHdr86ME=
+
+Name: assets/bundle_428/0
+SHA1-Digest: YNyIA7Cgd/xm0UphiIieiV4eD2Y=
+
+Name: assets/bundle_204/3.png
+SHA1-Digest: LPJsDY7Z1cdfKga/0qZnsUx+/dk=
+
+Name: assets/bundle_424/2.png
+SHA1-Digest: IrFty255rGy83jQXQGRW/QmHglU=
+
+Name: assets/bundle_1099/2.png
+SHA1-Digest: f1Nci4ew8343AZ67qqIhgs3A3Mk=
+
+Name: assets/bundle_39/0
+SHA1-Digest: FVWYmo5l3kramI/NxCXMJkejKBQ=
+
+Name: assets/bundle_1094/0
+SHA1-Digest: xK4MXOqmFulLFRz9SepduhPQulk=
+
+Name: assets/bundle_518/1.png
+SHA1-Digest: 7Q2hnDSAa6KEm7IWgoqcm80X0HI=
+
+Name: assets/bundle_396/0
+SHA1-Digest: A6pQgARhiu3vc2nRcm1u+eSqx9A=
+
+Name: assets/bundle_492/0
+SHA1-Digest: YiEW60WLC+9qjNZGEYA3MYfDNkY=
+
+Name: assets/bundle_165/0
+SHA1-Digest: wCAN+Jy9oQA0Zg00oOGCT20A7WU=
+
+Name: assets/bundle_1128/0
+SHA1-Digest: WF+4lGkO6TR3hB2D49bhkctMTqc=
+
+Name: res/drawable-mdpi-v4/com_facebook_button_blue_pressed.9.png
+SHA1-Digest: CSWs+/gmAz2rkuEMtOQ/ZTY3/Kc=
+
+Name: res/drawable/ok_button_background.png
+SHA1-Digest: naly+xipDY2PzXr2T9ShXTpKWxI=
+
+Name: assets/bundle_1006/0
+SHA1-Digest: oINAYFbQ+PQlBAkWm83YQcSPeDo=
+
+Name: assets/bundle_158/2.png
+SHA1-Digest: mUl6Jqv+YenFONrYR9endQ8FK3A=
+
+Name: assets/bundle_81/0
+SHA1-Digest: Fe1WZEhIY8DHIs0FNB9EaEQzv8Y=
+
+Name: assets/bundle_141/0
+SHA1-Digest: sJX56hQKi8pOT1FNRGyIohvoq4I=
+
+Name: assets/bundle_394/0
+SHA1-Digest: 7dcMLDQuKHhoZKcJBhaywd/xM8Y=
+
+Name: assets/bundle_1520/0
+SHA1-Digest: BbtINc186Odvxo+AchdmbjKZoE4=
+
+Name: assets/bundle_378/2.png
+SHA1-Digest: SVy83NL6IHLqsyPdwD7WwPjR+oM=
+
+Name: assets/bundle_505/1.png
+SHA1-Digest: ZHpsB7O/qbHO8RQjU89mieSTmBg=
+
+Name: assets/bundle_1001/2.png
+SHA1-Digest: wDOIVUunSr+wBh1HVZCscCBLjUY=
+
+Name: res/drawable/com_facebook_top_button.xml
+SHA1-Digest: K6Z9ZGB9nZKHGaxVJG0LW4VzqqU=
+
+Name: assets/bundle_129/1.png
+SHA1-Digest: PApUyfmS3JzoC7oRqefpvD4Itn0=
+
+Name: assets/bundle_81/1.png
+SHA1-Digest: 0Yuj3sxlGIR1Mmjrn5AlyPaPWuI=
+
+Name: assets/bundle_94/2.png
+SHA1-Digest: hg04GHFHthbNZevEdRAm4J5z+k8=
+
+Name: res/drawable-xxhdpi-v4/com_facebook_button_like_icon_selected.pn
+ g
+SHA1-Digest: NSlYeM2+QKHBQXTX6bFC/uBEsM4=
+
+Name: assets/bundle_1115/0
+SHA1-Digest: c5wjK0L8ZQ44Z9iVyUsEpq0hXBk=
+
+Name: assets/bundle_28/0
+SHA1-Digest: d4VAGWZxEckwE6WoY+Nx5zibY2g=
+
+Name: res/drawable/buttons_14.png
+SHA1-Digest: 3sdzTDx+N/d2taaKHd8yNjlpDjU=
+
+Name: assets/bundle_176/0
+SHA1-Digest: XGY/ypJ92KggC1mZbDARjqWeaN8=
+
+Name: assets/bundle_224/12.png
+SHA1-Digest: J0FdsgaLNfuijasAXiwEU/wqKlM=
+
+Name: res/layout/com_facebook_login_activity_layout.xml
+SHA1-Digest: mgdF9FxZn09dCr84f4ZbB6RMIFE=
+
+Name: assets/bundle_111/1.png
+SHA1-Digest: EYVswv6tdJXHzaX0gaBdVvIBN60=
+
+Name: assets/bundle_1017/0
+SHA1-Digest: EJ0Vk4ByJp7QZqNfWDzhfBLxKGA=
+
+Name: assets/bundle_437/2.png
+SHA1-Digest: Dr6b6+6fg1OV0zlKRusbpwIlgZ4=
+
+Name: assets/bundle_43/2.png
+SHA1-Digest: RLzSHYnHmHVheWCslHmaL12qX/g=
+
+Name: assets/bundle_116/1.png
+SHA1-Digest: R+LXZOLxa030zKYeH0yMkUwEbiE=
+
+Name: assets/bundle_208/5.png
+SHA1-Digest: QERXq9lCTiEJ2s9Cw5T41DjSigg=
+
+Name: assets/bundle_124/2.png
+SHA1-Digest: nM/XZwLCpgrjOkdvRxyEvuZ5ZTg=
+
+Name: assets/bundle_152/0
+SHA1-Digest: 2afuD1BPN5kxZqFVh/ZhyeFdDB4=
+
+Name: assets/bundle_2/1.png
+SHA1-Digest: hyNzxHUa0fewa00BdFJ2bvQknMc=
+
+Name: assets/bundle_70/0
+SHA1-Digest: kniqC6fiKtdd05Y9iZI6a7+TCrc=
+
+Name: res/raw/sound_file_36.wav
+SHA1-Digest: RxKkOP4TPTaJBk/rlQGzXFbozHA=
+
+Name: assets/bundle_383/0
+SHA1-Digest: vikzLE7muMXYW+LAiBZzeETXmMg=
+
+Name: assets/bundle_19/1.png
+SHA1-Digest: T93NR/CfYvNYBUU3P0UDgFWHJ6U=
+
+Name: assets/bundle_224/7.png
+SHA1-Digest: 15AbggXyKC1ehVYtJr7kwPN0aHs=
+
+Name: assets/bundle_217/4.png
+SHA1-Digest: o/aJDP2mWsfWuTCtTQipT3eRUAQ=
+
+Name: assets/bundle_1104/0
+SHA1-Digest: gzOZbR8JYXQGtOhq7PEAp+XYqSM=
+
+Name: assets/bundle_1070/0
+SHA1-Digest: 7WgPnck3zt7Jim38V60KdCKu2kY=
+
+Name: assets/bundle_52/1.png
+SHA1-Digest: UTxDnPOyDfsGIjfz3GxVe6hBJy0=
+
+Name: assets/bundle_17/0
+SHA1-Digest: M+ZWQyhjC147ENqxrhaP7Oi2VDQ=
+
+Name: assets/bundle_285/0
+SHA1-Digest: rGy+0Uo1quWI3+6ro2oDuw7MIqU=
+
+Name: assets/bundle_365/1.png
+SHA1-Digest: T9CgO5Gq7WL5xnzacnct4+dENag=
+
+Name: assets/bundle_521/1.png
+SHA1-Digest: dTf1og8XNYICsBujVzcYvefjrug=
+
+Name: assets/bundle_1094/2.png
+SHA1-Digest: u2JFC+e5t3KVFz1OjdauzeCRo74=
+
+Name: assets/bundle_162/1.png
+SHA1-Digest: 4rW5/rT32kICQGDxt+5kYR/Xl9Y=
+
+Name: assets/bundle_504/0
+SHA1-Digest: /svHUmP+orZkUXLz2PTZM7OsyBM=
+
+Name: res/drawable/com_facebook_button_blue_pressed.9.png
+SHA1-Digest: CSWs+/gmAz2rkuEMtOQ/ZTY3/Kc=
+
+Name: assets/bundle_153/2.png
+SHA1-Digest: rFmKtn5wFFzs5TbzkGpzXfndsn4=
+
+Name: assets/bundle_187/0
+SHA1-Digest: Sz9hwR4v7l0BK6TTbAvEGQv0YqM=
+
+Name: assets/bundle_319/0
+SHA1-Digest: Cd3ceZQBfp3Z1ZH3QnHYcpIo1sc=
+
+Name: assets/bundle_491/1.png
+SHA1-Digest: 0GM52KA520UtyewOAx1yx1XrR4I=
+
+Name: assets/bundle_69/2.png
+SHA1-Digest: CeAYjMTZrT/hVqR4vZfU4R1/h6U=
+
+Name: assets/bundle_204/4.png
+SHA1-Digest: VaWTBnrXnk7kQM+Hn/DUBXyasSI=
+
+Name: assets/bundle_221/2.png
+SHA1-Digest: xlu+bDsb1xD2ZkZMq37JiKFCa20=
+
+Name: assets/bundle_419/0
+SHA1-Digest: IgaCJc3TVY2ZwPT1K00hvjcpOVQ=
+
+Name: assets/bundle_513/2.png
+SHA1-Digest: F+uypwiLYM0i4fzFz8eEqS1Vp9M=
+
+Name: assets/bundle_1085/0
+SHA1-Digest: D6vW/tI34k9chSGxuEkX06kckMs=
+
+Name: assets/bundle_1188/2.png
+SHA1-Digest: E5IuYJbwlswE6Q2btN73dS9hZkU=
+
+Name: assets/bundle_500/2.png
+SHA1-Digest: KUj7BBK870o4PhUuWhb2c2b4W1U=
+
+Name: assets/bundle_7/1.png
+SHA1-Digest: 9Ux8737ly1gzKZvc+egED8liLsA=
+
+Name: assets/bundle_99/2.png
+SHA1-Digest: sG38ptbo30dBtvgPbuxL305prZg=
+
+Name: assets/bundle_110/0
+SHA1-Digest: rqxGv/lj4Tg021bz33cl7Zwyu8g=
+
+Name: assets/bundle_156/0
+SHA1-Digest: BVuTg53aOmPjk4PY5RoMzZttm6k=
+
+Name: assets/bundle_352/2.png
+SHA1-Digest: 6XO1Y3Csit39anl8mE6DtbCPLxI=
+
+Name: assets/bundle_517/0
+SHA1-Digest: UFb5yu/UsLoU5mqLKjqEdVPzasQ=
+
+Name: assets/bundle_19/2.png
+SHA1-Digest: ufEEcO8XyZDVdmijGczwXYdi+oI=
+
+Name: assets/bundle_195/3.png
+SHA1-Digest: 03vdYlpOq0W5DJqAcMjb1FrS+1A=
+
+Name: res/raw/sound_file_28.wav
+SHA1-Digest: nYbcXi6Jm40KHZVO/uEdg8Im4fk=
+
+Name: assets/bundle_424/1.png
+SHA1-Digest: yWoih7tIWLNeNbUCY4kFhR/rajA=
+
+Name: assets/bundle_65/1.png
+SHA1-Digest: tcz5BQqP5HBYBMF5PGLgY66T/Lk=
+
+Name: assets/bundle_1099/1.png
+SHA1-Digest: MK6BJj0gxfz9LKqKW/4OWz/UCPI=
+
+Name: assets/bundle_94/0
+SHA1-Digest: Bw8+NrGCMVo41qgfl4p4zKREV+A=
+
+Name: res/layout/com_facebook_picker_title_bar.xml
+SHA1-Digest: c04ovStjl627Lz8yrOmxaxch0rY=
+
+Name: assets/bundle_1183/0
+SHA1-Digest: EYX+3nqFxaFsJtaG2ND4JAewULY=
+
+Name: assets/bundle_129/2.png
+SHA1-Digest: plBD9g3BykCSpv1CBP3oXK3ND84=
+
+Name: assets/bundle_432/2.png
+SHA1-Digest: EIVAiRd6lWj/nQfr+PwLakkbkpY=
+
+Name: assets/bundle_254/0
+SHA1-Digest: r2t0H7W8ISJ3n9WHosQg4CNMlhA=
+
+Name: assets/bundle_124/1.png
+SHA1-Digest: oZ+yVS6SOs+zZ9ywb0AM/L9fKmM=
+
+Name: assets/bundle_1170/2.png
+SHA1-Digest: cQhv585D/2u6TugkCDSvyxrU1eA=
+
+Name: assets/bundle_1145/2.png
+SHA1-Digest: F9UCQt1B27djs8TcPJRAVG4pSqw=
+
+Name: assets/bundle_1050/0
+SHA1-Digest: MB966dDFb3YTPCR/OVc80iX++ic=
+
+Name: assets/bundle_1096/0
+SHA1-Digest: meEWprIXU5WO/KZbqHgo4DREnik=
+
+Name: assets/bundle_132/1.png
+SHA1-Digest: dtdi4kqSXDXQR62wHAlRYuH+r/Y=
+
+Name: assets/bundle_352/0
+SHA1-Digest: 2vbjt83Hq782ug1shJjqdoYas+c=
+
+Name: assets/bundle_323/1.png
+SHA1-Digest: Lwoe3OItR4ok/iRFp40AhysVMJM=
+
+Name: assets/bundle_175/1.png
+SHA1-Digest: siev8r5ZQlwf3d9fZqlCAnCmU7o=
+
+Name: assets/bundle_509/2.png
+SHA1-Digest: SbSDwpPevmw+cT1O32pzZPPa470=
+
+Name: assets/res.bin
+SHA1-Digest: sJjs76nIAj8kk1BXnTBqBgO/9gM=
+
+Name: assets/bundle_1027/2.png
+SHA1-Digest: Z+/SJjQlbr2/ULe4wUaiXtA5WHk=
+
+Name: assets/bundle_103/2.png
+SHA1-Digest: +fo9tlmlxVNCHadzleoFyZI4Ozo=
+
+Name: assets/bundle_121/0
+SHA1-Digest: mKq64MdTIpVlGlsi7qvrHqxshvc=
+
+Name: assets/bundle_1411/0
+SHA1-Digest: EwSx3L1JdJUSwEfqJoesk3wjaQQ=
+
+Name: assets/bundle_22/1.png
+SHA1-Digest: LYTy23lPbn2pkkpUmPvQOv9yz/4=
+
+Name: res/drawable/l2.png
+SHA1-Digest: RKVxZ+TffZgKjvZp8kh/mZEY1h8=
+
+Name: assets/bundle_285/1.png
+SHA1-Digest: 4uY7dg3hNqYn00tOXkzzac9CPl8=
+
+Name: assets/bundle_205/1.png
+SHA1-Digest: M621UM7usrgVi9r5dkri66qiNN8=
+
+Name: assets/bundle_167/0
+SHA1-Digest: h4QGQ1eCKKEcauc3LaCGmc255SI=
+
+Name: assets/bundle_433/1.png
+SHA1-Digest: +DDxcc4IiG5sd4Kiq/8M4Bqy/pQ=
+
+Name: res/drawable/l11.png
+SHA1-Digest: 0fs/VVhlagUfXH7A+PZ61XlbUzY=
+
+Name: assets/bundle_521/2.png
+SHA1-Digest: crsF/8/ZPlbo+DQl+6+ZWrq2znM=
+
+Name: assets/bundle_83/0
+SHA1-Digest: F8/AQYu8Bhdds5bTWkb7dUFcTjQ=
+
+Name: assets/bundle_94/1.png
+SHA1-Digest: J76I2V6iAgzm7kyZf1lh3WhKr+w=
+
+Name: assets/bundle_1094/3.png
+SHA1-Digest: cylGnZulsMlDGEHR2IYuA8D5e1c=
+
+Name: assets/bundle_315/1.png
+SHA1-Digest: ucDn7SGKYmOR2qPggQ18JKS83vk=
+
+Name: res/drawable-hdpi-v4/com_facebook_button_like_background_selecte
+ d.png
+SHA1-Digest: u4tNjKnKlD22DVMv5srJxxaGipo=
+
+Name: assets/bundle_44/1.png
+SHA1-Digest: zxPaBN1f90wngbyrBbsMj1RlZ8Q=
+
+Name: assets/bundle_1522/0
+SHA1-Digest: POHitbXRM2UCka14dGc5rhI7ObM=
+
+Name: assets/bundle_1170/0
+SHA1-Digest: 8lh9msONwyZIh8cSrIoWJjw8NKo=
+
+Name: com/flurry/org/codehaus/jackson/impl/VERSION.txt
+SHA1-Digest: e5SCAPRXg/4j8xeYYLwClbrNTY0=
+
+Name: assets/bundle_1008/0
+SHA1-Digest: FJB/bEUJkj4Pm5j7/8JUyKa4J6I=
+
+Name: assets/bundle_161/2.png
+SHA1-Digest: m0TQslsvYXZnFFZzxMi518ClMv8=
+
+Name: res/raw/sound_file_46.wav
+SHA1-Digest: cmwlu0ZG0IyaVQi2v59ZElm9c0w=
+
+Name: assets/bundle_14/1.png
+SHA1-Digest: EzhytJG46SI+8zZo7Pieus/6I8g=
+
+Name: assets/bundle_1000/5.png
+SHA1-Digest: sBlClhSxWAakfbWRRq91rYsUp80=
+
+Name: assets/bundle_1061/0
+SHA1-Digest: iKdgzqMNa3XGUumc/yzJwsq+nxs=
+
+Name: com/paypal/android/utils/data/locale.bin
+SHA1-Digest: Drx1rj5HrwOhNzKpsPrpxbtDbc8=
+
+Name: assets/bundle_385/0
+SHA1-Digest: hkAbxL7ymEPNnFLEeDqESa+z4lk=
+
+Name: assets/bundle_132/0
+SHA1-Digest: fvB1RcfubFaGyTGymy+JRhiV53I=
+
+Name: res/drawable-xxhdpi-v4/com_facebook_button_like_icon.png
+SHA1-Digest: p7bFOF7rB5pnl5sbpyygQrLzHSU=
+
+Name: assets/bundle_1117/0
+SHA1-Digest: oGLIQVwTu5oOAV93cVJv+UuArYk=
+
+Name: fortumo_res/drawable-mdpi/logo_normal.png
+SHA1-Digest: 55QWc64BfZI1vMrUbWsgq6BqgdA=
+
+Name: assets/bundle_1170/1.png
+SHA1-Digest: gLe/4nux3sexZAL3dk8lB+f/GVw=
+
+Name: assets/bundle_178/0
+SHA1-Digest: ZM+wnN7PtV/NuAJ2v0xgpZu48yg=
+
+Name: assets/bundle_72/0
+SHA1-Digest: HHKoyD3dYZzmJPMXRcSQR+kPn94=
+
+Name: assets/bundle_154/1.png
+SHA1-Digest: OcyQK31in+VgWw5/FYsXtDP4Q6o=
+
+Name: assets/bundle_162/2.png
+SHA1-Digest: Ro6ODcTzdXeyJAyEjP6knYhUsLQ=
+
+Name: assets/bundle_432/1.png
+SHA1-Digest: sEcVhSueZebdrkUx1wBpsubwBZ4=
+
+Name: res/drawable-mdpi-v4/com_facebook_tooltip_blue_topnub.png
+SHA1-Digest: rxKAStLl/8uIoZskTt6N9AMuG+I=
+
+Name: assets/bundle_330/2.png
+SHA1-Digest: ZYOQO7IPwiqEMCZO2qbCzfmf7xw=
+
+Name: assets/bundle_179/2.png
+SHA1-Digest: UQdt8bC8CA5r22HNkbhaOoY1nC0=
+
+Name: assets/bundle_209/2.png
+SHA1-Digest: mnsD7m2mo9kw1K5GKb9Q9KkU9BE=
+
+Name: assets/bundle_1019/0
+SHA1-Digest: ozRUfzpDpM03ePfOCYlHbFZcnwY=
+
+Name: assets/bundle_217/3.png
+SHA1-Digest: OPf5HYNu+zjERXw6KITBNZ0jb8c=
+
+Name: assets/bundle_1390/0
+SHA1-Digest: YT1nFJb4VTdrHVkEboBL9/Inggs=
+
+Name: res/raw/sound_file_29.wav
+SHA1-Digest: nYW7c9emgcmrZiqvnLHtMjbWINM=
+
+Name: assets/bundle_1072/0
+SHA1-Digest: P4iEldi0/alu6OM8HedxV75nkA4=
+
+Name: assets/bundle_19/0
+SHA1-Digest: DcK+XuCkEPXpC3k+hUf6yvh5Sy0=
+
+Name: res/raw/sound_file_35.wav
+SHA1-Digest: G/UyXjLdZYHBGJDnVLAn/X7tP48=
+
+Name: assets/bundle_374/0
+SHA1-Digest: zugHhdvWcpqN1DSxfVyib3StjS8=
+
+Name: res/drawable/com_facebook_loginbutton_silver.xml
+SHA1-Digest: uONKC9U0ZGNvls2lN9STL00H14w=
+
+Name: assets/bundle_224/8.png
+SHA1-Digest: ZtQRePx6DsqIyYKT3+yBF86Vg6c=
+
+Name: assets/bundle_506/0
+SHA1-Digest: EgcpKG7KUoLkdm8lpzpK4TE4C8U=
+
+Name: assets/bundle_143/0
+SHA1-Digest: 2SAx7ATYXKCTMmHuEuaJxoSWAAw=
+
+Name: res/drawable-hdpi-v4/com_facebook_button_blue_focused.9.png
+SHA1-Digest: ntXUarP34vPdVwLmlXR16ctIPLo=
+
+Name: assets/bundle_1106/0
+SHA1-Digest: fc7MxSGPX4ok0o+PV3EywjVckp0=
+
+Name: assets/bundle_208/6.png
+SHA1-Digest: +U4PbnTDRV7bkaoZbNZi9tuUrbA=
+
+Name: assets/bundle_1159/1.png
+SHA1-Digest: jSivQQvc2uwAt2FZqnfvCqnUsOI=
+
+Name: assets/bundle_491/2.png
+SHA1-Digest: tjEZWnPaKT2puXUcv32L+sRIsKU=
+
+Name: assets/bundle_189/0
+SHA1-Digest: +ErzIwrU06ouqAsVdOcRvnLUDnk=
+
+Name: res/drawable-mdpi-v4/com_facebook_tooltip_black_background.9.png
+SHA1-Digest: uxEQ5CeVdDLdVI/wV2UpqEvNpQ4=
+
+Name: assets/bundle_61/0
+SHA1-Digest: lIUpebnVjQ53n994nP696TR5dZ0=
+
+Name: res/drawable-xhdpi-v4/com_facebook_button_blue_normal.9.png
+SHA1-Digest: gZjHdyUbkxHGTwTTyhzU7ZhhoUs=
+
+Name: res/layout/waitingforotherplayerresponse.xml
+SHA1-Digest: imrc2lmBdKnBh4VXhbNtBY5EXY4=
+
+Name: assets/bundle_120/1.png
+SHA1-Digest: JAXIYSHGRVl3FUgx6l0U3SuL6Zo=
+
+Name: assets/bundle_218/2.png
+SHA1-Digest: Vib1bcvuyPAhrdc7d/dRix52tLY=
+
+Name: fortumo_res/drawable-hdpi/logo_normal.png
+SHA1-Digest: Cc9hwym0eytdfH70PQL9BOyzGZA=
+
+Name: assets/bundle_221/0
+SHA1-Digest: e/2rIWI8I+9rwiCGKU1BeGNdR9o=
+
+Name: assets/bundle_1087/0
+SHA1-Digest: tDBZvOHcW2aELL7PGahyksxAOOo=
+
+Name: assets/bundle_1150/0
+SHA1-Digest: wsHecKw6iRfH4+Gmp9ASCu5mYFc=
+
+Name: assets/bundle_352/3.png
+SHA1-Digest: OQ+/6N6tBZzqVdLgkodJwU2aoVE=
+
+Name: assets/bundle_225/2.png
+SHA1-Digest: Nv07dh4CKYP7vC9qxXd1D0VUxMg=
+
+Name: assets/bundle_209/1.png
+SHA1-Digest: oLDaWZtZb/xDc674a9Lw59sT/Z8=
+
+Name: assets/bundle_107/2.png
+SHA1-Digest: lEAPTkZmmxzVTkKaAAEuV8Brgdw=
+
+Name: assets/bundle_43/1.png
+SHA1-Digest: ebqLNId4sbKYciT54XEtR7qhwLs=
+
+Name: assets/bundle_23/1.png
+SHA1-Digest: T4Ow4DcCH8mkaArTwe8U82vdQYA=
+
+Name: assets/bundle_69/1.png
+SHA1-Digest: /pB+oAis6o0UxY+jgDrAccZQq3g=
+
+Name: assets/bundle_1041/0
+SHA1-Digest: /odr4LT3JplR5vKSraaaOy26Qjs=
+
+Name: res/drawable/com_facebook_picker_list_longpressed.9.png
+SHA1-Digest: GFCjouEOsx2zwJ4qrfooYQ63590=
+
+Name: assets/bundle_166/1.png
+SHA1-Digest: ylCYxsAr6r3nT7LFqWuPuDh1D54=
+
+Name: assets/bundle_365/0
+SHA1-Digest: 7b9REo+4+0yW+TfUpdopZ6+mw9I=
+
+Name: assets/bundle_112/0
+SHA1-Digest: ik+urPacqSwYTof2xD1cCq7pS1M=
+
+Name: assets/bundle_36/1.png
+SHA1-Digest: mcvf+kYCle78FUh+7L+uY0b/hxY=
+
+Name: assets/bundle_158/0
+SHA1-Digest: jBkwheDvKc+MvEsYieWIGnZN1/4=
+
+Name: assets/bundle_519/0
+SHA1-Digest: paiZ0WFmQ17ofqxLe/N1B1QWinQ=
+
+Name: assets/bundle_50/0
+SHA1-Digest: fzQdYj/4Z781rfQ0v+2agFItcO0=
+
+Name: assets/bundle_96/0
+SHA1-Digest: qaez+w7vUBSpZ6D7LF2QZEBkbHs=
+
+Name: assets/bundle_30/1.png
+SHA1-Digest: D4y82civhExpvnhYETs18vIsG54=
+
+Name: fortumo_res/values-zh-rTW/strings.xml
+SHA1-Digest: vm/i1fst2u/5BiNhD10wkLGAH3M=
+
+Name: assets/bundle_167/2.png
+SHA1-Digest: oklalhS9b4J5cgdyjU/70T4DVf0=
+
+Name: assets/bundle_387/1.png
+SHA1-Digest: 1ZJhzXFOFdZT+0lDBINRDq0FDpU=
+
+Name: assets/bundle_1185/0
+SHA1-Digest: qS52QlG3bZTbQwleJeRrdRXvtIY=
+
+Name: res/drawable/l1.png
+SHA1-Digest: ah+GzBBtvumREKLP/1mTS2mKZvM=
+
+Name: assets/bundle_210/0
+SHA1-Digest: t2BV7tnfg48fVjqyboqxn69kVNg=
+
+Name: assets/bundle_1098/0
+SHA1-Digest: Le2dGYiOOiX5PvPfxya/5imW0Zc=
+
+Name: assets/bundle_285/2.png
+SHA1-Digest: Xf8FnzOV6R0V5pWvhZytjDDoUP8=
+
+Name: assets/bundle_1511/0
+SHA1-Digest: mLId70C4McRhINBBec9w9l8gwNY=
+
+Name: res/raw/sound_file_4.wav
+SHA1-Digest: dMl3BcVOw+dP2HwBVDgwTEGP7eg=
+
+Name: assets/bundle_158/1.png
+SHA1-Digest: KsfB47jGFgesKlxkC1I+s2e0Cj0=
+
+Name: assets/bundle_90/1.png
+SHA1-Digest: 1+TBDAYjDcpsfA4LjaYeHYc9+hE=
+
+Name: assets/bundle_1052/0
+SHA1-Digest: Sbo/CgQrwZoqKsnahiKDs/ISvtE=
+
+Name: assets/bundle_395/1.png
+SHA1-Digest: MmUQxN+speqECS9a7031XeLV9QA=
+
+Name: assets/bundle_6/1.png
+SHA1-Digest: Jp+dwr3drP64RaguK5jz2WWdj0I=
+
+Name: assets/bundle_123/0
+SHA1-Digest: e40OyRy/G8SFAjAnpR0trrNQ+tU=
+
+Name: assets/bundle_1413/0
+SHA1-Digest: c8wHvMP6AtJVugfRgUD9EwhG6ho=
+
+Name: assets/bundle_169/0
+SHA1-Digest: rm+KVCMcw9G2QP/qRZjdXLZT0Wc=
+
+Name: res/raw/sound_file_43.wav
+SHA1-Digest: Vw6ClLdOuAIT4nl8boABY8X4sug=
+
+Name: assets/bundle_354/0
+SHA1-Digest: 0PZP30qdgicBwPlWObdK9+PGlt4=
+
+Name: assets/bundle_85/0
+SHA1-Digest: 9dTypsBWdSL+9VyJGWAy+Gn1mZY=
+
+Name: assets/bundle_351/2.png
+SHA1-Digest: Q1jLXHZuptq8YiZN7CPLohtStx4=
+
+Name: assets/bundle_224/9.png
+SHA1-Digest: 0hVjRyOK9tanFYFumiJMapVvf3s=
+
+Name: res/raw/sound_file_39.wav
+SHA1-Digest: a2er6TGf6blKZNuSeGMzIXYHcOo=
+
+Name: assets/bundle_208/7.png
+SHA1-Digest: PPC2k/hJmfE/aeTHR7RpwRpO5s0=
+
+Name: assets/bundle_1172/0
+SHA1-Digest: nb5lk6pn+vtp676EstEvc/JX6I4=
+
+Name: assets/bundle_1094/4.png
+SHA1-Digest: IApjIj65PQpD5x3v+Q/rw3r5tSY=
+
+Name: assets/bundle_161/1.png
+SHA1-Digest: ZfrB7zZa8hLcUecN2+a7LE7xDqM=
+
+Name: assets/bundle_31/2.png
+SHA1-Digest: 1QJSimR9ATsTDA/MVAU0p3KLFMI=
+
+Name: res/drawable-xhdpi-v4/com_facebook_tooltip_black_topnub.png
+SHA1-Digest: bkx9QZs8aYlH6Bbt1aDDs/ZXWws=
+
+Name: assets/bundle_1063/0
+SHA1-Digest: HeiFN9E81JY1i7nie18hjsD7dN8=
+
+Name: assets/bundle_134/0
+SHA1-Digest: dm9oZyHg/KkFDSU+Wu/5Y0UV2w0=
+
+Name: res/drawable/com_facebook_button_like_icon_selected.png
+SHA1-Digest: kUmUey5QabQ95BgU5hktOm3ZlMs=
+
+Name: assets/bundle_1094/10.png
+SHA1-Digest: Ce36asoKRgd4BcDRnXc1D+faKsw=
+
+Name: assets/bundle_319/1.png
+SHA1-Digest: CZT/o3xFkevwzn0Q85SV4SxQbs0=
+
+Name: assets/bundle_2/0
+SHA1-Digest: EzrbqbEExsr/FsS2LiVEpRJuFyI=
+
+Name: assets/bundle_387/0
+SHA1-Digest: migYRuM6Kdz2eRzGb6wQHP1M/Ak=
+
+Name: assets/bundle_394/1.png
+SHA1-Digest: jVVcg3AFInHSPeKtK3EOkjbUZhg=
+
+Name: assets/bundle_1119/0
+SHA1-Digest: tqo4nyzrWiO54Oncu+3wrW1mM5g=
+
+Name: assets/bundle_217/2.png
+SHA1-Digest: z/hL4cibj9vqS8BDL0sxH98f9q4=
+
+Name: assets/bundle_504/1.png
+SHA1-Digest: zEnQEi9JxOwwiN1sN3hFoeBQTcg=
+
+Name: assets/bundle_74/0
+SHA1-Digest: mGfyajAQU6PQbZNiS8YT5Hy6amc=
+
+Name: res/drawable-mdpi-v4/com_facebook_tooltip_black_xout.png
+SHA1-Digest: +NOQmfBahK9wgyl14UEHXrBM1lQ=
+
+Name: assets/bundle_159/2.png
+SHA1-Digest: cTJ4o4fTeBc4s1P+7dsh36Tp6+E=
+
+Name: assets/bundle_174/1.png
+SHA1-Digest: 7ORryn7U402sgg5BTuIsvI0JxJg=
+
+Name: assets/bundle_182/2.png
+SHA1-Digest: fxTVQlYzUMnkCp+z9p+2rg3vglc=
+
+Name: assets/bundle_492/1.png
+SHA1-Digest: f0x9HpWax/TKlF4GmhsAB/mWems=
+
+Name: assets/bundle_1161/0
+SHA1-Digest: Mb2lRzvGVUdnWckx0xiH96TChO0=
+
+Name: assets/bundle_390/2.png
+SHA1-Digest: vKCfj8otPA+T2bU7ey9lmfpKbN8=
+
+Name: assets/bundle_512/2.png
+SHA1-Digest: CFayqH6fqsvXhW3t8BCtc03bjz8=
+
+Name: assets/bundle_1140/2.png
+SHA1-Digest: d7teZRdqYXzap9fcDFTsrBGElU0=
+
+Name: res/drawable-xhdpi-v4/com_facebook_button_like_background_select
+ ed.png
+SHA1-Digest: BYDCtKmXbj2aa5lajPLkLWjnkn8=
+
+Name: assets/bundle_446/1.png
+SHA1-Digest: khUSF/4Ic1wMJB3vrFUDZBA1KNo=
+
+Name: assets/bundle_1074/0
+SHA1-Digest: Danpc9kk5OKylgVHfGOaRkVqbNc=
+
+Name: assets/bundle_330/0
+SHA1-Digest: zbBg8Zl/0b0ls/OmF6D3WybqQ04=
+
+Name: assets/bundle_94/4.png
+SHA1-Digest: oiGHQhNf4C73zzgzngoiAxGLVMY=
+
+Name: assets/bundle_145/0
+SHA1-Digest: FQ+oKF2CsWZUhwg28qvMgBwljGE=
+
+Name: assets/bundle_35/1.png
+SHA1-Digest: yUy3l9zvCLIJVcvLQFK2atsY0z8=
+
+Name: res/drawable/com_facebook_inverse_icon.png
+SHA1-Digest: F87dFjM8iCRCeWSfrxkG/jcMtZY=
+
+Name: assets/bundle_330/1.png
+SHA1-Digest: WXSQCN9+TE04aK5qSHFjYPe3/5k=
+
+Name: assets/bundle_108/2.png
+SHA1-Digest: WQnbhGGbDWFKA7i7zBs6ARYawPk=
+
+Name: assets/bundle_508/0
+SHA1-Digest: XSzqY5yISahf0hE1B8LZwtJyP4A=
+
+Name: res/raw/sound_file_7.wav
+SHA1-Digest: fEUEAlHa7QZjMIdfsowS41Xv0xk=
+
+Name: assets/bundle_1108/0
+SHA1-Digest: 3195KpnuB5MIdswJn2C3GzgEdUs=
+
+Name: assets/bundle_78/2.png
+SHA1-Digest: Bu8yE6Klg3uZvvBKE6e7ZvDLGtE=
+
+Name: assets/bundle_123/2.png
+SHA1-Digest: GcMi9MAJfjBQA5Ai/H2ZY/I4lVE=
+
+Name: assets/bundle_225/1.png
+SHA1-Digest: AreGIS0QUmB2CS4uLmtiYoHYm3c=
+
+Name: assets/bundle_63/0
+SHA1-Digest: XFizDZXfnsE/r15UKPZTifm9idM=
+
+Name: assets/bundle_107/1.png
+SHA1-Digest: /kKsHzz+SZ0UwHCE/3HD2IHUQfc=
+
+Name: assets/bundle_1502/0
+SHA1-Digest: zLHWLzz75HQ3GjMbOQsoar9iEDk=
+
+Name: assets/bundle_1043/0
+SHA1-Digest: +hC6bI5wpElq+g5W9sgelni+rfs=
+
+Name: assets/bundle_1089/0
+SHA1-Digest: e16ucZNZBPXaP5ovzvi8m2hW+oI=
+
+Name: assets/bundle_1152/0
+SHA1-Digest: sgbdojnGlHw5hSRuJLDpyPYyu24=
+
+Name: assets/bundle_386/1.png
+SHA1-Digest: b4d71n0VHAKYupvFggWzOYezpaw=
+
+Name: res/drawable-hdpi-v4/com_facebook_picker_magnifier.png
+SHA1-Digest: nXJW1x0AfiwPV3k/lG07VVTYcN4=
+
+Name: assets/bundle_321/0
+SHA1-Digest: siTbn2mD7fpBxMLYPvuj4XZFjHk=
+
+Name: res/raw/sound_file_bg.mp3
+SHA1-Digest: +ityQsUCS9cye6AzAGh7cZkq2X4=
+
+Name: res/layout/com_facebook_picker_list_row.xml
+SHA1-Digest: do2NSGfFZrqEiGHOTOyf1XSRGpo=
+
+Name: res/raw/sound_file_50.wav
+SHA1-Digest: E+4pq4i9YRLjns3qv4+nCEaNgTQ=
+
+Name: assets/bundle_114/0
+SHA1-Digest: 6J5keI9co0r0VX6RO0vd5c+8uDQ=
+
+Name: res/raw/sound_file_5.wav
+SHA1-Digest: eSj1fqgLnTO09fG2TEwvUGrL7FI=
+
+Name: assets/bundle_52/0
+SHA1-Digest: Xq5Sr5uQvEvA0FdEYNCTN8ziP/I=
+
+Name: assets/bundle_85/1.png
+SHA1-Digest: 5/42+Ie5BqOSTCWXmOjc4zCpEg8=
+
+Name: assets/bundle_1094/5.png
+SHA1-Digest: BdZdM9BBmAbqe8PkSfgRIlI4bIc=
+
+Name: assets/bundle_1513/0
+SHA1-Digest: Vcjw7i9ygD3kjTY47t21OV3H0xk=
+
+Name: res/drawable/icon.png
+SHA1-Digest: myIn6r9STXIneIRQ5Exgz5Fwz9s=
+
+Name: assets/bundle_1054/0
+SHA1-Digest: 5Gey8UoC/IVdYjHgkemXlZDWP5s=
+
+Name: assets/bundle_1141/0
+SHA1-Digest: 3378GYIdioEDqPAKdXFVGlS4LBc=
+
+Name: assets/bundle_212/0
+SHA1-Digest: ziRx14Te+dZrorWSaTvqnw3yGkM=
+
+Name: res/raw/sound_file_44.wav
+SHA1-Digest: 8cIkVHCDlYIY1uBMjPiXghhQfmw=
+
+Name: assets/bundle_351/3.png
+SHA1-Digest: GVjW5kSCe7BoQaUGmFaac++rfSs=
+
+Name: assets/bundle_167/1.png
+SHA1-Digest: 6fDsI9C34ln1IoNRpIQU6pxtyPc=
+
+Name: assets/bundle_77/1.png
+SHA1-Digest: mGgtkC/4pkxQkXiNcLEsCPulT/w=
+
+Name: assets/bundle_82/1.png
+SHA1-Digest: Og3gEoEY+ifz+6MNBa5NjiDpi3c=
+
+Name: res/raw/sound_file_38.wav
+SHA1-Digest: 7AGekEdMBjzpyd8kLbF1c2CpLpA=
+
+Name: assets/bundle_112/1.png
+SHA1-Digest: 7oNm9ds3cXLybPuQeWFcQ0Q7A2E=
+
+Name: assets/bundle_120/2.png
+SHA1-Digest: Q9fmIrdZI4oiWXeYJ/BcrhAfdww=
+
+Name: assets/bundle_1187/0
+SHA1-Digest: mow2Tz2omCh42rtgaplXcT3Vbrg=
+
+Name: assets/bundle_378/1.png
+SHA1-Digest: kY1kd7TC21UaIsnJxZrqGQ/42J4=
+
+Name: assets/bundle_125/0
+SHA1-Digest: BPX48C+B294/CcqRrWtAjVAAVaY=
+
+Name: assets/bundle_98/0
+SHA1-Digest: IEBgWp7DWtyia8BvS8+yiJuvknE=
+
+Name: res/layout/com_facebook_tooltip_bubble.xml
+SHA1-Digest: mMZm9C3HviDijRjiYjVFIy1ErHU=
+
+Name: assets/bundle_41/0
+SHA1-Digest: zezEdH+emooU5xHAqw+Lbv0chpE=
+
+Name: assets/bundle_706/0
+SHA1-Digest: ucATnOy5PwLmDxS6jDUueeLBsLo=
+
+Name: assets/bundle_1174/0
+SHA1-Digest: BEsLQOwzSREw0uRBNbuj8KoezSs=
+
+Name: assets/bundle_217/1.png
+SHA1-Digest: 9YvPldRHD26MNNClFb5leY1mcxA=
+
+Name: assets/bundle_1065/0
+SHA1-Digest: LJ95vM/cd3v02UDP/1MT6OFBE8c=
+
+Name: assets/bundle_115/2.png
+SHA1-Digest: Wp3rWia/mTJUiKwajJ2EEEy2f40=
+
+Name: res/drawable-xhdpi-v4/com_facebook_tooltip_blue_bottomnub.png
+SHA1-Digest: mQ3CAtvuslifIzCG9WBbt2IEob8=
+
+Name: assets/bundle_28/1.png
+SHA1-Digest: 9Z+Q0nVreRB6+Wncab50WuVF69Y=
+
+Name: res/drawable-hdpi-v4/com_facebook_button_like_icon.png
+SHA1-Digest: ++sOw/916EgdnS4iNxu5GVStnL8=
+
+Name: assets/bundle_437/1.png
+SHA1-Digest: N7Odv4HU7Fiqp3uNJo3IcpldNyQ=
+
+Name: assets/bundle_109/1.png
+SHA1-Digest: dtdi4kqSXDXQR62wHAlRYuH+r/Y=
+
+Name: assets/bundle_0/0
+SHA1-Digest: qGCGkCaYAvi9opXOLzzttZSiL8w=
+
+Name: assets/bundle_159/1.png
+SHA1-Digest: iEXp9a0BRRlKm/zJBKODr6d6KDI=
+
+Name: assets/bundle_387/2.png
+SHA1-Digest: RfNHzt6YEm/SmaJYZ1qzzcywuaY=
+
+Name: res/raw/sound_file_37.wav
+SHA1-Digest: QFc8x0e8X3YFwPxMur9OD1MBXd4=
+
+Name: assets/bundle_31/1.png
+SHA1-Digest: mmlhPZZ9k8mkJe+ossbd0TtOLyA=
+
+Name: assets/bundle_389/0
+SHA1-Digest: yOk/9cz9h0PRVQr88+rRdwEPDp8=
+
+Name: assets/bundle_136/0
+SHA1-Digest: nSy7D3wKv5hgJh+OkiqLGUBqt2A=
+
+Name: assets/bundle_171/1.png
+SHA1-Digest: 6K8eCAAVqScQCQu4i0aGpPxwhG8=
+
+Name: assets/bundle_87/0
+SHA1-Digest: DN9ZhjWp4F1rOu1yA8qpjTIG4Ic=
+
+Name: res/drawable-xhdpi-v4/com_facebook_close.png
+SHA1-Digest: OGFKQ7QhUQCfytXd5dfPsaUil0w=
+
+Name: assets/bundle_30/0
+SHA1-Digest: bZIbEYwjf4lWY8SQgRs80KqDV6Y=
+
+Name: assets/bundle_379/1.png
+SHA1-Digest: +8rzt63y/udjIfqsKOlGxaCBl/k=
+
+Name: assets/bundle_27/1.png
+SHA1-Digest: kKHzAwIBYkZYCGtDL2C3bZ14zl4=
+
+Name: assets/bundle_1163/0
+SHA1-Digest: a/GAAi3EEkmq2qYHaCvCMxR57JU=
+
+Name: res/drawable-hdpi-v4/com_facebook_button_grey_normal.9.png
+SHA1-Digest: 2+NE/XvdQUVpFKNt+C7seIqax3w=
+
+Name: assets/bundle_1076/0
+SHA1-Digest: 8bDbItb6LfR39nJrTovKdVaZpwA=
+
+Name: assets/bundle_108/1.png
+SHA1-Digest: AZt7qA6sq2KwsHZkH/8y4U/WYTI=
+
+Name: assets/bundle_1394/0
+SHA1-Digest: J73qRpVA+BkuWWZUtu3z3uizYfY=
+
+Name: assets/bundle_116/2.png
+SHA1-Digest: qonhxxXXBdaak4AVvCJ7HJYjJ5M=
+
+Name: assets/bundle_94/3.png
+SHA1-Digest: ZwBItb0CTmQl1mXkQAHm8ORoa30=
+
+Name: assets/bundle_86/2.png
+SHA1-Digest: Bgcih4F95uqlY77fD58OAp/h9H4=
+
+Name: assets/bundle_78/1.png
+SHA1-Digest: u7WUYdUOraU5PMYx/SkIsxsNJUA=
+
+Name: assets/bundle_501/1.png
+SHA1-Digest: fFiPXiJUqm4yp2AAZjqK+isf2QY=
+
+Name: assets/bundle_170/1.png
+SHA1-Digest: /AwQomXG8IuhVPSfjmk81SDxWXs=
+
+Name: assets/bundle_504/2.png
+SHA1-Digest: TzjsfKYumLrMVCNneq7mP4F3dts=
+
+Name: assets/bundle_218/1.png
+SHA1-Digest: h+/nAXEztCg4l52Feb0MjUMvGeg=
+
+Name: assets/bundle_390/1.png
+SHA1-Digest: 7nwrLxLBtevWboWHGgYIjbUoP10=
+
+Name: assets/bundle_438/1.png
+SHA1-Digest: PZBpBYN/U6LHKDB3GM+gKGSYFys=
+
+Name: assets/bundle_1030/0
+SHA1-Digest: VznFUrDtbSx7r4kjOYgP87Ih6c0=
+
+Name: assets/bundle_101/0
+SHA1-Digest: tS9vXiD3sShTx/9dvq7vu4NiY00=
+
+Name: assets/bundle_378/0
+SHA1-Digest: Pe6p5ZlEOfJtjOFliiZrUbCZTY4=
+
+Name: assets/bundle_147/0
+SHA1-Digest: KUy4EEBe+zErKdbf4sN4BkKDH98=
+
+Name: assets/bundle_352/4.png
+SHA1-Digest: Mb+Zz8jk68HMywzuUo+75y4BgAs=
+
+Name: assets/bundle_76/0
+SHA1-Digest: keCCSe4jFLt7uOcOH/Vth9Tnzag=
+
+Name: assets/bundle_110/1.png
+SHA1-Digest: ZdzkXt7aRAlb1VNtjKwZentvw+I=
+
+Name: assets/bundle_202/0
+SHA1-Digest: T3MXuwwFEaNhM1Cn7RQspu2xCWg=
+
+Name: res/drawable/com_facebook_button_like_pressed.png
+SHA1-Digest: AIaP242IZwhQCLLgajVq5yK1p3g=
+
+Name: assets/bundle_1022/0
+SHA1-Digest: 13JPD/zbdOAjZdS8vZJkK8O2Sfg=
+
+Name: assets/bundle_199/3.png
+SHA1-Digest: dMrWcf+5FN0gLLoyIgpwq0010fc=
+
+Name: assets/bundle_313/2.png
+SHA1-Digest: mPy4r+emnlDT1UgmgRPJa0022C4=
+
+Name: fortumo_res/values-uk/strings.xml
+SHA1-Digest: ynQk+XX3+XIIG5ZlCuJGX9ZO4b0=
+
+Name: res/drawable-hdpi-v4/com_facebook_inverse_icon.png
+SHA1-Digest: dhL1KUuhev6DQVcnYYCm2Qa+oCk=
+
+Name: assets/bundle_1068/0
+SHA1-Digest: BiJcadvyjPjexibhhTDGq6VXx7U=
+
+Name: res/raw/sound_file_25.wav
+SHA1-Digest: oojbDGSSb145VYka5eukDhVgOzk=
+
+Name: assets/bundle_123/1.png
+SHA1-Digest: XZNIC1STkfX54B6n53ZKb49URZs=
+
+Name: assets/bundle_163/1.png
+SHA1-Digest: rAABo/duT19d4rmnLoOoh6h9q0w=
+
+Name: assets/bundle_352/5.png
+SHA1-Digest: 7yfeN4Up2jFwTMyY06gaVVhhw4E=
+
+Name: assets/bundle_94/5.png
+SHA1-Digest: FcyTqDaH5CeMcxbYBLqcJq6Kehs=
+
+Name: res/drawable-hdpi-v4/com_facebook_button_grey_pressed.9.png
+SHA1-Digest: v6VGjmirliRdl2QuBQHgyJr4Z8s=
+
+Name: assets/bundle_1093/2.png
+SHA1-Digest: FeX2mKjJqvmAc2wrDrPP71o5vA8=
+
+Name: assets/bundle_53/1.png
+SHA1-Digest: bnnFTgYZGkcIwG3CRGx53iJJWiM=
+
+Name: assets/bundle_176/1.png
+SHA1-Digest: WKWRMjhl2nSfTS1re/TbBiLnswY=
+
+Name: assets/bundle_1177/0
+SHA1-Digest: 6fJRQSPBe4DmSDHxi9AcZUTy3bs=
+
+Name: assets/bundle_1131/0
+SHA1-Digest: wXxp7SFuZzR1zLQorMfNjojHh/8=
+
+Name: assets/bundle_39/1.png
+SHA1-Digest: l1cX6hLTU/mHykwrPa6uvnQLd9w=
+
+Name: assets/bundle_1155/1.png
+SHA1-Digest: tgW/kcZHTdFMtfW5+hRA89rZbD4=
+
+Name: assets/bundle_201/1.png
+SHA1-Digest: 4XJHTBluszTsbUJvgDSaftUrr5k=
+
+Name: assets/bundle_26/1.png
+SHA1-Digest: peHzd7KW4O+aluYqOYJE4hqb0hw=
+
+Name: assets/bundle_139/0
+SHA1-Digest: SBp/bIZQk7i7B4vJvk0cHcuKv0Y=
+
+Name: res/raw/sound_file_41.wav
+SHA1-Digest: ad1WftcD8IrbU2MeR1qamM0Z3UQ=
+
+Name: assets/bundle_65/0
+SHA1-Digest: aX3vVCITwA/bCuWEPDlyYLrJvmM=
+
+Name: assets/bundle_254/1.png
+SHA1-Digest: UzXvOin4kJqqR9MRUWPPnq8mqE0=
+
+Name: assets/bundle_490/1.png
+SHA1-Digest: Lue0E46pPwnN4RwBnqw01we/PNs=
+
+Name: assets/bundle_1033/0
+SHA1-Digest: uU2TsuSptuawfglAUHc9qyg/Idk=
+
+Name: assets/bundle_420/0
+SHA1-Digest: AYf3QGBT37OM/wYM/bE744NgKWQ=
+
+Name: assets/bundle_112/2.png
+SHA1-Digest: ZcRaiUrEM6VaJA8/p9sErCSSG3g=
+
+Name: assets/bundle_1079/0
+SHA1-Digest: 3zwzEOPMAjCtD3EoBGR7d7ADls4=
+
+Name: fortumo_res/scripts/from-002-to-001.sql
+SHA1-Digest: 1lqC8CJ6qzlfUKol52bX7+ge9vU=
+
+Name: fortumo_res/values-es/strings.xml
+SHA1-Digest: psDms/6n9RWSFtjNTunSBHy8SpM=
+
+Name: assets/bundle_514/2.png
+SHA1-Digest: 7VR9XsHdQL1/LtCNe4m1qVeYmgE=
+
+Name: assets/bundle_224/3.png
+SHA1-Digest: LFiQ4+t4nXamfjL/KGo6qCm9EHE=
+
+Name: assets/bundle_1120/0
+SHA1-Digest: C2+lcKsjtUhD4r53nx7TYhPaqBk=
+
+Name: assets/bundle_1166/0
+SHA1-Digest: beo4MvPuL7SYRHuwrVPoFy7g7YM=
+
+Name: assets/bundle_1395/0
+SHA1-Digest: bxgVou1ODhfXy5DvAjPZI0LQlGA=
+
+Name: assets/bundle_208/2.png
+SHA1-Digest: Ha7DM0z4YFTAuTjzlf3t32JwIXU=
+
+Name: assets/bundle_428/1.png
+SHA1-Digest: XlJy4XUWlTZHn6AeBg6hGZbuCME=
+
+Name: res/layout/waiting.xml
+SHA1-Digest: 2tghRyapACZriTimqG8iwJLTr0A=
+
+Name: assets/bundle_104/0
+SHA1-Digest: 3ovFzzzAUvAFjYZPYLzgzJYIGgM=
+
+Name: res/drawable-xhdpi-v4/com_facebook_tooltip_blue_topnub.png
+SHA1-Digest: 8xf5T2QSgzy/NKnf0KaAztuK+8s=
+
+Name: assets/bundle_28/2.png
+SHA1-Digest: 3Kkxm6kxx8GZv900afNVUjDfNgg=
+
+Name: assets/bundle_54/0
+SHA1-Digest: 9DnVzEHmP3rGrDFxyMhDNg8XsyY=
+
+Name: assets/bundle_433/0
+SHA1-Digest: 4EVOEipWJ1c3dEjTzZtk3xMf5g0=
+
+Name: AndroidManifest.xml
+SHA1-Digest: czA0jV5dyVeKGyQZ3hL3Qir4deA=
+
+Name: assets/bundle_501/2.png
+SHA1-Digest: whs8Sv163CJETjX3b8bEz6cOmGI=
+
+Name: assets/bundle_1098/1.png
+SHA1-Digest: DFw/hFOGU/ySMRx8+loJqVXLkjQ=
+
+Name: assets/bundle_1505/0
+SHA1-Digest: RylA/3bJ9yaoEyQp8vyecytlSuM=
+
+Name: assets/bundle_1044/0
+SHA1-Digest: WLuj1amGLdP/WYVz1GqXln3kztw=
+
+Name: assets/bundle_125/2.png
+SHA1-Digest: 8C9uHh4wPxoIMYOgAhYvM4hd9dE=
+
+Name: assets/bundle_224/0
+SHA1-Digest: X/nImoaPHiH9cvOs9UDkHRCtXNg=
+
+Name: assets/bundle_34/1.png
+SHA1-Digest: 5PyO+FK/HbTQXbvhBWeX7A/gAsE=
+
+Name: assets/bundle_74/1.png
+SHA1-Digest: UaqTMUsTicdcfa4hCTgspyTABP4=
+
+Name: assets/bundle_58/1.png
+SHA1-Digest: rHP4LHP3T7lLWHvSd7T2sHcLw6I=
+
+Name: assets/bundle_345/2.png
+SHA1-Digest: 49OWcAJowm+UIzcF4Ec5v86cj1w=
+
+Name: assets/bundle_1153/0
+SHA1-Digest: LGGyCJ/EnPo2S/wjf1V3kyHXx2s=
+
+Name: res/raw/sound_file_9.wav
+SHA1-Digest: 8rRQmOHojOKjHK7g9SGnIm4Vj7k=
+
+Name: assets/bundle_43/0
+SHA1-Digest: 01nX6q7fVX8qVtu8ECdWgcZo/04=
+
+Name: assets/bundle_89/0
+SHA1-Digest: wcHuNpXhbDhOJZsTmPluysMwwXc=
+
+Name: assets/bundle_1150/1.png
+SHA1-Digest: C9Pw/l22TDFafVkTlP1s7CrKQeM=
+
+Name: assets/bundle_115/0
+SHA1-Digest: c2hOxbWWYxZ4Lp9eQ/aFj566C54=
+
+Name: assets/bundle_6/0
+SHA1-Digest: csWUh8SYog2OF+lgQW6xaNEcgjk=
+
+Name: res/raw/sound_file_10.wav
+SHA1-Digest: AqFKcwBll+86SKppRyADYQnQXzM=
+
+Name: assets/bundle_1516/0
+SHA1-Digest: TcnsirZ26I7O+fdbS/KiUuWpO74=
+
+Name: assets/bundle_1055/0
+SHA1-Digest: v2mhbqZo0QweDCkRfi2ESLSRbiw=
+
+Name: assets/bundle_197/1.png
+SHA1-Digest: HM+L9bRSnP8P5WfKJQnxI/ZIGp8=
+
+Name: assets/bundle_128/1.png
+SHA1-Digest: lLxyd6ln6HLRfbg1N66V+HiGdgQ=
+
+Name: res/drawable/com_facebook_picker_item_background.xml
+SHA1-Digest: /pxid/qlaGvDOPB1DCZl3Fp7k1U=
+
+Name: res/drawable-xhdpi-v4/com_facebook_tooltip_blue_background.9.png
+SHA1-Digest: ewmojyQLbwcPjW/HwZL3ryTwxZQ=
+
+Name: assets/bundle_165/2.png
+SHA1-Digest: vjQn4+bnhVPU7BgCZ6qV6RlDUJY=
+
+Name: assets/bundle_1029/1.png
+SHA1-Digest: O85FW9YRhSNDDjux4nQqTvMob7A=
+
+Name: res/drawable/com_facebook_button_check.xml
+SHA1-Digest: /JsLVnDSpmHpzZ1QbIqe1uuWXv0=
+
+Name: assets/bundle_1138/3.png
+SHA1-Digest: yzj/kpStlkC5tFmUDafS5cmYKBM=
+
+Name: assets/bundle_1142/0
+SHA1-Digest: ItZs/wzm3GG66qMIARsMlAoFrRA=
+
+Name: assets/bundle_55/2.png
+SHA1-Digest: +fRfOucTuVHCVzH9wpvxas7yfgQ=
+
+Name: assets/bundle_87/1.png
+SHA1-Digest: l6Pborrfm62KRVsMipakMHvXFy4=
+
+Name: assets/bundle_393/1.png
+SHA1-Digest: EuvNPFNFnKwlWGk76kgR28/+4pc=
+
+Name: assets/bundle_1188/0
+SHA1-Digest: 9yQLQDGW29tOa8Wm/X+pLQHGPGQ=
+
+Name: assets/bundle_32/0
+SHA1-Digest: lwRAn+ihf5L49lbuXAer4R/NFjk=
+
+Name: assets/bundle_78/0
+SHA1-Digest: 13MG3lkbuM9pLU4cpTPS3EPaMcQ=
+
+Name: assets/bundle_220/1.png
+SHA1-Digest: Ga34hzK5NyOjrNrumY1zYfXm2Bw=
+
+Name: fortumo_res/values-sk/strings.xml
+SHA1-Digest: z7xkhFaK671zQlWl6tz2sTIn0Ko=
+
+Name: assets/bundle_519/2.png
+SHA1-Digest: UnEgq92Rb/8bBcsxwnM91wOU+cU=
+
+Name: assets/bundle_126/0
+SHA1-Digest: riNEcMMf+gnnoBcmr5lnK4Irnng=
+
+Name: assets/bundle_1138/2.png
+SHA1-Digest: B8tHbED+UxfyAlnJy7GFLbH+/0Y=
+
+Name: assets/bundle_1413/1.png
+SHA1-Digest: 7BAhagiB5XG3YPFTw7r6Fe8JmAM=
+
+Name: assets/bundle_204/0
+SHA1-Digest: gKbSkOaKrFLPZ/IHWTik1VPdQk4=
+
+Name: assets/bundle_1024/0
+SHA1-Digest: 7Ltmq+gK95G10jbP2b3zDN2Rf2I=
+
+Name: assets/bundle_39/2.png
+SHA1-Digest: 569HvdbN/gmULF/YD+54b/tBwhQ=
+
+Name: assets/bundle_516/2.png
+SHA1-Digest: i5q8SOLur02lT4SddUjzXHUXkl8=
+
+Name: assets/bundle_224/4.png
+SHA1-Digest: PuxHqJOQU5VI/MzWHuAYIHzE2hM=
+
+Name: res/drawable/com_facebook_picker_list_selector_background_transi
+ tion.xml
+SHA1-Digest: OLHBmBTSphvKP+B2daVm/j5yxeE=
+
+Name: assets/bundle_147/1.png
+SHA1-Digest: sCpZm6ULIVBhlCyez0CAnoT7ZYY=
+
+Name: assets/bundle_428/2.png
+SHA1-Digest: OgpV0QBV9UyYfpQUtbvt19B2BTk=
+
+Name: res/raw/sound_file_42.wav
+SHA1-Digest: 7GBlMlBjZv0hZg6Ap+G0tZeeFyk=
+
+Name: assets/bundle_396/1.png
+SHA1-Digest: BPUYobQK4xa0S0jd3xeIKUqExLY=
+
+Name: assets/bundle_348/0
+SHA1-Digest: z27hhIC/RbP0IqlLNmMztQ4ffR4=
+
+Name: assets/bundle_1179/0
+SHA1-Digest: P97N7Wtmf+s7TlAIFwq1vLNv0oo=
+
+Name: assets/l0_0
+SHA1-Digest: LWhxYnouAY3SdLlbb34wzih8DXA=
+
+Name: assets/bundle_1133/0
+SHA1-Digest: M+pKlmaYQ0Yw3baonRWIqovnF4k=
+
+Name: res/raw/sound_file_24.wav
+SHA1-Digest: vNi4aOtuQVlDHB2mxUjdLUMBRFg=
+
+Name: assets/bundle_21/0
+SHA1-Digest: ybK6MD6bmHPKDN36hmmZg1vzAIo=
+
+Name: assets/bundle_352/6.png
+SHA1-Digest: 79lXTM7Yv0TgNerQbQegwgQpQIM=
+
+Name: assets/bundle_67/0
+SHA1-Digest: 3bIIFmKgQdR24UK3j4RGPEgo3wo=
+
+Name: assets/bundle_94/6.png
+SHA1-Digest: ESJoAX8/cAPxpTcKnrSbASicPbU=
+
+Name: assets/bundle_422/0
+SHA1-Digest: KWZPRH1Avg8etloYcqvNDjsX3qM=
+
+Name: res/drawable/com_facebook_button_like_background.png
+SHA1-Digest: mA/rLYQ5jj3/H+r2fDZuzu1Gh9Q=
+
+Name: assets/bundle_514/1.png
+SHA1-Digest: HwUXa8V6QMnPO2L1EmLO1gjHZkg=
+
+Name: res/drawable/com_facebook_logo.png
+SHA1-Digest: TIvVq8m1g3ekhFefO/gFHs7fueU=
+
+Name: assets/bundle_149/2.png
+SHA1-Digest: tpKmhlrVSvJ35KtRws5s4XBWI30=
+
+Name: assets/bundle_170/0
+SHA1-Digest: 5X+WVSuJ+OZ5qTwDPwt3nGgyuyA=
+
+Name: assets/bundle_37/1.png
+SHA1-Digest: 5zvB3T4kIjuoHhFdUkZl9Fs5M48=
+
+Name: res/drawable/com_facebook_button_blue_normal.9.png
+SHA1-Digest: qxtCfCywN4Q8vxg2cKsJq3qyrpI=
+
+Name: assets/bundle_160/2.png
+SHA1-Digest: JsMDrPPEy1GJRtwA9I9qq/zSO44=
+
+Name: fortumo_res/values-sv/strings.xml
+SHA1-Digest: Dx7sC+6BPXzvau3aGhzia5MjirI=
+
+Name: assets/bundle_1035/0
+SHA1-Digest: uHy4IR5cxweHi0DPDag7eef4udk=
+
+Name: assets/bundle_76/2.png
+SHA1-Digest: JT5bG/ivLk52MVOjSEjVTqtxPmk=
+
+Name: assets/bundle_337/0
+SHA1-Digest: y6uRhS7/pv6yaxI8MJtfU9x1S/k=
+
+Name: assets/bundle_520/0
+SHA1-Digest: STSeo6IaUZbYvGRejcXo2ufvYvM=
+
+Name: assets/bundle_1157/1.png
+SHA1-Digest: gc3eR3NHnr5BZtiDhnwflERfxcE=
+
+Name: assets/bundle_1168/0
+SHA1-Digest: 7kPFWAqjZE7zj4EU7BDtikeMGqY=
+
+Name: res/raw/sound_file_3.mp3
+SHA1-Digest: f8Dq0mPX6EbnqqUgD0ZHv4+08eo=
+
+Name: res/drawable/com_facebook_top_background.xml
+SHA1-Digest: sLm08yeBnYkFiIQWTuRpAfhKuFE=
+
+Name: assets/bundle_1122/0
+SHA1-Digest: eJlqmrBTzehodrYsFZR57fFdU40=
+
+Name: assets/bundle_1397/0
+SHA1-Digest: u6yZANbsYt0IhfxZOcQheiU5HN4=
+
+Name: assets/bundle_208/1.png
+SHA1-Digest: zZvtaaOKK/Psrd1/PmFgCaZhlyw=
+
+Name: res/drawable/com_facebook_button_check_on.png
+SHA1-Digest: ObcSDxnphDDTROHTniwThtnJVWk=
+
+Name: assets/bundle_163/2.png
+SHA1-Digest: aYvXg2mourNcz5qdTcb/BMmNmQs=
+
+Name: assets/bundle_10/0
+SHA1-Digest: cM/X3P+Ak9l574SfWHvtEndSeRg=
+
+Name: assets/bundle_56/0
+SHA1-Digest: Oc8UTAdBGQow5xaAH9XrrLooG70=
+
+Name: assets/bundle_106/0
+SHA1-Digest: FW248pEPKQIVOnDDPvXJHMq6PC4=
+
+Name: assets/bundle_1507/0
+SHA1-Digest: FSOJL/JaV9kfnpxNA3Yzes4VWxE=
+
+Name: fortumo_res/values-da/strings.xml
+SHA1-Digest: 3/Az6Apk3c1eTw+naQ2fpb6j3sk=
+
+Name: assets/bundle_435/0
+SHA1-Digest: XxSXciHo6T96geE/QwkfkGUM3sU=
+
+Name: assets/bundle_1000/0
+SHA1-Digest: rpZjD18kG/ZQ0N48TfksD2vD4xM=
+
+Name: assets/bundle_181/0
+SHA1-Digest: u5u8+yA5tRQ4RIZesy21ObUmCIg=
+
+Name: assets/bundle_345/1.png
+SHA1-Digest: D4eTXxtXVTfcXWDA0+mTyzYZuFc=
+
+Name: assets/bundle_1046/0
+SHA1-Digest: cJiDsCkdCUTNBHXDsV0ndJnprq8=
+
+Name: assets/bundle_178/1.png
+SHA1-Digest: b+iMU/0CxF0Cag2VgGXSzLIkzT8=
+
+Name: assets/bundle_290/0
+SHA1-Digest: dTjqRqReM5uDPw5t0895jBnmz14=
+
+Name: assets/bundle_324/0
+SHA1-Digest: ChOjqy+T/uTbFAavXMy05TXY9+w=
+
+Name: assets/bundle_1155/0
+SHA1-Digest: mLpOJeniCTYS55xLLWEGp/ReQCo=
+
+Name: assets/bundle_149/1.png
+SHA1-Digest: Lpym9waP5yFSMC9OIxiqY8/xNf4=
+
+Name: assets/bundle_512/1.png
+SHA1-Digest: qTwY8Ty0JAxd/wQEMfCGNyl7NhQ=
+
+Name: assets/bundle_74/2.png
+SHA1-Digest: h8wE1FPfsvKjWH5xXG9CSPz/uNU=
+
+Name: assets/bundle_1028/2.png
+SHA1-Digest: jYfuwgE5xfC000iL9GVefpTgHjg=
+
+Name: assets/bundle_117/0
+SHA1-Digest: n4vW+0Eaci+8z5JT6qsu4AHqpnw=
+
+Name: assets/bundle_4/0
+SHA1-Digest: +dXXUNxg8h9X3Tz2eT2c9CZfVKM=
+
+Name: assets/bundle_45/0
+SHA1-Digest: 48Z93Dglqz0hycleJOSog+HnRJk=
+
+Name: assets/bundle_1029/2.png
+SHA1-Digest: Uf6HF2EzL1WsBOuG2QeRrYSEGUk=
+
+Name: assets/bundle_1518/0
+SHA1-Digest: r7qg0A9nMdQtn6ioUitc4Y+Lx+8=
+
+Name: assets/bundle_206/1.png
+SHA1-Digest: /OaWTGDXmW2ovEHyfwaL/3UrkPQ=
+
+Name: assets/bundle_446/0
+SHA1-Digest: 0YuVUfihCC5j5fowVjTVfe19n7Y=
+
+Name: assets/bundle_1011/0
+SHA1-Digest: OFQNqxwmRlIqlAlqbyKB8VaYjTw=
+
+Name: res/raw/sound_file_8.wav
+SHA1-Digest: EdyR0y8OYQpSKp8W00fO9/obgFE=
+
+Name: assets/bundle_1057/0
+SHA1-Digest: 6fnUl5EkeYguWH9CQOgm8uJSENA=
+
+Name: assets/bundle_215/0
+SHA1-Digest: YlS5JB/VLhiXgtbNFnd6/WJFUDg=
+
+Name: assets/bundle_316/1.png
+SHA1-Digest: ctkI5wZBTxhL2+HVAkubaq/cKN0=
+
+Name: assets/bundle_220/2.png
+SHA1-Digest: plWTiPyZNpLMon6W0cERKRE6PIQ=
+
+Name: assets/bundle_72/1.png
+SHA1-Digest: 8HceMLMaEilYlXG5juvkDXrCmhg=
+
+Name: assets/bundle_313/0
+SHA1-Digest: dSiKd5iwxYRDHRonYIohweow/rc=
+
+Name: assets/bundle_1144/0
+SHA1-Digest: +ncXiFVJE7o7h/+S3jOIdF0F2do=
+
+Name: assets/bundle_426/1.png
+SHA1-Digest: +k/ie4Lf+GrOg8U2C8otBRg2hRY=
+
+Name: res/drawable-xhdpi-v4/com_facebook_button_like_icon.png
+SHA1-Digest: NGY0vczL+gmSadSmWZVch+0t7C0=
+
+Name: res/layout/com_facebook_picker_image.xml
+SHA1-Digest: bwtmiKiJL542hJzmpxLMwMbQMFo=
+
+Name: assets/bundle_110/2.png
+SHA1-Digest: 1Cxcu1BlWXAuuHrYSXW51LC3LvI=
+
+Name: assets/bundle_128/2.png
+SHA1-Digest: 38PUaUSRjpFMkvlLLHA+VXoeZmc=
+
+Name: assets/bundle_125/1.png
+SHA1-Digest: VbDa8g6V8jq7VNiOI3muRPHC4RI=
+
+Name: res/drawable/spin_animation.xml
+SHA1-Digest: OLShoMx32k8CtmyLGMwNcva5ong=
+
+Name: assets/bundle_128/0
+SHA1-Digest: CgX1Z7TulntTgV13Zk9mNplbayU=
+
+Name: assets/bundle_34/0
+SHA1-Digest: VGTeayMBQr8+sJqgqSebhUvAXaA=
+
+Name: assets/bundle_1096/2.png
+SHA1-Digest: Uckd1Ecl0q6l+GHURrXxQd8bBpU=
+
+Name: assets/bundle_161/0
+SHA1-Digest: QkGfSNR4d6BL+vaZGXTKuZWkAl0=
+
+Name: assets/bundle_201/3.png
+SHA1-Digest: ui+ask/NfF7EDvaqb55miIizTJM=
+
+Name: assets/bundle_1026/0
+SHA1-Digest: 2AU6KhCtmTdywvzJvM0C6EhoMhE=
+
+Name: assets/bundle_413/0
+SHA1-Digest: wqqiZ7KiPEriA9qrUq2OJ8tSBZE=
+
+Name: res/layout/com_facebook_picker_checkbox.xml
+SHA1-Digest: kqRhuu3lwjFpz+wpeRzj0YVM1So=
+
+Name: assets/bundle_706/2.png
+SHA1-Digest: x+5a4TSrTAXJqVbI2vxM+i+nAu4=
+
+Name: assets/bundle_72/2.png
+SHA1-Digest: C2uQUfGCnVcxcL6Y3YZZ6vb+47k=
+
+Name: assets/bundle_140/1.png
+SHA1-Digest: PD6z1LpA0Z+7meIprC7J+H01P9U=
+
+Name: assets/bundle_205/2.png
+SHA1-Digest: 3ZWL60xwKXeJFi/5v+AfPtgPJ+4=
+
+Name: assets/bundle_1027/1.png
+SHA1-Digest: 5TIMW3qtLvUALOwPdEtIXCoS6u0=
+
+Name: assets/bundle_425/1.png
+SHA1-Digest: 35nkTuMYUl69qKDql6PrmuPmiF8=
+
+Name: assets/bundle_193/1.png
+SHA1-Digest: JHzGGf1k41H1xpV2WNnjHrsa9ig=
+
+Name: assets/bundle_206/0
+SHA1-Digest: 1k4NUfHapOfTQjs/+hMunbh+LZc=
+
+Name: assets/bundle_94/7.png
+SHA1-Digest: uLNC+q5Y+BmuWLfAYhNp4+6S0Og=
+
+Name: assets/l2_0
+SHA1-Digest: d5f+IotNNEVK+uGLb8b/JDRrawQ=
+
+Name: res/raw/sound_file_27.wav
+SHA1-Digest: tBgUlRgScZiy3FzSyW4Gy1zlvvU=
+
+Name: assets/bundle_1135/0
+SHA1-Digest: n35rBNqPj6/83YmajUWZxuE//+s=
+
+Name: assets/bundle_208/4.png
+SHA1-Digest: p9JbnLSMuuc62ZvsHvJ+wslyhnM=
+
+Name: assets/bundle_1138/1.png
+SHA1-Digest: 7/6sNBj2gB4fqI1fzT5Z+w+KX3U=
+
+Name: res/drawable/com_facebook_button_like_icon.png
+SHA1-Digest: dXnEKr4KU5992xWhw0vc4vtFQF4=
+
+Name: res/drawable-xhdpi-v4/com_facebook_tooltip_blue_xout.png
+SHA1-Digest: WjFm0tp4nyOULhL2U3mNcNv66H0=
+
+Name: assets/bundle_199/5.png
+SHA1-Digest: yEFQvWrkyhrPBdZk1AA/MswV3v8=
+
+Name: assets/bundle_224/5.png
+SHA1-Digest: W7yWKqUcxdYN6dwPVp5OtTTPc3A=
+
+Name: assets/bundle_511/0
+SHA1-Digest: AUZ622pfaEi/L7bVuDVTwTrQvUM=
+
+Name: assets/bundle_147/2.png
+SHA1-Digest: mlsTyds3ipn+kaAwOyhZgiz/+FU=
+
+Name: res/drawable-hdpi-v4/com_facebook_tooltip_blue_bottomnub.png
+SHA1-Digest: CKHzLZgwqxRHlq7CjCoPJAt9oVI=
+
+Name: assets/bundle_146/1.png
+SHA1-Digest: gEPp8eBiJ81xKbavUBlop2ywRWw=
+
+Name: assets/bundle_69/0
+SHA1-Digest: DGgwQMFhSU20Km4CqafC7892O1k=
+
+Name: assets/bundle_56/1.png
+SHA1-Digest: 9utxuG6Lp+F+PYPg+kuVPUjjIg8=
+
+Name: assets/bundle_23/0
+SHA1-Digest: Q+LCXGxn4jEB4yBY8HpAnpMQcOo=
+
+Name: assets/bundle_314/1.png
+SHA1-Digest: VzbVFg+DeaCQC0T+LwdgRa78gMw=
+
+Name: assets/bundle_172/0
+SHA1-Digest: UFTu4ADsIAdsAiz6tgptfHGL3V4=
+
+Name: assets/bundle_199/1.png
+SHA1-Digest: 97EJ/RdATrbV7WZv8BzIeMhzb8Y=
+
+Name: assets/bundle_207/3.png
+SHA1-Digest: 6iEv7K1w32cQch9XFPH3ajkXnUI=
+
+Name: assets/bundle_424/0
+SHA1-Digest: uJqjuQDQXz0nV8iDR2eoOXUFb18=
+
+Name: assets/bundle_427/2.png
+SHA1-Digest: smrF8sK04YeSjCDOGBwrUJDy35A=
+
+Name: assets/bundle_126/1.png
+SHA1-Digest: WAd+aeYvQ8y/ecIhXrATllaJuU8=
+
+Name: assets/bundle_179/1.png
+SHA1-Digest: VsQSKh6qjIwRXyKbdBfsIqmSYMQ=
+
+Name: assets/bundle_50/1.png
+SHA1-Digest: AGsXxNr/Enjeh6PtBTEpU+Hc/hE=
+
+Name: res/drawable-xhdpi-v4/com_facebook_button_like_pressed.png
+SHA1-Digest: UamQCE7EnlmMUm+f1n7CH5GYdIY=
+
+Name: assets/bundle_195/2.png
+SHA1-Digest: fm8bQhLk5u5kVdNmnNIkHL688fM=
+
+Name: assets/bundle_352/7.png
+SHA1-Digest: ddVYp+qp1kHz5HYX5tAZqZLhEk4=
+
+Name: fortumo_res/values-iw/strings.xml
+SHA1-Digest: SoTtuvpbkOwMJag2S1Y0wAc3/64=
+
+Name: res/drawable/l10.png
+SHA1-Digest: b/j/c4nKlU63c+aQyKMw9LZmYSA=
+
+Name: assets/bundle_70/1.png
+SHA1-Digest: NSwjByOva79WPp+u4vgv9QhCKZ4=
+
+Name: assets/bundle_224/13.png
+SHA1-Digest: 8RtxcO31ltcDSwu5IlN7BCAX5yQ=
+
+Name: assets/bundle_1037/0
+SHA1-Digest: TilI9krtpNMIl0MCl1rhHaBSReU=
+
+Name: assets/bundle_108/0
+SHA1-Digest: 7yAd12iT1W2F3uvdSKC4vuNFHUg=
+
+Name: assets/bundle_1124/0
+SHA1-Digest: upnZYxpnXGSRezx7gIglP88SAXI=
+
+Name: assets/bundle_1041/1.png
+SHA1-Digest: bWVURIfUAD6Q6ZOXxXaj+bMi97g=
+
+Name: assets/bundle_1090/0
+SHA1-Digest: V/Po/hJ6T4PaSyv5qCljMmw7bPE=
+
+Name: assets/bundle_522/0
+SHA1-Digest: cDfEVzJBnAdPtKdbwiKuODmJ8CU=
+
+Name: assets/bundle_221/3.png
+SHA1-Digest: CR6mXfKrQ2ebUtFklRJNF5UGV9s=
+
+Name: assets/bundle_58/0
+SHA1-Digest: UNe9VCQJY1HjQTLS3F11U9ybQHY=
+
+Name: assets/bundle_339/0
+SHA1-Digest: ugSZ3Kp2QB1H4HItUdCN82w/Swg=
+
+Name: assets/bundle_421/2.png
+SHA1-Digest: 7en1cqNhhPqc633dBr9k0r5ll30=
+
+Name: assets/bundle_12/0
+SHA1-Digest: 7EHoucR6dkyVV1bbNj+TDHanXj4=
+
+Name: assets/bundle_145/1.png
+SHA1-Digest: IGL3qF+BUe2GEo5kqMb6Beyda98=
+
+Name: assets/bundle_228/0
+SHA1-Digest: AeA3tv3OejCqICdp5Whso09V7Aw=
+
+Name: assets/bundle_183/0
+SHA1-Digest: fJGerafd/qE0cxOrvBmdL2ljvCc=
+
+Name: assets/bundle_1509/0
+SHA1-Digest: vZ8XK/r/wQWu00JA6Blepnm/Waw=
+
+Name: assets/bundle_390/0
+SHA1-Digest: /s1I6TuZDI+ntK2CFwHlCSIKJrg=
+
+Name: assets/bundle_518/2.png
+SHA1-Digest: QcWtxwYHSOX6kHGoCOFusFh+20M=
+
+Name: assets/bundle_1002/0
+SHA1-Digest: UvlaJ1G3wYMt+rsvuIH/pbv4OqQ=
+
+Name: assets/bundle_515/1.png
+SHA1-Digest: 9gPZMUUFWgiBAQR5XlJ59WtgbpY=
+
+Name: res/raw/sound_file_12.wav
+SHA1-Digest: +9FR8rev+JeZ4g5LOKeX67lXzpA=
+
+Name: assets/bundle_198/1.png
+SHA1-Digest: aMAplHOuiFkGuS/hlARGL6N2Czw=
+
+Name: assets/bundle_1048/0
+SHA1-Digest: yA/gURR16n73zx/kj50486Fckd8=
+
+Name: assets/bundle_437/0
+SHA1-Digest: kJ7LYJMv4DT1gpW9SRCDXAr9uIo=
+
+Name: assets/bundle_141/2.png
+SHA1-Digest: yjW6C6rkuyMrp14l4SA2Vf+qyS8=
+
+Name: assets/bundle_197/3.png
+SHA1-Digest: hp5WKBAtPtWdKiU2ayX4UxgBpEA=
+
+Name: assets/bundle_1028/1.png
+SHA1-Digest: q5QrHzCeS+x8p7Y3JLYr3OZlGr0=
+
+Name: assets/bundle_1157/0
+SHA1-Digest: URKvHgJ8ySWLgeIF7h4LY1tP7gU=
+
+Name: assets/bundle_119/0
+SHA1-Digest: VHlnDzXVpXa6ZXhQOWRduN/dpGw=
+
+Name: assets/bundle_194/2.png
+SHA1-Digest: evxO2kif+G0JaKTB9/5GrOwwhN0=
+
+Name: assets/bundle_1111/0
+SHA1-Digest: S+dCPbCBJ+he7DmGo1ia+0HFd1U=
+
+Name: assets/bundle_47/0
+SHA1-Digest: MbNlp0myRjRBg0zOO29wHI6NG4A=
+
+Name: assets/bundle_51/1.png
+SHA1-Digest: Y48LmTuZeXgvq0O53709g655TDY=
+
+Name: assets/bundle_204/1.png
+SHA1-Digest: 800bJhrwhntFm6nj11cuCsWTCGQ=
+
+Name: res/drawable-xhdpi-v4/com_facebook_logo.png
+SHA1-Digest: eLhmuI8qy69Vxe66/CMns3bXewc=
+
+Name: assets/bundle_217/0
+SHA1-Digest: W4a/GCaTFStIrCU6ZHoceUcPS10=
+
+Name: assets/bundle_29/5.png
+SHA1-Digest: IdTDBcrEWGIhYBtnr6HwQxLlKTQ=
+
+Name: assets/bundle_194/0
+SHA1-Digest: h3z/7t5+/AIEKSKoNYSjNt90yhU=
+
+Name: assets/bundle_220/3.png
+SHA1-Digest: zNTkpfXoeasLi09H9vC8mwhzyCw=
+
+Name: assets/bundle_1013/0
+SHA1-Digest: nbmQeBrwsALiRzGkKthXpsnFfvc=
+
+Name: assets/bundle_142/2.png
+SHA1-Digest: ft7Du/4UcFEboY0aPbYI1KxDaUs=
+
+Name: assets/bundle_420/2.png
+SHA1-Digest: 4YfGqfKMxLgVXANkahhMvELqsr8=
+
+Name: res/drawable-xhdpi-v4/com_facebook_button_like_icon_selected.png
+SHA1-Digest: 9vrWnp1DKsrgj6R4IGYpQU4Q6zQ=
+
+Name: assets/bundle_71/2.png
+SHA1-Digest: EBVaqmYLEZzjHhpnvh5q7RkARE0=
+
+Name: assets/bundle_221/6.png
+SHA1-Digest: 5o502kCN2QWByiMVJ87rB0TdIY0=
+
+Name: assets/bundle_1059/0
+SHA1-Digest: 9tM9F9EGroxZNgzy1cuqK2xF9F4=
+
+Name: fortumo_res/drawable-hdpi/icon_getjar.png
+SHA1-Digest: phHlCqDPdgcdfNeqb0fXEFoWhhY=
+
+Name: assets/bundle_1159/2.png
+SHA1-Digest: +LCcrScQ98I4rredU4uiB3j5Plg=
+
+Name: assets/bundle_312/3.png
+SHA1-Digest: Y0P4/DZ0nDyZ+f1CKtzCpeVQfJo=
+
+Name: res/raw/sound_file_40.wav
+SHA1-Digest: PGVcyiK3jVTvDMwlzz2exATFp5A=
+
+Name: assets/bundle_315/0
+SHA1-Digest: VzOHV8lloYgVuWtoyVpz/6Y+svU=
+
+Name: assets/bundle_1146/0
+SHA1-Digest: At0r07W0pnnaydEaY09VlFU3eRg=
+
+Name: assets/bundle_203/1.png
+SHA1-Digest: scX7H+czCszqjJl3OWt119UtDKI=
+
+Name: assets/bundle_500/0
+SHA1-Digest: +/fJDEA93EtoHZcxAJUqaP2a50Y=
+
+Name: assets/bundle_516/1.png
+SHA1-Digest: MeB79gzh/1t1gwaKMDsBekfyUvg=
+
+Name: assets/bundle_1100/0
+SHA1-Digest: PiwxewLbWtz7lKW5n8ozL6LBd1s=
+
+Name: assets/bundle_313/1.png
+SHA1-Digest: m0xeOoV2IJsSXFbhYlVDhXwfulk=
+
+Name: assets/bundle_206/2.png
+SHA1-Digest: T/rtWyD7oyQ86v38TGifO82xAUs=
+
+Name: assets/bundle_36/0
+SHA1-Digest: AYCHi04QNCMDXdCgyK4G+2ER1Pk=
+
+Name: assets/bundle_1139/1.png
+SHA1-Digest: SQDjCkI7zc2J10NPak6d1u4GVmE=
+
+Name: assets/bundle_348/1.png
+SHA1-Digest: +EQgDo/QZ2QciHJMew9xCrr0lQU=
+
+Name: assets/bundle_426/2.png
+SHA1-Digest: RKFZZpGR+/D+XHf8ppjQKYlAEps=
+
+Name: assets/bundle_148/2.png
+SHA1-Digest: p7JERzH2C1A+M1k7I+RXHC6vgdo=
+
+Name: assets/bundle_224/10.png
+SHA1-Digest: ZJ6/64cihQ4/S3c1vaZQLPodScg=
+
+Name: assets/bundle_1028/0
+SHA1-Digest: u+mXYcPTbHJ0/x9fXlg/QlHWpMw=
+
+Name: assets/bundle_59/2.png
+SHA1-Digest: s8tzwil6y3tXcipiwEr10wlkC8s=
+
+Name: assets/bundle_163/0
+SHA1-Digest: 2hXwf6qgfuekTNIyOwYF0N9Hx7c=
+
+Name: assets/bundle_208/3.png
+SHA1-Digest: og5G3soVOHkVEtn5OzS3IVwdPKc=
+
+Name: assets/bundle_199/4.png
+SHA1-Digest: Pjr8JWDs/zOo9UP4EkKP4ca/7lY=
+
+Name: assets/bundle_202/1.png
+SHA1-Digest: Gn9PTFUT7OzXehNiw5Loz9IXfK8=
+
+Name: assets/bundle_415/0
+SHA1-Digest: 9fvnRm77y2OijO3scp8Nb0vK154=
+
+Name: assets/bundle_1093/1.png
+SHA1-Digest: xQmYrsjL5VE5c0VsQPjwudRYcNI=
+
+Name: assets/bundle_208/0
+SHA1-Digest: daTjuXF2X6HQyS4ooN3AFH5ctWU=
+
+Name: assets/bundle_421/1.png
+SHA1-Digest: N8QRsGfA0lSEEwef3W9ObZ1ohWI=
+
+Name: assets/bundle_56/2.png
+SHA1-Digest: 569HvdbN/gmULF/YD+54b/tBwhQ=
+
+Name: assets/bundle_1081/0
+SHA1-Digest: jfFjxYu25ZraGzMEZj3IIRc0Jkc=
+
+Name: assets/bundle_1137/0
+SHA1-Digest: XzcPA/IIa2N3/39XabY+qGYaFCU=
+
+Name: assets/bundle_221/4.png
+SHA1-Digest: jjY7mPHCzAjlumGVL0QlnzapOL8=
+
+Name: assets/bundle_254/2.png
+SHA1-Digest: YRxKuqVy9T0sCFs6USOhmTUYrTQ=
+
+Name: assets/bundle_425/2.png
+SHA1-Digest: 3lCI2A8wZmQWECoLftHzDWHxdDM=
+
+Name: res/layout/otherplayerdeclined.xml
+SHA1-Digest: +hniVn7BDW41ojXjOi96q7DGP2A=
+
+Name: assets/bundle_199/2.png
+SHA1-Digest: kpV/hTI4M4pa+yP3z0c60mOGBLQ=
+
+Name: assets/bundle_513/0
+SHA1-Digest: B7LoS5efc5mlkJMVnNuNr/8jAwE=
+
+Name: assets/l4_0
+SHA1-Digest: rZnMWtxPvX3xPp+nQvlMOHEyyjQ=
+
+Name: fortumo_res/values-ko/strings.xml
+SHA1-Digest: c5b5LEQNWYYKlkrexjNUX7Rsc8o=
+
+Name: assets/bundle_25/0
+SHA1-Digest: kmv5SeNhsIGgUfbN6aGLG6kXFOs=
+
+Name: res/drawable/com_facebook_button_grey_pressed.9.png
+SHA1-Digest: z5CeK72bld17CK7hE+jYhc/zgs4=
+
+Name: res/drawable/com_facebook_picker_list_focused.9.png
+SHA1-Digest: l3wzvzlifU8FD7gRCsDqrAgX6qs=
+
+Name: assets/bundle_306/0
+SHA1-Digest: uZFWE7Z1pJ9Q53kP1I8EB02jD8w=
+
+Name: assets/bundle_198/0
+SHA1-Digest: AEpwKAbDhMS2S5f+laFh0T0nOjU=
+
+Name: assets/bundle_517/1.png
+SHA1-Digest: Gu1Bkg5PGiN8YXZJmGos/KxE5oQ=
+
+Name: res/drawable-hdpi-v4/com_facebook_button_like_background.png
+SHA1-Digest: VB1+UZ2hGAaVxKJQIt8xYr5+K0c=
+
+Name: assets/bundle_174/0
+SHA1-Digest: SDIFtnwJRVcB26q9n22dYr4/Cck=
+
+Name: assets/bundle_144/1.png
+SHA1-Digest: sUhhr/8OjFWkUGiPvZ2Kwx3a6do=
+
+Name: assets/bundle_204/2.png
+SHA1-Digest: kbHdf5WTaS/G9RdG0/S4y/32BIw=
+
+Name: assets/bundle_57/1.png
+SHA1-Digest: QY2O8FiSKtIhirEaL4ehD2l4mmc=
+
+Name: fortumo_res/values-cs/strings.xml
+SHA1-Digest: i52vEN7XM2064eZN2ai6GgzGqfU=
+
+Name: assets/bundle_426/0
+SHA1-Digest: rM+HAZ83UBQcEc11PtSnas+3qzU=
+
+Name: assets/bundle_198/3.png
+SHA1-Digest: tMiziymOqbB1/YHShaaiJuZZPRA=
+
+Name: assets/bundle_1039/0
+SHA1-Digest: jmHE+YMkl6bmu7yZqqrUoIXUmIg=
+
+Name: assets/bundle_1095/2.png
+SHA1-Digest: Ed2wO+ZhtVi86XqSdAx5ZiPl55U=
+
+Name: assets/bundle_1092/0
+SHA1-Digest: 8sNhmflkDuRNneML2pXNW5Jjk34=
+
+Name: res/drawable-hdpi-v4/com_facebook_close.png
+SHA1-Digest: APOib1/odAKIK8vQvQ7RZF7aOSE=
+
+Name: assets/bundle_1126/0
+SHA1-Digest: +5IkKujPj8fXMKrPs/WBUADY6cU=
+
+Name: assets/bundle_146/2.png
+SHA1-Digest: g1Bi7f9h/GsV+XNYCrDOks191uY=
+
+Name: assets/bundle_201/2.png
+SHA1-Digest: gnVjgWut2Adh/flH+NTDWh+Eaow=
+
+Name: res/drawable-mdpi-v4/com_facebook_picker_magnifier.png
+SHA1-Digest: 1goyp8kAwtOgOyzxYWcSC6HHhLI=
+
+Name: assets/bundle_70/2.png
+SHA1-Digest: 8NhnIN0AAxVx1ynUgZp+qGkl2NQ=
+
+Name: assets/bundle_1096/1.png
+SHA1-Digest: aRtYtj5b/EUNcpeU/+7JKxjkSgY=
+
+Name: assets/bundle_14/0
+SHA1-Digest: TY7ezh4nGUBTlU6RkT8hTnM246I=
+
+Name: assets/bundle_220/5.png
+SHA1-Digest: 7sKOj9i071cFUW5lo9RrFRqA0C4=
+
+Name: assets/bundle_490/0
+SHA1-Digest: 0Zm1rICR2KkacHtpt6IktN8v+f8=
+
+Name: res/raw/sound_file_26.wav
+SHA1-Digest: N8IOAy7YUA5sDWcCMMyyAAw8L68=
+
+Name: assets/bundle_143/2.png
+SHA1-Digest: YagU2vfX+tvRla35fDGDIMD+z68=
+
+Name: assets/bundle_195/1.png
+SHA1-Digest: kMZf/3vHtpLF5wYfjMEsIoLwpLQ=
+
+Name: assets/bundle_207/4.png
+SHA1-Digest: /32Rz+YFcsHT15w5xar5MQ0drE8=
+
+Name: assets/bundle_224/11.png
+SHA1-Digest: mN9VTH72+chjc1McBEIH241llhE=
+
+Name: res/drawable-xhdpi-v4/com_facebook_button_grey_pressed.9.png
+SHA1-Digest: nAUaue7LFT4Y8UIpIa2lrh8kmlA=
+
+Name: assets/bundle_203/2.png
+SHA1-Digest: 71FeNA21T31WKUsNoyw5ssqFbks=
+
+Name: assets/bundle_1004/0
+SHA1-Digest: L8nIDylnLqhA6shnZ4PP2YrDfdc=
+
+Name: assets/bundle_185/0
+SHA1-Digest: DqOWqQZJATzfBlZ6g+LqFYf3wtg=
+
+Name: assets/bundle_392/0
+SHA1-Digest: cWzt/5Bm4jbBnuNNyHKnslJ7cWQ=
+
+Name: assets/bundle_206/3.png
+SHA1-Digest: cXdlIs02JUoVJ9uYBRnDt4QlC0c=
+
+Name: assets/bundle_54/1.png
+SHA1-Digest: N7rOPWxlKCk+vQMDfNTPjuja8jQ=
+
+Name: fortumo_res/values-ro/strings.xml
+SHA1-Digest: HXHukh/5FMvSeL+mQ2W1ulTkkx0=
+
+Name: fortumo_res/values-bg/strings.xml
+SHA1-Digest: fhQnbOJwFZrmCvQbMyPlvFur624=
+
+Name: assets/bundle_1113/0
+SHA1-Digest: AzJU+YEW2o/1vdx7Opfb4jP8bfk=
+
+Name: assets/bundle_1159/0
+SHA1-Digest: mIzAotScdaXHYHkbYshg3xuNBo0=
+
+Name: assets/bundle_8/0
+SHA1-Digest: 5c/ZwIBIMLuDQaIwKyg53n0P7Vo=
+
+Name: res/layout/com_facebook_search_bar_layout.xml
+SHA1-Digest: EGJssXejFFL/GP/R4TB7LloGpks=
+
+Name: res/raw/sound_file_11.wav
+SHA1-Digest: bqGW7pTriE6advh1y3ZTu17cMtw=
+
+Name: assets/bundle_294/0
+SHA1-Digest: Qphn20QlF4OuT4Nc1UbHJ8jT6dc=
+
+Name: res/drawable-xxhdpi-v4/com_facebook_button_like_background_selec
+ ted.png
+SHA1-Digest: gytSweV1KaPN3AUegvzQjjbvfgo=
+
+Name: assets/bundle_57/2.png
+SHA1-Digest: SI0zazuVkIaWhupcU7t8GqqHGl4=
+
+Name: assets/bundle_144/2.png
+SHA1-Digest: 1vERhcXFGvTf35Vu5Dn6wXckQeo=
+
+Name: assets/bundle_49/0
+SHA1-Digest: siHy3ILxoQCKlpVpO2Y1Wqek9sE=
+
+Name: assets/bundle_1156/2.png
+SHA1-Digest: DjhrUjPVaOQ50XPk76NrWPvhL3g=
+
+Name: assets/bundle_312/2.png
+SHA1-Digest: KqDjld8lDgdPhKFKKQ+q0sNcKqA=
+
+Name: assets/bundle_1095/1.png
+SHA1-Digest: DWacDdBy8LtZJGPN0VByEmJZhZk=
+
+Name: assets/bundle_141/1.png
+SHA1-Digest: Y1Aujvyil9M3n/IBf5Zy+rWYNEo=
+
+Name: fortumo_res/values-fi/strings.xml
+SHA1-Digest: 0oUiIPSOAldNaKFSpeuye1JNA3U=
+
+Name: assets/bundle_221/5.png
+SHA1-Digest: uGv24JVHYBMh1XhHXnq+PRpWmSc=
+
+Name: assets/bundle_1015/0
+SHA1-Digest: UwMs7qpWn0KisQS+z/JHhoW9Bcg=
+
+Name: assets/bundle_196/0
+SHA1-Digest: 8axl0/tp1n7zAXe5+/Zv+4hjKkQ=
+
+Name: assets/bundle_197/2.png
+SHA1-Digest: Z2chr0KmMlvaSE66Z1ZtC9Rm948=
+
+Name: assets/bundle_224/6.png
+SHA1-Digest: 6WQvpsQCimyogEOXoeipJleIHsI=
+
+Name: assets/bundle_422/2.png
+SHA1-Digest: CjMSCZNRl8nXTrfqKMSCVTx+u/0=
+
+Name: assets/bundle_55/1.png
+SHA1-Digest: x4mo4GHK0mOWHgbHM7XfUKuFJhw=
+
+Name: assets/bundle_91/0
+SHA1-Digest: blk7JN7K8D1+uRc43gFndR4oF7Q=
+
+Name: assets/bundle_194/1.png
+SHA1-Digest: 5nt29qTMz90SX1boVN6jsVbtxKU=
+
+Name: assets/bundle_150/0
+SHA1-Digest: oD5xDuORCdGORNhplj3TGmPrZpk=
+
+Name: assets/bundle_365/2.png
+SHA1-Digest: UZN6I4SNfQ5GRvSTxckO56Y7mVc=
+
+Name: assets/bundle_1155/2.png
+SHA1-Digest: HmX3CVRGVRum5s5iSd3yKLEWeZc=
+
+Name: assets/bundle_519/1.png
+SHA1-Digest: ynpm1gPeOvhb5gC5LrWCBJ/IODE=
+
+Name: res/drawable/com_facebook_list_section_header_background.9.png
+SHA1-Digest: kqLWo7h7m619+NndxMriFmxS/s8=
+
+Name: assets/bundle_1102/0
+SHA1-Digest: Kqom1pbUR50JrObD2wRH1j3Ovro=
+
+Name: assets/bundle_1148/0
+SHA1-Digest: pB2D+NttsYp8vy3mLhpnnLlxqeQ=
+
+Name: res/drawable-mdpi-v4/com_facebook_tooltip_black_bottomnub.png
+SHA1-Digest: he4dRICJIQSRqHSi4hNgp4sPlxg=
+
+Name: assets/bundle_145/2.png
+SHA1-Digest: 25Tr/SS0cZnvtd7HYhoa33vw/CU=
+
+Name: assets/bundle_420/1.png
+SHA1-Digest: ruIlqozZSeg9+ad1iPiAhLTGjoc=
+
+Name: assets/bundle_502/0
+SHA1-Digest: FKGivo3iosbioh9I9t5GczZrmhk=
+
+Name: assets/bundle_142/1.png
+SHA1-Digest: CN0yexDFAfwuEcny1XT2Ux72/6Q=
+
+Name: assets/bundle_1094/1.png
+SHA1-Digest: yNkV1MI8hq7kayIB9Tpgnr7+RAU=
+
+Name: assets/bundle_38/0
+SHA1-Digest: J96y6b0oombXkymOgoHNMuwF+0I=
+
+Name: classes.dex
+SHA1-Digest: tGs1Cd4FwZU09UrkMWaO/07FD84=
+
+Name: assets/bundle_46/1.png
+SHA1-Digest: fu4lYc+9wVrimyEJe0JrYw8m260=
+
+Name: com/paypal/android/utils/data/data.bin
+SHA1-Digest: K9oz4AbbDvivxw/Evbtrncsy9Ho=
+
+Name: assets/bundle_130/1.png
+SHA1-Digest: DhgcpvtYnj0YF1bB1sTkdrXs/eM=
+
+Name: assets/bundle_142/0
+SHA1-Digest: 2EM5tvQuNHhApfBktKud0YlDuHo=
+
+Name: assets/bundle_80/0
+SHA1-Digest: DSPDvygdeFIWurhwU35NfUkriyY=
+
+Name: assets/bundle_1029/4.png
+SHA1-Digest: DiD7GaPdQu19OxL38+GXtMfEAo8=
+
+Name: assets/bundle_395/0
+SHA1-Digest: 2JOu1RXLjaTMaD3KDBQTScUD09g=
+
+Name: assets/bundle_435/1.png
+SHA1-Digest: qDQaqa3Kmjeir0w/Mh5GlWYuGBY=
+
+Name: assets/bundle_29/3.png
+SHA1-Digest: CSQRRicpy8+Semph28z+XQoR7SQ=
+
+Name: res/drawable-hdpi-v4/com_facebook_tooltip_black_background.9.png
+SHA1-Digest: +DxTpyUKpT11iz68MG1Q0iB2EvA=
+
+Name: assets/bundle_1007/0
+SHA1-Digest: 3GYWj3wSvRELROtzVpgb7g1K/XI=
+
+Name: assets/bundle_143/1.png
+SHA1-Digest: dxDighKPebXekAa89nAZ4HOLJ+8=
+
+Name: assets/bundle_215/2.png
+SHA1-Digest: P/LGYrVxz9STNa+nz6ZVoCXMElI=
+
+Name: assets/bundle_1060/0
+SHA1-Digest: ZnebI59dgoYTQQKeSfQxV/AgcEE=
+
+Name: assets/bundle_1116/0
+SHA1-Digest: rhMK/U0+csvv8vGvUJay8f2qf8o=
+
+Name: assets/bundle_33/1.png
+SHA1-Digest: unQJoB+edmCdo/tI+x+ag9/tEso=
+
+Name: assets/bundle_59/1.png
+SHA1-Digest: zIFHJGGjAC2SfPzV6yATDM5OHQI=
+
+Name: assets/bundle_422/1.png
+SHA1-Digest: PXP6lIF1Byp7L5PrONIIm17GXtQ=
+
+Name: assets/bundle_156/1.png
+SHA1-Digest: QsC5AsBebPuhIuecV/M3J64SvB4=
+
+Name: res/drawable-xhdpi-v4/com_facebook_tooltip_black_xout.png
+SHA1-Digest: GRVPhQjnqMlZsnYF1YFKphQHJm0=
+
+Name: assets/bundle_27/0
+SHA1-Digest: kP+MsQbt2CMjIZWU+7getppc9+c=
+
+Name: assets/bundle_177/0
+SHA1-Digest: pBtYjR8CfFnqGXrS1FH7RXRwokQ=
+
+Name: res/drawable/close.png
+SHA1-Digest: Nwlm5aDJGXbo6eG5hVvbrq4/cVk=
+
+Name: assets/bundle_88/2.png
+SHA1-Digest: 3lP1py+ksfOwXp0P/IDEe88/em4=
+
+Name: assets/bundle_392/1.png
+SHA1-Digest: C6irSMq+x8kPuWU3FJ99z/He408=
+
+Name: assets/bundle_9/1.png
+SHA1-Digest: +HKpxzKvpeleFsqFpX2IAh5Ivik=
+
+Name: assets/bundle_502/2.png
+SHA1-Digest: u6aPyXxgzmor6lOgv9gD1MmnNgI=
+
+Name: assets/bundle_153/0
+SHA1-Digest: 3J+zfU9aoy5ZSM8VNEBHc2QXxcI=
+
+Name: assets/bundle_172/2.png
+SHA1-Digest: egCc6eSUotxHxkrTN/NC8+aJFRg=
+
+Name: fortumo_res/values-lt/strings.xml
+SHA1-Digest: xAAH6wjPWlqSHsBLv83/aFd9sFU=
+
+Name: assets/bundle_320/2.png
+SHA1-Digest: RHuLRZguQX90PMo4NH6G+WbHlzQ=
+
+Name: fortumo_res/values-ms/strings.xml
+SHA1-Digest: 2rGGdVSoUx40gEKZqmU1qlsieY4=
+
+Name: assets/bundle_1018/0
+SHA1-Digest: QoUB3NyunVaLWyk+w1NLvvssDPA=
+
+Name: assets/bundle_210/2.png
+SHA1-Digest: TOkdn8OTDhp/2eePY7aL3gB79c4=
+
+Name: assets/bundle_1071/0
+SHA1-Digest: rCxItmJUOG7Xo5QGZZ2xgJckeRo=
+
+Name: assets/bundle_1105/0
+SHA1-Digest: dBSZCct7Nk6IiWXgLiVCHKVpdGs=
+
+Name: res/drawable-xhdpi-v4/com_facebook_tooltip_black_bottomnub.png
+SHA1-Digest: KlhlPq9cEDac9rtf0YM03Bb5OUU=
+
+Name: assets/bundle_197/5.png
+SHA1-Digest: 9Lb6r8OsnDCwB/1ki3gAkDvC2Vk=
+
+Name: fortumo_res/scripts/004.sql
+SHA1-Digest: NHLijrYzmltIXbhmXchPclLFYKs=
+
+Name: assets/bundle_198/2.png
+SHA1-Digest: QJn/FzksHEiTBjsYte1BS07AvvU=
+
+Name: assets/bundle_503/0
+SHA1-Digest: 1psf2BYKGIm6Fcd/OtNq6aGJJxk=
+
+Name: res/raw/sound_file_13.wav
+SHA1-Digest: LXFks3QuxVsVAALjrIDiJWqQyWE=
+
+Name: resources.arsc
+SHA1-Digest: Chcc4UR6xgd3YhPPUSmR0CgxWik=
+
+Name: assets/bundle_16/0
+SHA1-Digest: dMtwKqi9T+pKMGMZiKTtlHTUqaI=
+
+Name: res/layout/com_facebook_picker_activity_circle_row.xml
+SHA1-Digest: TIGsez1uq/ElOWJSGoRnKcYnS4U=
+
+Name: assets/bundle_188/0
+SHA1-Digest: PKOoMNkgUmH2zEX5CvfvCJOdojM=
+
+Name: assets/bundle_135/1.png
+SHA1-Digest: 1eqTpbuASb17fKqZjtf3xgixeKw=
+
+Name: assets/bundle_164/0
+SHA1-Digest: J39zkUrZftZctRbmYWavcBO0ZJ8=
+
+Name: assets/bundle_371/0
+SHA1-Digest: 0zNjpkigKu1K/+nq7tXyGl7fzI4=
+
+Name: res/raw/sound_file_21.wav
+SHA1-Digest: m3eovMrZT/bKI26dkhwcMdGkwu4=
+
+Name: assets/bundle_206/4.png
+SHA1-Digest: JgCZaW3NLbzVYOMULjUF9a6nWtI=
+
+Name: assets/bundle_371/1.png
+SHA1-Digest: xpRdXyHPZZB+JMiikbZT0O2dTjs=
+
+Name: assets/bundle_209/0
+SHA1-Digest: +l4sJVvwCmruQKO5gEbroLoCECE=
+
+Name: assets/bundle_1029/0
+SHA1-Digest: SO61US23MJR+L9ZzBC/tTYIlx1c=
+
+Name: assets/bundle_418/0
+SHA1-Digest: CmJoqG/Ei4wmk2OrlvUjnoGpOXk=
+
+Name: res/drawable/com_facebook_list_divider.9.png
+SHA1-Digest: OsW90hfk5k17EPqJ6H8fWnWe8p0=
+
+Name: assets/bundle_1082/0
+SHA1-Digest: W5wH+hcP/5dO8lVt0vO89Xr9xIQ=
+
+Name: assets/bundle_1138/0
+SHA1-Digest: gF4DfXHkwq8hadys7zdkI65507A=
+
+Name: assets/bundle_312/1.png
+SHA1-Digest: JfKCPFI4j5yorj+X1szJicKHSsg=
+
+Name: res/drawable-xxhdpi-v4/com_facebook_button_like_background.png
+SHA1-Digest: SgfxDAFdrbaCdeSUjnMvqhy6oHg=
+
+Name: assets/bundle_164/2.png
+SHA1-Digest: WcsyihEZk94f+nJLzsymRxlEjtk=
+
+Name: assets/bundle_67/2.png
+SHA1-Digest: vqbnyq+KW5XZt5gEfNFq/KDLY/s=
+
+Name: assets/bundle_516/0
+SHA1-Digest: Q1tDZYC3d6U2T/AVwEoBYTPeG68=
+
+Name: assets/bundle_169/1.png
+SHA1-Digest: KpmKE/qjHxrZOCbOOvGaYJKEjnw=
+
+Name: assets/bundle_41/1.png
+SHA1-Digest: 8ttBzBKtCkMU4e2JATXWLc83y1A=
+
+Name: assets/bundle_199/0
+SHA1-Digest: jNq06LkjIRKpayVcUcEpxSUceG8=
+
+Name: res/drawable-xhdpi-v4/com_facebook_button_blue_focused.9.png
+SHA1-Digest: tEbd6ZHud+WKPmfZRNY10IneUmY=
+
+Name: assets/bundle_151/1.png
+SHA1-Digest: TiXryuKVAuWkzKVDcLWkv3s6KNo=
+
+Name: assets/bundle_207/2.png
+SHA1-Digest: DA6Dr9QDBpMHEQd/aUtIy9t3Mm0=
+
+Name: assets/bundle_1180/0
+SHA1-Digest: i27A4KbzJUq+o9cp+dfiWmFIO6I=
+
+Name: assets/bundle_177/2.png
+SHA1-Digest: Za1FjVnrOBF8VOPjQHPn/Fcj6OA=
+
+Name: assets/bundle_175/0
+SHA1-Digest: 3gExCD1nVNp+tCMeCtI/cblihp0=
+
+Name: assets/bundle_93/0
+SHA1-Digest: PvkFsA4fdNPoackchkw+Uj49/4g=
+
+Name: assets/bundle_1097/1.png
+SHA1-Digest: igvxhh5rDyVIWPc59s/lwX6GFpM=
+
+Name: fortumo_res/drawable-ldpi/icon_getjar.png
+SHA1-Digest: phHlCqDPdgcdfNeqb0fXEFoWhhY=
+
+Name: assets/bundle_507/2.png
+SHA1-Digest: p6nRo2uM1tk/daaMhKwN59RfGjY=
+
+Name: assets/bundle_1093/0
+SHA1-Digest: prn5LjtWC+kuX81Omih0eUKeUiU=
+
+Name: assets/bundle_1094/9.png
+SHA1-Digest: aHWbasZh3h7O+F9lICCUr8wKBpg=
+
+Name: assets/bundle_1127/0
+SHA1-Digest: xZS5VFGOmX8LFvUfKaeKn5spmk4=
+
+Name: assets/bundle_1164/2.png
+SHA1-Digest: 3uuQLEKXBzUvY0cZpi+c0L0Ywfs=
+
+Name: assets/bundle_1156/1.png
+SHA1-Digest: 7rp6WFiKs9ybwCUgdDgWvSwX1MM=
+
+Name: assets/bundle_122/1.png
+SHA1-Digest: 8AUci2Ms4iEf1FMfLe/4x0R7Lmk=
+
+Name: assets/bundle_493/0
+SHA1-Digest: FzLJojLauhtpAnUHYH0xUUg6nns=
+
+Name: assets/bundle_83/2.png
+SHA1-Digest: Gv1T+YYbY+Y9/Iulcd2pPjpW+QM=
+
+Name: assets/bundle_92/1.png
+SHA1-Digest: a62BRQ0d6i1HzOLP7ZduCIfAAaU=
+
+Name: assets/bundle_12/1.png
+SHA1-Digest: V65ABUjvobVqapqU7nyyciAzJwU=
+
+Name: assets/bundle_1410/0
+SHA1-Digest: X3Dn24A+95d1exSyosW34wB4LM8=
+
+Name: assets/bundle_193/2.png
+SHA1-Digest: +NiYBtEbPnRxeFAyqBsdkxPs6lw=
+
+Name: assets/bundle_82/0
+SHA1-Digest: p5Gy0wPhqlnrR4stIAXyMANpI20=
+
+Name: assets/bundle_1521/0
+SHA1-Digest: 50adeP9Pofgt2N3cW5J772kPpV8=
+
+Name: assets/bundle_351/0
+SHA1-Digest: aZvReIIsXbcIQ/oQnu6zKxI54kE=
+
+Name: assets/bundle_127/1.png
+SHA1-Digest: rCpe727/tlybQGqJKYQJZmmWB6g=
+
+Name: assets/bundle_1171/0
+SHA1-Digest: QhYTHzXerVTNJYIDjjrH/UYA6QU=
+
+Name: assets/bundle_156/2.png
+SHA1-Digest: 7vvSksO2B2zcfOrXgLA3XFQoeIY=
+
+Name: assets/bundle_1009/0
+SHA1-Digest: 7wsMm2n9+RVgAZdeQCxkc3XGHMs=
+
+Name: assets/bundle_201/4.png
+SHA1-Digest: bomXExblR7/K99JFW3jS5T2QB2A=
+
+Name: assets/bundle_507/1.png
+SHA1-Digest: 3rDN0ziRn4Hs/86idEMTrzc2tjA=
+
+Name: assets/bundle_1062/0
+SHA1-Digest: P5gD/eFx9MfAXW2T5Ka4mOLB6no=
+
+Name: assets/bundle_1029/3.png
+SHA1-Digest: HSB4SMGg9WUV1B3vzvUnwDtxIqE=
+
+Name: assets/bundle_29/0
+SHA1-Digest: NYDL7slWzAScCdWOHYq144JTFnM=
+
+Name: assets/bundle_386/0
+SHA1-Digest: jUMMkHkuGqNMv8X+tjtZbEZY96I=
+
+Name: assets/bundle_435/2.png
+SHA1-Digest: x5qsdt5XvyWsyrOPwVdp7suO+R0=
+
+Name: assets/bundle_133/0
+SHA1-Digest: 3DJqaH6dK65JOQeW+WpxH42K8qI=
+
+Name: assets/bundle_1118/0
+SHA1-Digest: FdLXzquzjMoo5wI1RMRnZ2eYxKc=
+
+Name: res/drawable-ldpi-v4/com_facebook_close.png
+SHA1-Digest: kTtEL++729cJQKWaJ8H4hFXPMJo=
+
+Name: assets/bundle_179/0
+SHA1-Digest: 1JlGWKgV2qqe2WeFkPD16ALi5ME=
+
+Name: assets/bundle_71/0
+SHA1-Digest: rWSoLXUJ+nOpehJzqFEe1kcfoyM=
+
+Name: fortumo_res/scripts/003.sql
+SHA1-Digest: yf7pICyrXP1YX1u28mIRLhAwoMg=
+
+Name: assets/bundle_389/1.png
+SHA1-Digest: j1EtHwdo9dy5FdJPQHo1mZFBVHU=
+
+Name: assets/bundle_17/1.png
+SHA1-Digest: wsZRdZOrJc8Jp59m4JjWP9/wctM=
+
+Name: assets/bundle_493/2.png
+SHA1-Digest: IAwWN7NPpJHxzMugHQPAy2CMleA=
+
+Name: assets/bundle_96/2.png
+SHA1-Digest: uFeSFj+MRkIupipA6FTPl/xaWMM=
+
+Name: assets/bundle_419/1.png
+SHA1-Digest: Z64JYRbmnRUQKcf27V2+DkJSIBU=
+
+Name: res/drawable/com_facebook_button_grey_normal.9.png
+SHA1-Digest: Etf2qalORGK1Nr1dGHK8wXTk9OA=
+
+Name: assets/bundle_1160/0
+SHA1-Digest: GUqysBQuy6m2Z0fyXPlnNOVGFY8=
+
+Name: res/raw/sound_file_14.wav
+SHA1-Digest: 954DypTp12IUpJZvO8XqBubAyWU=
+
+Name: assets/bundle_88/1.png
+SHA1-Digest: j4Aaqgg/vlWEx4xslwzp6nuYyxA=
+
+Name: assets/bundle_97/1.png
+SHA1-Digest: XfoiHeC8Y/1br2wa9tJvfexBS9o=
+
+Name: assets/bundle_706/1.png
+SHA1-Digest: EvUW/S9pw1puibRa6z+5dkoEDcA=
+
+Name: assets/bundle_1073/0
+SHA1-Digest: rfoe8yjN4kfnYznwRKT5w0sIg9M=
+
+Name: assets/bundle_18/0
+SHA1-Digest: /exI/0+RuBeSH2GsdavEYHBMnfw=
+
+Name: assets/bundle_511/1.png
+SHA1-Digest: 1SW1xeT+5RQhAa8Ha24vbe4z/a0=
+
+Name: assets/bundle_228/1.png
+SHA1-Digest: jiK1QIH+ug9UEpe0uVsJz85M6N0=
+
+Name: res/drawable/com_facebook_picker_top_button.xml
+SHA1-Digest: rZ+51bTjhTihz+q1suJOzXbkqDA=
+
+Name: assets/bundle_144/0
+SHA1-Digest: BmBWS3O7LAGtzaNY5MQsIk1b9ts=
+
+Name: assets/bundle_320/1.png
+SHA1-Digest: huNew0Z+nnEsdrZry09l6kArRik=
+
+Name: assets/bundle_505/0
+SHA1-Digest: Gn4Cz/VSfDPt12E4GBwSwoICliw=
+
+Name: res/raw/sound_file_30.wav
+SHA1-Digest: RuIByD+QMJCE8DUmngBTHeu3b5g=
+
+Name: assets/bundle_290/1.png
+SHA1-Digest: S+FQkYBadUFN3aA/mysnqRb/P0g=
+
+Name: assets/bundle_1107/0
+SHA1-Digest: Yse2uodJ5Fu5d14YUoiLzxM6Nqo=
+
+Name: assets/bundle_210/1.png
+SHA1-Digest: MoWnZjAiokq14h9SIIWzFsHs0mA=
+
+Name: res/drawable-hdpi-v4/com_facebook_tooltip_blue_xout.png
+SHA1-Digest: TC+NkOcwahA1AJHprbLOuITSC8s=
+
+Name: assets/bundle_60/0
+SHA1-Digest: pcWz6xDzxM6mO3qrqvMzX7lneTA=
+
+Name: assets/bundle_120/0
+SHA1-Digest: G1kEdeHbqp/x6OfovZbGEtfMq44=
+
+Name: assets/bundle_197/4.png
+SHA1-Digest: 370HhrsIjY0shlif6XEzP3d2XSI=
+
+Name: assets/bundle_1186/1.png
+SHA1-Digest: ZskMUjq5/BZW4DJIMuXX+XmtDLI=
+
+Name: fortumo_res/values-nl/strings.xml
+SHA1-Digest: b4rv00uA6wTJG/PSd18O1cna7K0=
+
+Name: assets/bundle_207/1.png
+SHA1-Digest: g3bg02Kyb6TkLnvV8AWgyxfClho=
+
+Name: assets/bundle_38/1.png
+SHA1-Digest: hQ6OdpoPx/WNoypNGRjCWN0wRSw=
+
+Name: assets/bundle_119/1.png
+SHA1-Digest: bQwQgZc1wQ7FSDrlAtY5q1ZkIG0=
+
+Name: assets/bundle_427/1.png
+SHA1-Digest: jKt2JGFnyUix/elemL6NI15fcD0=
+
+Name: assets/bundle_1138/6.png
+SHA1-Digest: Tg3SltHlE40h7IwH7P5Gx21Dl+E=
+
+Name: assets/bundle_206/5.png
+SHA1-Digest: oPl+PfnqekBrhvSbn2kaA/PX19g=
+
+Name: res/layout/com_facebook_friendpickerfragment.xml
+SHA1-Digest: ++TBT/sytRhcERwr7wOrrC2lQFQ=
+
+Name: assets/bundle_1084/0
+SHA1-Digest: bDMoCNygtkbOjT8d8SiVdM8C8Tc=
+
+Name: res/raw/sound_file_20.wav
+SHA1-Digest: wkx4+9Ady+TClKCuPvHStRne6Mk=
+
+Name: assets/bundle_134/2.png
+SHA1-Digest: iARJBGkbp/h3DA74jSo1WDNWU4I=
+
+Name: assets/bundle_155/0
+SHA1-Digest: yUW+/+0Qx96ncoHncql0bsJRkJE=
+
+Name: res/drawable/android_button.xml
+SHA1-Digest: p2M/6xjvJrX0SSA6Lf6IYVjLglo=
+
+Name: assets/bundle_181/1.png
+SHA1-Digest: mSdmpx1/oLDF5WMumFZrj5KJ/H8=
+
+Name: assets/bundle_515/2.png
+SHA1-Digest: WnYPiShORS2mNbO8vtX7TN3duVc=
+
+Name: assets/bundle_71/1.png
+SHA1-Digest: hFMQK9iB6hGPce0/9QbS1P68jK8=
+
+Name: assets/bundle_518/0
+SHA1-Digest: ZlFbSMAxYXXJpA15Bhs7beOO7fI=
+
+Name: assets/bundle_101/1.png
+SHA1-Digest: Au2YTvMx4T4OKwCMEKMUJ+dH8Do=
+
+Name: assets/bundle_95/0
+SHA1-Digest: QXMPHDL/K3gfHdI/XXRZTOqGlGM=
+
+Name: assets/bundle_1182/0
+SHA1-Digest: JIqRrjz9mBLzAkgqtx3Jl0E5Shc=
+
+Name: assets/bundle_20/1.png
+SHA1-Digest: dp3SJh1K29ebRWmo6SX2871901Y=
+
+Name: assets/bundle_131/0
+SHA1-Digest: 3xH9GVAK80uAt/3jCn49r+lHZUw=
+
+Name: assets/bundle_397/1.png
+SHA1-Digest: mwz+R6cTlW0kP9VKCJHTY2WGaxM=
+
+Name: res/drawable/com_facebook_close.png
+SHA1-Digest: 3ghe2qEAIfHDS2Vog44GyFmuhsA=
+
+Name: res/drawable/com_facebook_picker_list_selector.xml
+SHA1-Digest: 9yAU8VZVE1pJ/HV1bf8e+U/Djig=
+
+Name: assets/bundle_1510/0
+SHA1-Digest: UtCcHfAQGm2HEutmkACQCy0b/34=
+
+Name: assets/bundle_4/1.png
+SHA1-Digest: C1sFoBZMrqU4ZS4ngcGv8W+RQfk=
+
+Name: assets/bundle_185/2.png
+SHA1-Digest: tXrlL3HCp6GIL9y3lXH4XdSCPIo=
+
+Name: res/drawable/com_facebook_button_like_background_selected.png
+SHA1-Digest: RwqHSR17Um8C7eTFB7n2zA6R8YA=
+
+Name: assets/bundle_1139/2.png
+SHA1-Digest: fkbiPuaC/H5RqpiD4wfgJgwprk4=
+
+Name: assets/bundle_148/1.png
+SHA1-Digest: 6I9Vdn75OAVmEwbjomwYWkH8ErQ=
+
+Name: assets/bundle_177/1.png
+SHA1-Digest: 31tDbSAidrpBuVFSyuM7l07DWJI=
+
+Name: assets/bundle_29/4.png
+SHA1-Digest: i96wu1ZzvSlLYinY3TCbVmFqqqA=
+
+Name: assets/bundle_67/1.png
+SHA1-Digest: pZSByXEg9sne+dgqrXN30FEJPjY=
+
+Name: res/layout/com_facebook_placepickerfragment_list_row.xml
+SHA1-Digest: WuorQEsodmGaNFxZXMx5FppxeDs=
+
+Name: assets/bundle_1095/0
+SHA1-Digest: Zm8APiWnrLzPJVsVsXzzOLwppRM=
+
+Name: assets/bundle_397/0
+SHA1-Digest: ofHz+GyEYLP0joGBSYNSGNPzeP0=
+
+Name: assets/bundle_1412/0
+SHA1-Digest: OQVPEYmZjXKozHX2DO8E8PWkTH0=
+
+Name: assets/bundle_1129/0
+SHA1-Digest: RDyAbDbvIKuFf/u9Bb1ZFWYu+Pk=
+
+Name: assets/bundle_1164/1.png
+SHA1-Digest: ujG7ujRvTNmgh9zoDEEGK0+Z+h4=
+
+Name: assets/bundle_166/0
+SHA1-Digest: MM6mtU3IS09apF3CfJB5Ng2vHMU=
+
+Name: assets/bundle_1172/2.png
+SHA1-Digest: c6mtIGTOmruawhcO5d4wh8RJy0Y=
+
+Name: assets/bundle_84/0
+SHA1-Digest: eQXMkI+19+DwTOjONyPG/zBreSM=
+
+Name: assets/bundle_89/1.png
+SHA1-Digest: IBhZnYEqzjqvSK47ELXccEoMEU0=
+
+Name: res/drawable/com_facebook_picker_list_selector_disabled.9.png
+SHA1-Digest: S/+WIalIT7QGoZ4J/VOqr0XEGEM=
+
+Name: assets/bundle_1173/0
+SHA1-Digest: MANyk6OfAmf7Xpy/0qMrZlWsTyg=
+
+Name: assets/bundle_173/1.png
+SHA1-Digest: WhAPYcKyaOs4TkAuZGO5iBSnABY=
+
+Name: assets/bundle_510/1.png
+SHA1-Digest: yFZ4Tc8SRgN92H2nolpWbl3sJR8=
+
+Name: fortumo_res/xml/service.xml
+SHA1-Digest: z90dNNAwBz3jHyn5sC0zifj9oOk=
+
+Name: assets/bundle_113/1.png
+SHA1-Digest: X9xZ+a8ppFceWbipOFoghaLfoBw=
+
+Name: assets/bundle_29/1.png
+SHA1-Digest: mUv7oW2yWs2UCDU37AbeO6VtGKE=
+
+Name: assets/bundle_1064/0
+SHA1-Digest: mxGzF+LK2+2E+8GvUMmxrjhrdiE=
+
+Name: assets/bundle_135/0
+SHA1-Digest: KnOQIC0csHL9Bv650L7TCiBFVu0=
+
+Name: assets/bundle_76/1.png
+SHA1-Digest: 3+MnIYAuhk3kNfbOuZRerEXsm3U=
+
+Name: assets/bundle_1165/1.png
+SHA1-Digest: J48hEbiESoXfSHVZ4LLqAZnde/o=
+
+Name: assets/bundle_3/0
+SHA1-Digest: XlD3AEDUZ0nErOGZSAhAEkBxiJY=
+
+Name: assets/bundle_388/0
+SHA1-Digest: bJMiM7eewkbikbKNh/ImD5ET63I=
+
+Name: assets/bundle_16/1.png
+SHA1-Digest: iOeKi4mP09yz20BO/JU/4dHifRM=
+
+Name: res/raw/sound_file_15.wav
+SHA1-Digest: W/jnKcZIFuMKfTm0HGVQL+FwVdw=
+
+Name: assets/bundle_73/0
+SHA1-Digest: cUfNmIlMPfhAP5guO6FTIFUSRxE=
+
+Name: assets/bundle_345/3.png
+SHA1-Digest: p8XVc9dJ0YvG5SWC6TIpENF0n1c=
+
+Name: assets/bundle_114/2.png
+SHA1-Digest: d77WvFWa59SAzGoF4LRkR6stufo=
+
+Name: assets/bundle_447/2.png
+SHA1-Digest: lY1FoKRU8nsVKbItipBIk6yQhw4=
+
+Name: fortumo_res/values-it/strings.xml
+SHA1-Digest: eyCFmvfqRi50+44w06igqx8d5Ug=
+
+Name: assets/bundle_106/1.png
+SHA1-Digest: NWisO5Hlfb50zTHkEjY5NG9OaZ8=
+
+Name: assets/p
+SHA1-Digest: ViE5ORe53qsvTTbqywbMpEzLVMg=
+
+Name: assets/bundle_216/1.png
+SHA1-Digest: 8ckU4t4L60jx5vDWgutceSCJMK4=
+
+Name: assets/bundle_1391/0
+SHA1-Digest: WxYonA2h7sUQkfOSoUsF194RnJM=
+
+Name: res/drawable-hdpi-v4/com_facebook_tooltip_black_bottomnub.png
+SHA1-Digest: Yv03+LhA+UZt+z7csDqgVvySQdY=
+
+Name: assets/bundle_1162/0
+SHA1-Digest: HYW5rPhK3Bk7/prgdp23eU+pwIA=
+
+Name: assets/bundle_118/1.png
+SHA1-Digest: 1I+V7LZYRoXgQWcwiyizB4Qx8LE=
+
+Name: fortumo_res/values-pt/strings.xml
+SHA1-Digest: VT9pKjGeP5EfaQp4vvudFFI3AJg=
+
+Name: assets/bundle_180/1.png
+SHA1-Digest: CU4s6XHXdwSjYBCLAVSPXkrgudo=
+
+Name: res/drawable-hdpi-v4/com_facebook_logo.png
+SHA1-Digest: pI4xXskj1ods7E6ysp4+Rr2fh2U=
+
+Name: assets/bundle_160/1.png
+SHA1-Digest: BBy75sHOL4dfPFBjs0zevkA8tzY=
+
+Name: assets/bundle_383/2.png
+SHA1-Digest: agHzcXMbOoa4K7LStB1gDEq/e9Q=
+
+Name: assets/bundle_1075/0
+SHA1-Digest: UcaDLrn2IMV2Hm6aTec0wqOxeO0=
+
+Name: res/drawable-mdpi-v4/com_facebook_tooltip_blue_bottomnub.png
+SHA1-Digest: EQjyUui+aWxwq+rwMQeRNG8lJd0=
+
+Name: assets/bundle_100/0
+SHA1-Digest: ch9ajxqnrkDC9qL8nm5JrPtQQuk=
+
+Name: assets/bundle_146/0
+SHA1-Digest: MkH24wc9O4QkCgl6YL5/b1cETJs=
+
+Name: assets/bundle_391/2.png
+SHA1-Digest: dht8ZUAvGDUf7rWDBj7FDRWTX+M=
+
+Name: assets/bundle_377/0
+SHA1-Digest: eFkEjZeg8ChfolNj/JzlLV5Mq4o=
+
+Name: assets/bundle_503/1.png
+SHA1-Digest: TadkcIAaou06GXmM7fF0RBEEmaw=
+
+Name: assets/bundle_507/0
+SHA1-Digest: gxGjV2KQfLgDkSHoZmUUBglbaA0=
+
+Name: assets/bundle_1109/0
+SHA1-Digest: 0rsfML/7j0RBpOz/MTrp2Sw6yN8=
+
+Name: assets/bundle_493/1.png
+SHA1-Digest: qd9B5U8Ed0tQ2JJjsoxWafWy3Ks=
+
+Name: assets/bundle_388/1.png
+SHA1-Digest: ABtcZGzyvrNPQysVWU/VpE3bmWU=
+
+Name: assets/bundle_511/2.png
+SHA1-Digest: grzCBQ1S8FIjhm5E5mBZ1vl+D5k=
+
+Name: assets/bundle_62/0
+SHA1-Digest: 9igz9vJWPF7T7Jp3wEQwM2cT/WA=
+
+Name: res/drawable-xhdpi-v4/com_facebook_button_grey_focused.9.png
+SHA1-Digest: WtZOyqXCecnCw4anwY38VgDyeOE=
+
+Name: assets/bundle_1186/2.png
+SHA1-Digest: mz7vA4QiQa2vMT2edu1PT7TG7+Q=
+
+Name: assets/bundle_220/0
+SHA1-Digest: fOtTk/pZ8O7CFkC8cMaXgYyBf7c=
+
+Name: assets/bundle_1501/0
+SHA1-Digest: zeLF8yiQw2QsEz1B3yAtZMUntY0=
+
+Name: assets/bundle_181/2.png
+SHA1-Digest: XrN2MnwwTmov/coFh+49esLygEE=
+
+Name: assets/bundle_24/1.png
+SHA1-Digest: 89vXbeMqO6UZ1/6JMrsGVNPTBf0=
+
+Name: assets/bundle_91/1.png
+SHA1-Digest: U2DmRIEivQV0UXGGxVXX1oY2Z64=
+
+Name: res/drawable/l9.png
+SHA1-Digest: rOeIp9Oo6Aorq/y/uzL8o7i7c+s=
+
+Name: res/drawable-mdpi-v4/com_facebook_button_blue_focused.9.png
+SHA1-Digest: r/eQ4lVtqUneb1/AXEHu+2WLWDM=
+
+Name: assets/bundle_1040/0
+SHA1-Digest: arJf/Pa+ysE7y5+YyCZKWIe+rwU=
+
+Name: assets/bundle_1086/0
+SHA1-Digest: EUQ1kFydkQBMbnC7bMfq5IvqzoM=
+
+Name: assets/bundle_397/2.png
+SHA1-Digest: bythxuE3x+zGeGQrikFm1/OUj40=
+
+Name: assets/bundle_111/0
+SHA1-Digest: crVYjmjl2IYEuupdjlD6nxTgaok=
+
+Name: assets/bundle_157/0
+SHA1-Digest: aTwIsmI4stXH0oBQRF9wLYiGTjA=
+
+Name: res/drawable-mdpi-v4/com_facebook_button_blue_normal.9.png
+SHA1-Digest: qxtCfCywN4Q8vxg2cKsJq3qyrpI=
+
+Name: assets/bundle_84/2.png
+SHA1-Digest: 8/OZGLcpwpgkifZqDAPhZBIvqPY=
+
+Name: assets/bundle_121/1.png
+SHA1-Digest: 3GCidV8lYOlst9CcqD5Qv5JE3h8=
+
+Name: assets/bundle_51/0
+SHA1-Digest: VJe+yMJk0j+KN55OpB5dCTGyZUw=
+
+Name: assets/bundle_75/1.png
+SHA1-Digest: SgnYykNPtP2qo7Nfqg8Z+GOilzE=
+
+Name: assets/bundle_119/2.png
+SHA1-Digest: oSDyKPetbJqobvwR2FB9FarVpbQ=
+
+Name: res/raw/sound_file_23.wav
+SHA1-Digest: Mh2PKeOCcaHApdYmNFupjnPjEc8=
+
+Name: assets/bundle_1184/0
+SHA1-Digest: SWbiRoPLEPxFiU7ewI3ByyiDnoY=
+
+Name: fortumo_res/values-zh-rCN/strings.xml
+SHA1-Digest: JMtnMLroecVmYDt0/fLPl6bHhao=
+
+Name: assets/bundle_1138/5.png
+SHA1-Digest: 6Beb+RzUaZyHkx12n7Fp5o6OjNo=
+
+Name: fortumo_res/drawable-mdpi/icon_getjar.png
+SHA1-Digest: phHlCqDPdgcdfNeqb0fXEFoWhhY=
+
+Name: assets/bundle_1512/0
+SHA1-Digest: ErUBj2AnWwyUj7n4eIZ05W1seSA=
+
+Name: res/layout/popup.xml
+SHA1-Digest: U7Nu6hhpkU4TQzbCiwyNrmuqjzk=
+
+Name: assets/bundle_1172/1.png
+SHA1-Digest: Q2YvGScmQVymHXDySaoK7uxDhzs=
+
+Name: com/flurry/org/codehaus/jackson/map/VERSION.txt
+SHA1-Digest: e5SCAPRXg/4j8xeYYLwClbrNTY0=
+
+Name: assets/bundle_1051/0
+SHA1-Digest: HQygr3/GWF+lcOfMLfwpm6QkbGA=
+
+Name: assets/bundle_1097/0
+SHA1-Digest: 4oY6C3QOyG2sqdir2pjdFIQ/2DI=
+
+Name: assets/bundle_130/2.png
+SHA1-Digest: 93zVXpGePbxxRp8jBUZIvernQgw=
+
+Name: assets/bundle_105/1.png
+SHA1-Digest: OexwRxtKj4Tucg0HMGaCTijOFZw=
+
+Name: assets/bundle_122/0
+SHA1-Digest: OkpiQrYnPQyaqE8CPmK3DgA9lBs=
+
+Name: assets/bundle_215/1.png
+SHA1-Digest: 9i3CYJT5ISpzFA0tcCueKU1Mm3M=
+
+Name: assets/bundle_168/0
+SHA1-Digest: f3IICjEi3DtmKlBpmsrOxBUZIbk=
+
+Name: assets/bundle_97/0
+SHA1-Digest: U5KGXKs2fnE/g+VUeSvoVZjS3LE=
+
+Name: assets/bundle_40/0
+SHA1-Digest: G8E9E8lkYpnYAnY1xHHm2CGXnH8=
+
+Name: assets/bundle_79/2.png
+SHA1-Digest: ZH/gjMwyna3PSX4JZFHh9UUIXFM=
+
+Name: assets/bundle_383/1.png
+SHA1-Digest: /uwLVc66YHWOL1gFJPft9c/6YAg=
+
+Name: assets/bundle_89/2.png
+SHA1-Digest: PqOGrtlSi95cdQVlURyUUZ4R+4s=
+
+Name: assets/bundle_1066/0
+SHA1-Digest: ghOn2d/BzB835yKn2a6XLknNEIo=
+
+Name: assets/bundle_503/2.png
+SHA1-Digest: yRcIfNvPzpZAua2+GEwBSqBaeQA=
+
+Name: assets/bundle_506/2.png
+SHA1-Digest: ZpPuYHoyr2YSNaWKdMIucacY5Vk=
+
+Name: assets/bundle_114/1.png
+SHA1-Digest: 2PTFYoZs/7cwf2ZWExOsy8r6aEY=
+
+Name: assets/bundle_1175/0
+SHA1-Digest: mpDmvl+hu2TeAaKwl3bd9X2fYho=
+
+Name: assets/bundle_1/0
+SHA1-Digest: AiLW5nl/dKk7KMzamLitc3m7vtM=
+
+Name: assets/bundle_1020/0
+SHA1-Digest: gfRT9eAzw8rKIwZFF8zYE1uQ2UY=
+
+Name: assets/bundle_29/2.png
+SHA1-Digest: +UjsFM6NEzTdAZBUH+TQfdL5A34=
+
+Name: assets/bundle_510/2.png
+SHA1-Digest: cT7sURUZr5Mx99D06xGraLNKTqo=
+
+Name: res/drawable-mdpi-v4/com_facebook_tooltip_black_topnub.png
+SHA1-Digest: yY8/t0s+QXhpJiUSW/BkWQiYs6A=
+
+Name: assets/bundle_137/0
+SHA1-Digest: pJJT2SmSLd3pvoOSW1VoQf0clJ8=
+
+Name: assets/bundle_86/0
+SHA1-Digest: 5nbjsnMe4pla/bGeCqYiO5vxO6M=
+
+Name: assets/bundle_164/1.png
+SHA1-Digest: UPi58PQEP/gZtCNoz2aBmctqjU8=
+
+Name: assets/bundle_180/2.png
+SHA1-Digest: 23FX1wup02vHHXOYwFbkrKlsPIc=
+
+Name: assets/bundle_337/2.png
+SHA1-Digest: uyCjJlgdHpZ2DI6am9ycn47zNsw=
+
+Name: assets/bundle_109/2.png
+SHA1-Digest: PAYmk1uHfmSvjZ3epX5zLtzkbeI=
+
+Name: assets/bundle_1077/0
+SHA1-Digest: JxKgJejrdzPjS3RNWfaNHvw+2HI=
+
+Name: res/drawable/my_progress_indeterminate.xml
+SHA1-Digest: dLs/yFD4A7sukriN9i0aj3v4qwE=
+
+Name: assets/bundle_169/2.png
+SHA1-Digest: OVP8UQIwe5lHrRkojDeouJc5iF4=
+
+Name: assets/bundle_224/2.png
+SHA1-Digest: 2489wjebK5tuIfVhvBpC7vZMGe4=
+
+Name: fortumo_res/values-ru/strings.xml
+SHA1-Digest: 8OEjOsLVwhTsSpRNtenu8exVnyc=
+
+Name: assets/bundle_1393/0
+SHA1-Digest: yAsHQK0/ypGXv4S5d0bSZQNGPtA=
+
+Name: res/drawable/com_facebook_button_grey_focused.9.png
+SHA1-Digest: xpVRnAd4DFklBjS5knWuHVzft9Y=
+
+Name: res/drawable/com_facebook_button_blue_focused.9.png
+SHA1-Digest: r/eQ4lVtqUneb1/AXEHu+2WLWDM=
+
+Name: assets/bundle_436/1.png
+SHA1-Digest: Sy6e77dXBTx7s8xNRjZjy1UHzp0=
+
+Name: 1.0
+SHA1-Digest: b1wH4tB4CgpAd2XQ2k/UpLHZTtE=
+
+Name: assets/bundle_1164/0
+SHA1-Digest: v+3mduI/dDZGITClPZ5p1Mqa8so=
+
+Name: assets/bundle_172/1.png
+SHA1-Digest: qQdWCSoQ09tHqGn9yFHkfcjpLSc=
+
+Name: assets/bundle_1031/0
+SHA1-Digest: Jf2GSwowWDK7LDG/XH9BdG9++wM=
+
+Name: assets/bundle_25/1.png
+SHA1-Digest: w8u0o6iuq7y5ob9M099xM3WoINg=
+
+Name: res/drawable-xxhdpi-v4/com_facebook_button_like_pressed.png
+SHA1-Digest: kfFHLC5nMeoEjXEAll/73jL1YIo=
+
+Name: assets/bundle_102/0
+SHA1-Digest: GOdhrJOlNhwTDyWEq3pv/oMZvb0=
+
+Name: assets/bundle_379/0
+SHA1-Digest: aORFmfkfF0K6wMGtSLJ65YNOlpc=
+
+Name: assets/bundle_509/0
+SHA1-Digest: 5ICbVUfPZrqcLgBxYE+WArNHPG4=
+
+Name: assets/bundle_148/0
+SHA1-Digest: pLFanS14cJTurvetLBtGeL1RuNY=
+
+Name: assets/bundle_75/0
+SHA1-Digest: k48EAPj5bECQnN0zCfYBtsxcQR8=
+
+Name: assets/bundle_168/2.png
+SHA1-Digest: yOBcyetKbfrvXomFCzYW0hOROcQ=
+
+Name: assets/bundle_84/1.png
+SHA1-Digest: CCXM+rz5I7Le8jMpP2xY7vAwu0E=
+
+Name: res/drawable-xhdpi-v4/com_facebook_button_like_background.png
+SHA1-Digest: bCS0i+L/pj0A+dtiUyrxzLeFPZw=
+
+Name: assets/bundle_391/1.png
+SHA1-Digest: to+TzXrWMTbJY2Evz6j2EEMj6c4=
+
+Name: assets/bundle_1503/0
+SHA1-Digest: opXNGEnqsXVDNLdQLlJ6Sm/yHFM=
+
+Name: res/drawable/l8.png
+SHA1-Digest: /dqc8kAMK1q1W88Otyv/E6xasTg=
+
+Name: fortumo_res/scripts/005.sql
+SHA1-Digest: HxzUenbEQR6LlztbxVpfok7vQSg=
+
+Name: assets/bundle_87/2.png
+SHA1-Digest: o+E9iA7buarq1xBuI4Op8N6jiWQ=
+
+Name: assets/bundle_1151/0
+SHA1-Digest: fQHxhi67KPDmrCcx94rGW/vH2jQ=
+
+Name: fortumo_res/scripts/from-003-to-002.sql
+SHA1-Digest: /5bFusMScRJlCCO1mq73iZWG4Kc=
+
+Name: assets/bundle_1088/0
+SHA1-Digest: u6dzT0aNcGvjW/AOx1d3B7Q0jh0=
+
+Name: fortumo_res/values-pl/strings.xml
+SHA1-Digest: Y9uu80vLK0ZtMwa/lZ5+pWkNDtE=
+
+Name: assets/bundle_121/2.png
+SHA1-Digest: Ge9C6nVfT8K69QkiXBmyAFQztfQ=
+
+Name: fortumo_res/values-tr/strings.xml
+SHA1-Digest: wu/BFRQL71ns3nwYsXl65wYBe6o=
+
+Name: assets/bundle_1186/3.png
+SHA1-Digest: 1YAK2MMt/1ikzphidAVDDelgyIY=
+
+Name: res/drawable/com_facebook_button_check_off.png
+SHA1-Digest: s2EahmK/sGPkABaloYB+AiJ/3gU=
+
+Name: assets/bundle_1042/0
+SHA1-Digest: zUp7CGBOSFsk9iks+eBC9yk9M98=
+
+Name: assets/bundle_320/0
+SHA1-Digest: VMlMgKBjfdohyBTcuK8fSIQrQ5g=
+
+Name: assets/bundle_113/0
+SHA1-Digest: a4nLtezAmqpimC/CGSG4jl1JA1U=
+
+Name: assets/bundle_224/1.png
+SHA1-Digest: /xN+/MU5idm5pWDT3eVE27YRAK0=
+
+Name: assets/bundle_502/1.png
+SHA1-Digest: J7G2Vyhr7noifmrXM7R+6D9XGQw=
+
+Name: assets/bundle_159/0
+SHA1-Digest: lp6AytwNzWurWg3vYWQRgp4qjwU=
+
+Name: assets/bundle_64/0
+SHA1-Digest: rzEjyTNgyQW0tpHC9XcNZeZahKQ=
+
+Name: fortumo_res/values-no/strings.xml
+SHA1-Digest: 3+p7LeMBOfh62NU3Wa7fIHUCXNU=
+
+Name: assets/bundle_91/2.png
+SHA1-Digest: xT/zEaAcMCoYo6SyRhVWUlh3Knw=
+
+Name: assets/bundle_1514/0
+SHA1-Digest: e7CDhe0A1Zr8xM6OQoqsSXrEuPI=
+
+Name: assets/bundle_1138/4.png
+SHA1-Digest: Hoh5omHKbdWzKKhTAes0Axm57Jk=
+
+Name: assets/bundle_1140/0
+SHA1-Digest: +XRMd2MCHyKKBxqUUG0+al092bc=
+
+Name: assets/bundle_122/2.png
+SHA1-Digest: gbmNCdwakmmyjh6j9YFXyJzXkVo=
+
+Name: assets/bundle_211/0
+SHA1-Digest: VyP4saRdFg/ktvRE31lFgFz2d6Q=
+
+Name: assets/bundle_1099/0
+SHA1-Digest: ORNnFYnZZhkU+pVEzu/TvjQHpfM=
+
+Name: assets/bundle_83/1.png
+SHA1-Digest: bt/cqjqOJviecWrGinBH6/0FPXs=
+
+Name: res/raw/sound_file_16.wav
+SHA1-Digest: kEKbpyP4ovPgmI751p4U/B7O0eE=
+
+Name: assets/bundle_385/1.png
+SHA1-Digest: tfslaYYTgKpCDSocMiK9Pb2Yc2Y=
+
+Name: res/raw/sound_file_22.wav
+SHA1-Digest: k5oHhtqX2V/OysD0s3ld4dtsAAA=
+
+Name: res/layout/row.xml
+SHA1-Digest: x+dSjyrDuU9FqTOzIaxR39CaXTU=
+
+Name: assets/bundle_1053/0
+SHA1-Digest: AObuMC4GUr0HRpDbaA3IADZIHLs=
+
+Name: assets/bundle_1186/0
+SHA1-Digest: 5U/llxPNPscU86cF5j2QxIY4ccE=
+
+Name: assets/bundle_124/0
+SHA1-Digest: IrTL5ZWqI7o0S3ACRR9A3dvpUAU=
+
+Name: assets/bundle_32/1.png
+SHA1-Digest: qALf/CbQjT4vrGpBFgpjhKsJnsU=
+
+Name: assets/bundle_355/0
+SHA1-Digest: ekPyUFfLX9anmAYO6Sz5hB8p5Ck=
+
+Name: assets/bundle_165/1.png
+SHA1-Digest: JziS7k9K+XsWaTM+0Qtn8zgKgT0=
+
+Name: assets/bundle_99/0
+SHA1-Digest: C4UwqKMOymACGZVT7PBPzi1a6ZQ=
+
+Name: assets/bundle_53/0
+SHA1-Digest: KU1iXtWgBjV3ktnBQP7NpJGlAjM=
+
+Name: assets/bundle_1501/2.png
+SHA1-Digest: xETho0JSM4baMDCZFk7GXXdO/8g=
+
+Name: assets/bundle_211/3.png
+SHA1-Digest: JcSRABpEpa/D8Ml9gxWlBV1sFlc=
+
+Name: assets/bundle_82/2.png
+SHA1-Digest: 0ATOJjpqW6OHXb4h+axFLsKtSHk=
+
+Name: assets/bundle_180/0
+SHA1-Digest: yiFyz9SNxXeDzwaji8rZyUtXRvI=
+
+Name: assets/bundle_432/0
+SHA1-Digest: mwShf3x1wG6+F+FJd2hcetM8xqw=
+
+Name: assets/bundle_1504/0
+SHA1-Digest: Mm9RjMGq/akHo3664ojQWdbIItk=
+
+Name: assets/bundle_1045/0
+SHA1-Digest: yM3zNyT3UnuCADjtMa8XhuuFFVQ=
+
+Name: assets/bundle_13/1.png
+SHA1-Digest: BuUDMmTi8zQF+RPCPo6+NhAE6co=
+
+Name: assets/bundle_415/1.png
+SHA1-Digest: mgzAwm7dK6dAL6KoEjj63ihP9Sk=
+
+Name: res/drawable-xhdpi-v4/com_facebook_inverse_icon.png
+SHA1-Digest: JlToIy/BS1SwLA3JoedKEQBE76E=
+
+Name: assets/bundle_225/0
+SHA1-Digest: b4U4bmRHkHBuodajWuHMtIt5m5U=
+
+Name: assets/bundle_337/1.png
+SHA1-Digest: 7mKj6pz7gEctfYJzrB3d0DWbhKU=
+
+Name: assets/bundle_323/0
+SHA1-Digest: xo2/tuxDvXmjk2cVhRMI8cxJ87U=
+
+Name: fortumo_res/drawable-ldpi/logo_normal.png
+SHA1-Digest: Nda6boZpbHkoxezGeWDjgIrf6GE=
+
+Name: assets/bundle_1000/2.png
+SHA1-Digest: tAcip7Io7QyKXj+CrVGVsBvyCnc=
+
+Name: assets/bundle_1154/0
+SHA1-Digest: JI93S73ocrvVfCFfrk+p5eI7c8s=
+
+Name: assets/bundle_79/1.png
+SHA1-Digest: bDN2xt8fiFsG9TExVtU//d+yBn4=
+
+Name: res/raw/sound_file_33.wav
+SHA1-Digest: 1pWmG7SUkintqjaYGXjD7VtcWJo=
+
+Name: assets/bundle_1168/1.png
+SHA1-Digest: +K1zguLIifq+qlXbNJjBgNzkxso=
+
+Name: assets/bundle_157/2.png
+SHA1-Digest: gDutony0PrxTsDe3eu5Xf6r5VWI=
+
+Name: assets/bundle_294/1.png
+SHA1-Digest: 3gzAFnEtGvg2PaCtaTeUUYYglMc=
+
+Name: assets/bundle_116/0
+SHA1-Digest: qfcyVuXviiOekQIBAlpWOiny3EA=
+
+Name: assets/bundle_42/0
+SHA1-Digest: +kv8Im7/LzqqQCkcoF+ynGetRRY=
+
+Name: assets/bundle_66/1.png
+SHA1-Digest: S8yZ0Qe4ee5eqwvxzBsgAm+AlZo=
+
+Name: assets/bundle_88/0
+SHA1-Digest: VaEnlKuQMad71y9MVc+AD0E80To=
+
+Name: assets/bundle_324/1.png
+SHA1-Digest: LS3PON8iX3qRAOYRTCcPhwCxW2A=
+
+Name: assets/bundle_7/0
+SHA1-Digest: OHyOBBYW82hGmAve3kvFOumr1Rc=
+
+Name: assets/bundle_152/2.png
+SHA1-Digest: BqFTKa9UjWtwRAryc1C/neCndxE=
+
+Name: fortumo_res/values-en/strings.xml
+SHA1-Digest: Awasnh5hXBTa/d6a1HEuryd+hks=
+
+Name: res/layout/com_facebook_picker_list_section_header.xml
+SHA1-Digest: 53ZLhXQLYGMb0t3EPUphTGqZ1yg=
+
+Name: assets/bundle_1010/0
+SHA1-Digest: fsd+WhIYXGtmfnPvkcyUWVHJ92o=
+
+Name: assets/bundle_1515/0
+SHA1-Digest: qNlW9Gi0LHKGGqSbBf91hZFDcCY=
+
+Name: assets/bundle_1149/2.png
+SHA1-Digest: v/yKpBQbukkIdw9yRWgluiDvUgM=
+
+Name: assets/bundle_1056/0
+SHA1-Digest: GGgn91UKwCwHOEpqGMkQ0bPnU3w=
+
+Name: assets/bundle_522/2.png
+SHA1-Digest: azCoJb6KhIye7aGpXVcyUr3/lWc=
+
+Name: assets/bundle_93/1.png
+SHA1-Digest: PDHD/SJlT+57aSmQqMVHH0yuM/M=
+
+Name: fortumo_res/values-el/strings.xml
+SHA1-Digest: FIhN1abE+KrZZCD4wT8+KAnjsYA=
+
+Name: fortumo_res/values-et/strings.xml
+SHA1-Digest: 6uJ7IU8wjYWwQfHHwk03jhYQl44=
+
+Name: assets/bundle_520/1.png
+SHA1-Digest: gUmS5A3NHaNZYwa2Bcrx3p+H3ls=
+
+Name: assets/bundle_312/0
+SHA1-Digest: koqGDh6yQfVe07h7vHsMfgYpS4w=
+
+Name: assets/bundle_506/1.png
+SHA1-Digest: OC/cCLhdTPkB6nFyCq5H82agGD8=
+
+Name: assets/bundle_410/1.png
+SHA1-Digest: ZA5K9FAjM2RyqzQgRQCOCnbwzi4=
+
+Name: assets/bundle_1143/0
+SHA1-Digest: Vxf16w8Zed43Z2uloWJ6pYFVv7A=
+
+Name: res/drawable-xhdpi-v4/com_facebook_picker_magnifier.png
+SHA1-Digest: NjTjXCO0OGIK9fwB/UeOonoc+VI=
+
+Name: assets/bundle_1094/6.png
+SHA1-Digest: L4e1MxcPkfVUg5teSPie3nNa7Wk=
+
+Name: assets/bundle_115/1.png
+SHA1-Digest: q8tXhva+jNrXmxb9xfwtJM4cxjw=
+
+Name: res/drawable/com_facebook_usersettingsfragment_background_gradie
+ nt.xml
+SHA1-Digest: 4mIyMbCIDrP0CS0cmF/zMAWfXis=
+
+Name: assets/bundle_436/2.png
+SHA1-Digest: rwy4htWL/IuQYtZbmkq9ntaWo0s=
+
+Name: assets/bundle_127/0
+SHA1-Digest: 6taxuyy+TgZSHw++ZdG+xNscT3w=
+
+Name: assets/bundle_3/1.png
+SHA1-Digest: Qil4KqOJYrZYbucBztkkKaYc/FI=
+
+Name: assets/bundle_31/0
+SHA1-Digest: g+vfTvg0tUy86uRlyaltxKb/UsY=
+
+Name: assets/bundle_77/0
+SHA1-Digest: GQFHHG+Ai6OE/4qwpEjtbmRUfqM=
+
+Name: assets/bundle_201/0
+SHA1-Digest: WCZvl/ebynx7wU9sbCzNSeeWx/g=
+
+Name: assets/bundle_321/2.png
+SHA1-Digest: 6YB3NMXrbnM5yHkkwwGswWGryWo=
+
+Name: assets/bundle_8/1.png
+SHA1-Digest: 99EISFkIXwjt2dBaiaiiz4wwwZE=
+
+Name: assets/bundle_508/2.png
+SHA1-Digest: EBGs1idI50wR881NNIMnVb1oJIM=
+
+Name: assets/bundle_1021/0
+SHA1-Digest: Mboc+bCdu9dI37NEslWefVVakFw=
+
+Name: assets/bundle_410/0
+SHA1-Digest: wmrGveKM1JoXTwwsJDNRFsjX+Dk=
+
+Name: res/drawable-hdpi-v4/com_facebook_button_like_pressed.png
+SHA1-Digest: uk68l9vWfqVav3OXwieSqnM18u0=
+
+Name: assets/bundle_138/3.png
+SHA1-Digest: Kv/cBo+l+3fPau7fIK0lOLnnV5s=
+
+Name: assets/bundle_1130/0
+SHA1-Digest: QAweuC2hWg5r97l+X+19CJ9T3s0=
+
+Name: assets/bundle_1067/0
+SHA1-Digest: 5+117bXYaxgHg7c8UsFLlksO6b4=
+
+Name: assets/bundle_168/1.png
+SHA1-Digest: iAcM2HSuMCIi08BtXb3EOoc8l/A=
+
+Name: assets/bundle_18/1.png
+SHA1-Digest: mYPCWpFoaaaZHS1GpxjbRktjzII=
+
+Name: assets/bundle_131/2.png
+SHA1-Digest: a1hwbheeKCNll5eeMug3njE1OJo=
+
+Name: assets/bundle_227/1.png
+SHA1-Digest: J+LAxiyMYTawPliSbtmvzqXJrJA=
+
+Name: assets/bundle_171/2.png
+SHA1-Digest: 7JTWOhEHkLmqbmbm6J4+a9Hn0Z8=
+
+Name: assets/bundle_345/0
+SHA1-Digest: FVRKYFCkM/9S6WIK2GSoG0mHW38=
+
+Name: assets/bundle_0/3.png
+SHA1-Digest: 7BQagunPG0fd/iiiBoT21p9zyzg=
+
+Name: assets/bundle_1176/0
+SHA1-Digest: U6GMdAQzHfOK/+gRbL4piD1XOAM=
+
+Name: res/raw/sound_file_49.wav
+SHA1-Digest: Rfo6yl3p1XVKLOIsziR08CP2HWo=
+
+Name: assets/bundle_447/1.png
+SHA1-Digest: 6wJ44HS/9yhRw3Ofx5HhMqhEUNE=
+
+Name: assets/bundle_138/0
+SHA1-Digest: Pe2QK/aCglRUbjN0dOVxlPJyXTk=
+
+Name: assets/bundle_20/0
+SHA1-Digest: /e7DRKUsRUDisFUO1sXDgpCT3L8=
+
+Name: assets/bundle_66/0
+SHA1-Digest: yYtXDBwVY8qmUtnP2Ska9XS44UU=
+
+Name: assets/bundle_40/1.png
+SHA1-Digest: Lx0+Xz7uerMu+V7ZvLMkFMfWPAE=
+
+Name: assets/bundle_1186/4.png
+SHA1-Digest: fsJDkLcrCqzaI3S46kj569H1DCQ=
+
+Name: assets/bundle_1032/0
+SHA1-Digest: phlBJNY49IaFdKppPPVX7amy9eM=
+
+Name: assets/bundle_421/0
+SHA1-Digest: 5KDfsMqkKrWxIXg1020rOeVW5P4=
+
+Name: assets/bundle_47/1.png
+SHA1-Digest: tIJkCfSM286a1QkHDXFr1kKk95w=
+
+Name: res/drawable/com_facebook_profile_picture_blank_square.png
+SHA1-Digest: ii3g4mqHjQXtghNZE1cibJA1Jbs=
+
+Name: assets/bundle_377/1.png
+SHA1-Digest: S9Q/UGdv80/+Y1/vRcF/49yXqL4=
+
+Name: assets/bundle_1078/0
+SHA1-Digest: RxoeHnJj9QndS2a2873VyH56/Ag=
+
+Name: assets/bundle_98/1.png
+SHA1-Digest: HJs6AmNCjyniS3CwtwkXqQHj89M=
+
+Name: assets/bundle_379/2.png
+SHA1-Digest: bb5ZZf4vQUfWSKfuaP4zg6N0CwY=
+
+Name: assets/bundle_157/1.png
+SHA1-Digest: 4G8yWSy3G8zZwTwTO9khylbspBs=
+
+Name: assets/bundle_1396/0
+SHA1-Digest: dB4OW2R2suAVZv2I6+rF1HvplKY=
+
+Name: assets/bundle_95/2.png
+SHA1-Digest: js1rSPGZdUNcbZS9rhI9mLRnsfA=
+
+Name: assets/bundle_1165/0
+SHA1-Digest: iWLg5sykxrAkare/Exq4eCWzN/M=
+
+Name: assets/bundle_80/1.png
+SHA1-Digest: 864rJoSW8j4T2E/Twg3MTWjm3HM=
+
+Name: res/drawable/l7.png
+SHA1-Digest: 6qUSPmrWyTvetp36YQUP9rzTYX0=
+
+Name: assets/bundle_150/1.png
+SHA1-Digest: tBqtjAIbyJ+tK1Wgl4WD3riccI0=
+
+Name: assets/r1
+SHA1-Digest: AX4APL375wxDbcZufGNbOcF/TVI=
+
+Name: res/drawable/com_facebook_button_like.xml
+SHA1-Digest: u51b+gYdDYRB7hF68Cwn/XI+9BM=
+
+Name: assets/bundle_55/0
+SHA1-Digest: 40PBVbyszHwj47+38pRVTt818ls=
+
+Name: assets/bundle_103/0
+SHA1-Digest: pBQmmfoerz6SQGR3xtOQibPOu+M=
+
+Name: assets/bundle_149/0
+SHA1-Digest: ciSp8szSiRTV0z671EOoHl/QFoA=
+
+Name: fortumo_res/values-sl/strings.xml
+SHA1-Digest: a8eOUK0iVA8WuFz0+J2ZpKP1D9s=
+
+Name: res/raw/sound_file_17.wav
+SHA1-Digest: Kk7aqU+B12xjBlCOzbGzENQAzDU=
+
+Name: res/drawable-hdpi-v4/com_facebook_tooltip_black_xout.png
+SHA1-Digest: gidiAUAJjJias1MRTuSOr4/2dvI=
+
+Name: assets/bundle_1000/1.png
+SHA1-Digest: v3ha8Cb0EeGhUAF8Ud2kW2/oCYE=
+
+Name: res/raw/sound_file_34.wav
+SHA1-Digest: p9Gztcmo3OrYjWBmg0hZk3xcEPY=
+
+Name: assets/bundle_133/2.png
+SHA1-Digest: GCv9y9z+nXkruDG1v23DQl5WU7k=
+
+Name: assets/bundle_1506/0
+SHA1-Digest: gAcGZgsaPMhuI41hVjpISH8ecgs=
+
+Name: assets/bundle_379/3.png
+SHA1-Digest: moCD1TlXtd2Q1/r/h34cztalJlk=
+
+Name: assets/bundle_1001/0
+SHA1-Digest: CqevA3b+s96iadl+Klh6a2C6lyE=
+
+Name: assets/bundle_117/1.png
+SHA1-Digest: HebT9J4Yi7uWpgkc+w4TkqHoEow=
+
+Name: assets/bundle_182/0
+SHA1-Digest: fpY42xA0Pailff0TRwfxgSzf/EU=
+
+Name: res/drawable/com_facebook_picker_list_pressed.9.png
+SHA1-Digest: Ik47+fgRRRwLdz/WZqj11JNO2HA=
+
+Name: res/drawable/com_facebook_place_default_icon.png
+SHA1-Digest: T6PfkzvzoTErI9HPUHhPTzYuaOw=
+
+Name: res/raw/sound_file_18.wav
+SHA1-Digest: v9EP+xg0b2Q6LhmAdKtrytYumww=
+
+Name: assets/bundle_1168/2.png
+SHA1-Digest: BqCmQ+5f4UKOMecrdv8wy433wqM=
+
+Name: assets/bundle_1094/7.png
+SHA1-Digest: UOgLcBjCFUWxe2CbHo1lbXjQubs=
+
+Name: assets/bundle_186/2.png
+SHA1-Digest: 6OnekjQwjH0EbcZvYJiuWtlgXAY=
+
+Name: assets/bundle_294/2.png
+SHA1-Digest: o79Xo8f5z7+4jDG5u/N0/7lMVvg=
+
+Name: res/layout/com_facebook_picker_title_bar_stub.xml
+SHA1-Digest: qtvCnTTf+RQ8RIVYHLL37VmaZ9o=
+
+Name: assets/bundle_1047/0
+SHA1-Digest: 64Lqeuin2Y7s96UTrTVSfUFQVR0=
+
+Name: assets/bundle_227/0
+SHA1-Digest: tLg1w/4zMe42uK8A7qT8xD26Tb4=
+
+Name: assets/bundle_104/1.png
+SHA1-Digest: NOQjMzlocp5fVFKqx2C0oQmTiKs=
+
+Name: assets/bundle_118/0
+SHA1-Digest: kxyZ1cRJJnInpAfTdOL+7PBdXqI=
+
+Name: fortumo_res/values-sr/strings.xml
+SHA1-Digest: KQdF38XvYISjNdy2jASDBqTCN3U=
+
+Name: assets/bundle_1110/0
+SHA1-Digest: cyHaDJrB2wLtTjiMgWC7NgrtYts=
+
+Name: assets/bundle_1156/0
+SHA1-Digest: kd0Rz2V8BPz8gtZ3C8wN4Qdlak0=
+
+Name: res/layout/requestconfirmation.xml
+SHA1-Digest: PZ0jykUD43q8BkQz/I1rf9sESVE=
+
+Name: assets/bundle_1501/1.png
+SHA1-Digest: xGFZj0wc1tUBsOmFA2UXn0iQrgQ=
+
+Name: assets/bundle_5/0
+SHA1-Digest: 97GAJJYdE5seIYEqLz714d+quOA=
+
+Name: assets/bundle_520/2.png
+SHA1-Digest: BhKC2oQ5Zaa+8v2tUjoCJtv5lhA=
+
+Name: assets/bundle_44/0
+SHA1-Digest: xNXkLiGeIN0MpvHFdr8botIFuTQ=
+
+Name: assets/bundle_1517/0
+SHA1-Digest: 0bpanooNe4d6Mbx00kgxa4fReKE=
+
+Name: res/drawable-xhdpi-v4/com_facebook_tooltip_black_background.9.pn
+ g
+SHA1-Digest: 2xgU0++/KN5qhzcL/Lhz8p8cTNU=
+
+Name: fortumo_res/values-fr/strings.xml
+SHA1-Digest: lGvbQ1l18TFDIssYwnOMxmmXFr4=
+
+Name: assets/bundle_184/1.png
+SHA1-Digest: NREWmBmpRFY62IzEqLcn97aOaA8=
+
+Name: assets/bundle_1012/0
+SHA1-Digest: gOa/gID2PaM/tV2kEOhTEwt0BHk=
+
+Name: assets/bundle_45/1.png
+SHA1-Digest: hEcr2dnpZD+OBtJygzbPX8iEH0U=
+
+Name: fortumo_res/values/service.properties
+SHA1-Digest: iYR3RH5ENLJiE/PxhpkJpHpmQ6o=
+
+Name: assets/bundle_193/0
+SHA1-Digest: sz+nIg0jeLy1lIXPfraCBPxH4J0=
+
+Name: assets/bundle_106/2.png
+SHA1-Digest: tc0MQoWWnG1fdgbhj6Kj1t8/KFA=
+
+Name: assets/bundle_1058/0
+SHA1-Digest: llgU8Kka1PTiWG8xf74rXnaxTds=
+
+Name: assets/bundle_216/0
+SHA1-Digest: oRxrOZjNdJ3Y8YyMBJqrqwRe0FM=
+
+Name: assets/bundle_216/2.png
+SHA1-Digest: PbWCdVjGVZqvOEImeTpypRTTHGs=
+
+Name: assets/bundle_314/0
+SHA1-Digest: 2BanRv2hooTOmwbBTS5mSn0JQGs=
+
+Name: assets/bundle_129/0
+SHA1-Digest: nOL4HTszF/idSZDP2CZJSNAHg64=
+
+Name: assets/bundle_1145/0
+SHA1-Digest: Y/sFNVJuXhjJYftYl4crIcoXl+I=
+
+Name: assets/bundle_152/1.png
+SHA1-Digest: HdCSpsEN0u+CE8vTSbnN4Spbjx4=
+
+Name: assets/bundle_42/1.png
+SHA1-Digest: q+uTNjD8L5xCkjoDMXqkW6kD3Mo=
+
+Name: assets/bundle_79/0
+SHA1-Digest: GzRQjg+oJW/3sbO5aAiltWnivqE=
+
+Name: assets/bundle_155/1.png
+SHA1-Digest: 9Kc95xniuTLi0EU1S7wI4ABnVP0=
+
+Name: assets/bundle_33/0
+SHA1-Digest: clDY/4yAtt1Cc3kM/Ceallqh45g=
+
+Name: assets/bundle_203/0
+SHA1-Digest: 16v4BETLX4KkDG6kH/AGtuoYn5c=
+
+Name: assets/bundle_1023/0
+SHA1-Digest: GMKUWOGpuWh3BDW/zCU7hvnnUMg=
+
+Name: assets/bundle_216/3.png
+SHA1-Digest: plXo0K6xP9jXZQigsqsI/sQYkk0=
+
+Name: fortumo_res/values-de/strings.xml
+SHA1-Digest: uPnrlk5TN2XhKIVMT/+nm65/bGQ=
+
+Name: assets/bundle_1069/0
+SHA1-Digest: DbYnHmQMSS6KhvgZkycEDhwa+SQ=
+
+Name: assets/bundle_433/2.png
+SHA1-Digest: 3QNbveL194FOUP+VXpKAYcWgt/0=
+
+Name: assets/bundle_5/1.png
+SHA1-Digest: KREgKNQYUYSNn+b5uKMs2ND06ms=
+
+Name: assets/bundle_68/1.png
+SHA1-Digest: h4cyAewrkfxGvz7G70TL7ypAHkg=
+
+Name: res/layout/com_facebook_picker_search_box.xml
+SHA1-Digest: 7/8QySLJFPaK8czKuT9oouvddOk=
+
+Name: assets/bundle_184/2.png
+SHA1-Digest: Z1h/gDZ8JZjnp4KjWnY8PoXZUxc=
+
+Name: assets/bundle_321/1.png
+SHA1-Digest: qzFV3GRdTlw/DoYljVgPFccKPjg=
+
+Name: assets/bundle_1178/0
+SHA1-Digest: AqOD1yHh+Q53e4mC2I1KffMObZ8=
+
+Name: assets/bundle_17/2.png
+SHA1-Digest: BWVNzsxc563+YIPuDZxgeP+XTto=
+
+Name: assets/bundle_351/1.png
+SHA1-Digest: LpxQ5F8IWp4bKr2IixNUCoLSX2A=
+
+Name: assets/bundle_510/0
+SHA1-Digest: fzq9Bv4QbmpWFoWhIkTIDiJis5s=
+
+Name: assets/bundle_1132/0
+SHA1-Digest: szGaEJlzrFTer5ticd8M33yqGMs=
+
+Name: assets/bundle_410/2.png
+SHA1-Digest: zlqagVSr2aZZiLRnv4C2rSNCfGM=
+
+Name: assets/bundle_374/1.png
+SHA1-Digest: hacbU/ezduRyNM/OqsaJpLQ9EE0=
+
+Name: assets/bundle_339/1.png
+SHA1-Digest: mdtl6/gzArLEwkfrwlIUbQ+Mlrc=
+
+Name: assets/bundle_68/0
+SHA1-Digest: uKhUuPJoph7f3YL3Z1qloZ5aVgU=
+
+Name: assets/bundle_1140/1.png
+SHA1-Digest: N8TUkEUEvVl0/4i6HrErKJSIDAk=
+
+Name: assets/bundle_22/0
+SHA1-Digest: mg1eGteZec/3PEZKC4k2K/HWpus=
+
+Name: assets/56
+SHA1-Digest: N//HkkKvoq1RTbuWJgJVhU7burA=
+
+Name: assets/bundle_131/1.png
+SHA1-Digest: 6oUpyOqCNUK/P8P+y72y+OsvOA4=
+
+Name: assets/bundle_355/3.png
+SHA1-Digest: nbbHMQVcIxXCHIjOtE93hzXonRo=
+
+Name: assets/bundle_182/1.png
+SHA1-Digest: 5Wg9U03I0ZWyy9bxKfq+ly6Fjy0=
+
+Name: assets/bundle_1034/0
+SHA1-Digest: WfrCap+WgvvhhqFS+w9qHNzf5uw=
+
+Name: res/drawable-hdpi-v4/com_facebook_tooltip_blue_background.9.png
+SHA1-Digest: sC70NtI1TOrQ25tTttVbTOvGpzY=
+
+Name: assets/bundle_324/2.png
+SHA1-Digest: SsLgoJIxJCtW/ciCo0TeRRT0pIg=
+
+Name: assets/bundle_1144/2.png
+SHA1-Digest: VVazKJW45Tq3s67W1E2LQx2prS4=
+
+Name: assets/bundle_212/1.png
+SHA1-Digest: 1AYq6a7aXMuWf7lBWPyYSbH7+U4=
+
+Name: assets/bundle_1121/0
+SHA1-Digest: N8V5TrBs+TVxunAEjm8aCP7h3VE=
+
+Name: assets/bundle_1167/0
+SHA1-Digest: W76Dg5c2xkNY/CYUkJZYDRy8+iQ=
+
+Name: assets/bundle_15/1.png
+SHA1-Digest: H5j3yLNJP962KjPDi3ph/AwTAlQ=
+
+Name: assets/bundle_521/0
+SHA1-Digest: xodc8JUzUSana81eXe1QAfTmkVY=
+
+Name: res/drawable/l6.png
+SHA1-Digest: tBa1P/b/im9R6cQwqlDXGeK2EMY=
+
+Name: assets/bundle_508/1.png
+SHA1-Digest: 6FIE6rAC9doxLvrHuUgtS/LSJkU=
+
+Name: assets/bundle_102/1.png
+SHA1-Digest: MWwIajYIOFfhTXxa+vZDMhHSsxE=
+
+Name: assets/bundle_80/2.png
+SHA1-Digest: zk3yUKhYOPEmNn2O9zibo8mQ3+s=
+
+Name: assets/bundle_57/0
+SHA1-Digest: qFawRY+yazm6NjdbGby4JBu6KQA=
+
+Name: assets/bundle_95/1.png
+SHA1-Digest: fVY6G17Tx4j0jXBT5llRss+LfxI=
+
+Name: res/layout/com_facebook_usersettingsfragment.xml
+SHA1-Digest: RrvLXFpVAy9GpUuQ4CVH6AdYe8M=
+
+Name: assets/bundle_11/0
+SHA1-Digest: E1YwsNdxs+TnD33hT8OJQ2kKccY=
+
+Name: assets/bundle_105/0
+SHA1-Digest: Okei02JK4JaOilXVeNuAM3BH79c=
+
+Name: assets/bundle_98/2.png
+SHA1-Digest: 2ZLR68V39XfipjvvfNcq1SeBfPM=
+
+Name: assets/bundle_184/0
+SHA1-Digest: K7BbVA6uZs/WnnHCSvLUN4VcnG8=
+
+Name: assets/bundle_1003/0
+SHA1-Digest: ghFqo2phB9zI3W4Legh/lcKtkGQ=
+
+Name: assets/bundle_391/0
+SHA1-Digest: Q8VFgKOgN+54XjlYcBZm7ICcl1E=
+
+Name: assets/bundle_436/0
+SHA1-Digest: UTcEfKDEY1a+oMu7IIj3dxMUZnM=
+
+Name: assets/bundle_1508/0
+SHA1-Digest: RwGisDbQ2WseHbmwnCUYN7S27g8=
+
+Name: assets/bundle_100/1.png
+SHA1-Digest: eKBNRnBf4u7Q0LFm7ysXwH+2YyA=
+
+Name: assets/bundle_323/2.png
+SHA1-Digest: QjBZArWf0rB8luX1JnccOFZjhBY=
+
+Name: assets/bundle_153/1.png
+SHA1-Digest: 7ce8fy5D5GFR38bS4qw7V6wwxjQ=
+
+Name: res/layout/com_facebook_placepickerfragment.xml
+SHA1-Digest: I2eXDTqPdn/EUAOoU/J/8xg/iRU=
+
+Name: res/drawable-hdpi-v4/com_facebook_tooltip_black_topnub.png
+SHA1-Digest: 9OR68UmIYlhlkWt56QGdFVj0nR0=
+
+Name: assets/bundle_133/1.png
+SHA1-Digest: dcpSemK6MeiNkUviaxxA1zvHBKs=
+
+Name: assets/bundle_1049/0
+SHA1-Digest: Jif1yDIlCx62CzG/Zzw6R9Z3JVw=
+
+Name: res/drawable-hdpi-v4/com_facebook_button_blue_pressed.9.png
+SHA1-Digest: sbou7tVApZxop4taBBAzXnQ+0P0=
+
+Name: assets/bundle_49/1.png
+SHA1-Digest: h8clS0o254aXIlykOITD53FT4d8=
+
+Name: assets/bundle_1158/0
+SHA1-Digest: /7ZapZ4p7UiA+Lil43aqySfMsRg=
+
+Name: assets/bundle_186/1.png
+SHA1-Digest: JCU6x3Tf4PcG8HSs8KYOgwTftBY=
+
+Name: res/drawable-mdpi-v4/com_facebook_tooltip_blue_xout.png
+SHA1-Digest: VpSoMW/6yLkYe65/CO1eWu25/vg=
+
+Name: assets/bundle_1112/0
+SHA1-Digest: LG808klWCYUP7EXP5We08k35FOM=
+
+Name: assets/bundle_211/1.png
+SHA1-Digest: LUacKRnK3mOTIi3lLZgnV07Xrjw=
+
+Name: assets/bundle_46/0
+SHA1-Digest: JG8FhOBPmtDR347pyUS3kD+SPQs=
+
+Name: lib/armeabi/libdaemon-jni.so
+SHA1-Digest: oJOy2fzWoS7dUli5RZwF2bIlyaM=
+
+Name: assets/bundle_1145/1.png
+SHA1-Digest: 6KuOhavNVZO//z9rcq0oTj6iIhg=
+
+Name: res/drawable-hdpi-v4/com_facebook_button_grey_focused.9.png
+SHA1-Digest: vME29rlA8fBBFjwLzHUWQ2vVQ2k=
+
+Name: res/raw/sound_file_19.wav
+SHA1-Digest: 4MrYkvCM0cRxYEGUEV741pvZgnU=
+
+Name: assets/bundle_1094/8.png
+SHA1-Digest: sfzHgtVCq6085qR6QxIh4nxMb6o=
+
+Name: assets/bundle_96/1.png
+SHA1-Digest: ysUstJJmxcDXZXtWYNT3QMI/ghk=
+
+Name: assets/bundle_195/0
+SHA1-Digest: azIGlnTF59CD/dTpXYgyi4ErzBo=
+
+Name: assets/bundle_218/0
+SHA1-Digest: tcZqSyExVzu7TmU9KN68sseJ90k=
+
+Name: fortumo_res/values-hr/strings.xml
+SHA1-Digest: RbIO8reHsKAWIuvEVtnxchLFghE=
+
+Name: assets/bundle_447/0
+SHA1-Digest: smHk7AslsMxUYQivRER3P1gDesI=
+
+Name: assets/bundle_1014/0
+SHA1-Digest: YMKOKLOdplh2bnfv3pp4L3zzp74=
+
+Name: assets/bundle_1519/0
+SHA1-Digest: Qe9kQt6SLfRFzosrgggw38Pht1E=
+
+Name: assets/bundle_187/2.png
+SHA1-Digest: 43j2Zd30A9cvuMJArqOv387XSl0=
+
+Name: fortumo_res/values-hu/strings.xml
+SHA1-Digest: 8GAwTk36yJZtJp0wp8LbDikBt5w=
+
+Name: assets/bundle_419/2.png
+SHA1-Digest: KN3GB/Gtqeb2kVQl02yQZAcTpNQ=
+
+Name: assets/bundle_1000/4.png
+SHA1-Digest: OL31etS1ZTrxFOmdggWFOJmIdAk=
+
+Name: res/raw/sound_file_31.wav
+SHA1-Digest: JZkuIjABD/BwlhPVBei1ViSoGaA=
+
+Name: fortumo_res/scripts/002.sql
+SHA1-Digest: 1e6Fa/JpV7G8W95O3b8riLS2fok=
+
+Name: assets/bundle_10/1.png
+SHA1-Digest: wROjnvVp1S2tQ7tKpGlaAh/l+L8=
+
+Name: fortumo_res/values-in/strings.xml
+SHA1-Digest: lDtgyJdXEmzRT0QCSUUN6nafS/M=
+
+Name: assets/bundle_509/1.png
+SHA1-Digest: r/icH7pakfzsFcKoy0s2q1S7exw=
+
+Name: assets/bundle_155/2.png
+SHA1-Digest: DE0dQzwDTDgwxs8XPcP3ihZZerg=
+
+Name: assets/bundle_138/1.png
+SHA1-Digest: LeB0S+Y/HdBdygiN9g1GAOAa678=
+
+Name: assets/bundle_0/1.png
+SHA1-Digest: plNtSc2z1ESh5CSPVKVmCSjFy48=
+
+Name: assets/bundle_1147/0
+SHA1-Digest: nLsOdtHNykAmz6cwz1eHNKqKEV4=
+
+Name: assets/bundle_65/2.png
+SHA1-Digest: 6ctivftRtFgU+NVEZGFPWgN6v4g=
+
+Name: assets/bundle_1101/0
+SHA1-Digest: 8lqeM7OG4lBuf64cWTghOdR9azA=
+
+Name: assets/bundle_355/1.png
+SHA1-Digest: Hp6uOCAGfUXtnnC9c5DSiZ++MYM=
+
+Name: assets/bundle_35/0
+SHA1-Digest: t2cpMVYEC/tfHDflX1EF9JzZx1g=
+
+Name: assets/bundle_371/2.png
+SHA1-Digest: ppWm1cJRN+VZzRVbPm8QdScQ+M4=
+
+Name: com/flurry/org/apache/avro/data/Json.avsc
+SHA1-Digest: Yi1T+eW0SasicAVgAf3St6n7cJc=
+
+Name: assets/bundle_1001/1.png
+SHA1-Digest: 77elwt3opWk3hlSTkEVZh3BMJ8I=
+
+Name: assets/bundle_316/0
+SHA1-Digest: YBkx9rriYx0WZDpK2N4TtdPn6pw=
+
+Name: assets/bundle_11/1.png
+SHA1-Digest: 03wFhRwaP+7DCcIO2G9CrJkODss=
+
+Name: assets/bundle_205/0
+SHA1-Digest: oZSuq3wBQsi8oZ13g0IqxyLYREM=
+
+Name: assets/bundle_1025/0
+SHA1-Digest: 4cDnqESTSjYUzqe2aGCudul2tfI=
+
+Name: assets/bundle_414/0
+SHA1-Digest: gGTdeAriK/X/9ke5wEiqd/Q79i4=
+
+Name: res/drawable/com_facebook_profile_picture_blank_portrait.png
+SHA1-Digest: 9kGOeq/tVClWE7Lz9AgjtukRZnQ=
+
+Name: res/raw/sound_file_47.wav
+SHA1-Digest: q+eEaj0bNz5/wBRWrgHB6xcwagA=
+
+Name: assets/bundle_160/0
+SHA1-Digest: AlMRipLeXU2fsXXhhbdP+VPtiYg=
+
+Name: assets/bundle_1/1.png
+SHA1-Digest: eFdiiz1yUXdef9E4Wv1M+IMYA8A=
+
+Name: assets/bundle_413/2.png
+SHA1-Digest: InUcNmjG9IW70BwQvht1LG+QwRg=
+
+Name: assets/bundle_64/1.png
+SHA1-Digest: 5m77bktqZtgfJQ3Eevgl7G1JhZ0=
+
+Name: assets/bundle_1001/4.png
+SHA1-Digest: PgfToF0QmJLVArsg/dwstRGw7TQ=
+
+Name: assets/bundle_48/1.png
+SHA1-Digest: HomttjfDFxUdTW5HEMPWngsLB+U=
+
+Name: assets/l1_0
+SHA1-Digest: Js9y5RHzJWTtDKI6BP03MsbQRH8=
+
+Name: assets/bundle_417/1.png
+SHA1-Digest: iL9fhCR5EVfWagL3bFX1S7CTF+8=
+
+Name: assets/bundle_512/0
+SHA1-Digest: 8D0s62McqblGL6+p6mpTVeZQbE8=
+
+Name: assets/bundle_102/2.png
+SHA1-Digest: /xkkZ+Ah3m2cj7JYw3ygo7Clap0=
+
+Name: assets/bundle_1134/0
+SHA1-Digest: 9Fr6b4lmzFyv1ftL6Qy2s3zdk6g=
+
+Name: assets/bundle_139/1.png
+SHA1-Digest: 1AlVZXu9d+VDvavi8LqQOEygtRw=
+
+Name: assets/bundle_355/2.png
+SHA1-Digest: nWft3pUi8kLuYcSIJtBYMAzq1WE=
+
+Name: assets/bundle_1146/2.png
+SHA1-Digest: x1zQ7DDfp7X7tIW8d8TJoowyiCo=
+
+Name: assets/bundle_24/0
+SHA1-Digest: eq47NI5Ko+FeKNhxi1jGY0Fd57M=
+
+Name: res/drawable/image_for_rotation.png
+SHA1-Digest: 3JZmgEnS0eOBbw0gsp9XrCid5/U=
+
+Name: res/drawable-mdpi-v4/com_facebook_inverse_icon.png
+SHA1-Digest: F87dFjM8iCRCeWSfrxkG/jcMtZY=
+
+Name: assets/bundle_154/2.png
+SHA1-Digest: TgGwF35NoTAe1FTwbacowjpBHHE=
+
+Name: assets/bundle_522/1.png
+SHA1-Digest: +mmOcJ0P/hX+LaO1ihg3Z6lZAF4=
+
+Name: assets/bundle_354/1.png
+SHA1-Digest: L2i3WXCET9aOOAshosoMYRDrCD4=
+
+Name: assets/bundle_1144/1.png
+SHA1-Digest: 7XVxDGfUIuYBpx7cP0AS7587Rss=
+
+Name: assets/bundle_1147/2.png
+SHA1-Digest: ZIbtQ/kn6PJLla1BWBZhJwSTbjg=
+
+Name: assets/bundle_425/0
+SHA1-Digest: ewaG5L85znrkN+zI6vBmZWd6Of0=
+
+Name: res/drawable/l5.png
+SHA1-Digest: dIatjNePoqrptVBHi8UszYDshPQ=
+
+Name: assets/bundle_171/0
+SHA1-Digest: ahxCetdW9TyxmbIrA4ZnFhYg/qw=
+
+Name: assets/bundle_134/1.png
+SHA1-Digest: 5ZgddJc4aico41G0dbWPlVyPUtA=
+
+Name: assets/bundle_63/1.png
+SHA1-Digest: /LVIUiQAlWCYMgWTAm6EcI1j7iM=
+
+Name: lib/armeabi/liballjoyn_java.so
+SHA1-Digest: rQkprNMEwZ23GgB1OBkjQIJOFGU=
+
+Name: assets/bundle_1036/0
+SHA1-Digest: 9TqweyrNee11fCokTNem5LmWemE=
+
+Name: assets/bundle_66/2.png
+SHA1-Digest: Ehe24xjHL8TjBLISPRA+TDyY8Vc=
+
+Name: res/drawable-hdpi-v4/com_facebook_tooltip_blue_topnub.png
+SHA1-Digest: 5SQuqZIQRsYoN4TBMlAnsPgKzLU=
+
+Name: assets/bundle_107/0
+SHA1-Digest: YIoyPLkVojA8CbOpr3Gq5iZ76sk=
+
+Name: assets/bundle_1169/0
+SHA1-Digest: q6aaDgJqBO+KHdCGwgXQC1mzYsw=
+
+Name: assets/bundle_60/2.png
+SHA1-Digest: sWdsKoP/+hLZMgIi9zLTkKpY/r0=
+
+Name: assets/bundle_414/2.png
+SHA1-Digest: M7DeyHGVTpTk+KMLcmxV28AbO0c=
+
+Name: assets/bundle_1123/0
+SHA1-Digest: jkp49NGN85s8+hM3IHaiva73hGI=
+
+Name: res/drawable-xhdpi-v4/com_facebook_button_blue_pressed.9.png
+SHA1-Digest: nSc+L5W+ATRTgOid8E+Z5Q2l7yE=
+
+Name: res/drawable/com_facebook_button_like_selected.xml
+SHA1-Digest: tUjtGr/aHXPjXB1zWeoYHdysIhU=
+
+Name: assets/bundle_298/2.png
+SHA1-Digest: HD65K/+9yeCjGuO5Tc+VpgZE7+4=
+
+Name: assets/bundle_13/0
+SHA1-Digest: 8CG1AbBZcuRF9d0UIOHsKil0eY8=
+
+Name: assets/bundle_59/0
+SHA1-Digest: 5aPL2PWc6j8TpyL4x52hmH3INyk=
+
+Name: assets/bundle_185/1.png
+SHA1-Digest: Jr1uab4d9i+UxWFChT6Xo3n4V8Y=
+
+Name: assets/bundle_188/2.png
+SHA1-Digest: fyNFNIMMCw90kIbuLl4JgGIA4Iw=
+
+Name: assets/bundle_418/1.png
+SHA1-Digest: cDvcH++eoHY56SUliBv02pktb8g=
+
+Name: assets/bundle_1005/0
+SHA1-Digest: rwLZCEDrgfEmuUBtLDwTWQK9jZU=
+
+Name: assets/bundle_418/2.png
+SHA1-Digest: I4yS1RF8EkQ0sXKbW692rjeyBko=
+
+Name: assets/bundle_186/0
+SHA1-Digest: Qwap/uG9XqpxmPVoaevi7e6d6Pc=
+
+Name: assets/bundle_393/0
+SHA1-Digest: Lo8Qus3l5B5jhvKfkgIfzSJ6/lY=
+
+Name: assets/bundle_140/0
+SHA1-Digest: aiin10F4rylA2mcf3nSKg+HTWtE=
+
+Name: assets/bundle_298/1.png
+SHA1-Digest: RN5giPX01vf3EiGefRh/4Vx8VyE=
+
+Name: assets/bundle_137/1.png
+SHA1-Digest: 8LJQjFt9CLP4kTb4WlIDO7L9ZNE=
+
+Name: assets/bundle_211/2.png
+SHA1-Digest: 97LOA3wCGSrXfVR0FWmMPr022Ko=
+
+Name: assets/bundle_438/0
+SHA1-Digest: hfjwGU/GMCE0auqfi53sOxhSdjg=
+
+Name: assets/bundle_1114/0
+SHA1-Digest: E6tkW1hSDhK+F/2JJYFDHDjb0mU=
+
+Name: assets/bundle_211/4.png
+SHA1-Digest: vvnsYAI33xZrTCP/Gj86USGifOc=
+
+Name: assets/bundle_9/0
+SHA1-Digest: WjuuAPGMkxI7g3q5d+OTT82zF7s=
+
+Name: res/drawable/l4.png
+SHA1-Digest: JGTrsh9aUTZlFf35JFLCoF1J7Zw=
+
+Name: assets/bundle_415/2.png
+SHA1-Digest: 5OVI5Thp2RbHIXac/wGo2d5xf8s=
+
+Name: fortumo_res/scripts/001.sql
+SHA1-Digest: imrK9mb++vVpeIVlL/8weISKTNg=
+
+Name: assets/bundle_48/0
+SHA1-Digest: JEzxoon8FWgogSEWAa4R63ISMzg=
+
+Name: assets/bundle_0/2.png
+SHA1-Digest: DPPFvgKCNaF+WAe6Mn8rKLSdJk0=
+
+Name: assets/bundle_1016/0
+SHA1-Digest: WvcI4NoLFTNA95BJ1XO5L0JoJ2I=
+
+Name: assets/bundle_197/0
+SHA1-Digest: lldhRTba7KjmhraO0V3qNGVCKak=
+
+Name: assets/bundle_210/3.png
+SHA1-Digest: KF/iheLYVCn4oE0n+04OITDAC0E=
+
+Name: res/raw/sound_file_32.wav
+SHA1-Digest: zvnJwNkBrzrCIdNoFuezjesMBpU=
+
+Name: assets/bundle_1000/3.png
+SHA1-Digest: vuF7znI4N5c2va/7EK4uaFKwgHA=
+
+Name: assets/bundle_151/0
+SHA1-Digest: NDbs3qYfIrCvAiuU+hVhp6y2zx4=
+
+Name: assets/bundle_90/0
+SHA1-Digest: lvZnunUDOf7PJ9UvF6z3p4a5YqE=
+
+Name: assets/bundle_61/2.png
+SHA1-Digest: 4Bk/WDYPaOyHXYqZiu+LNxluvEA=
+
+Name: assets/bundle_1146/1.png
+SHA1-Digest: Ggew2nxMPwc8/iIp1Uo9Pw68ApM=
+
+Name: assets/bundle_187/1.png
+SHA1-Digest: MHUBjcPM51tawVSRRf7cKsM+VXU=
+
+Name: assets/bundle_306/1.png
+SHA1-Digest: dmNSGxUNaYkN9NbP0/BSlXa76Ko=
+
+Name: assets/bundle_62/1.png
+SHA1-Digest: rVPEWfah0LswhquxexvvSE85zy0=
+
+Name: res/drawable/com_facebook_button_blue.xml
+SHA1-Digest: Ie+wn6W0/po+WPDwbd+hi0IrLkw=
+
+Name: assets/bundle_1103/0
+SHA1-Digest: VUXTqLyftsD0KwqQ3Cjw7K2QwUo=
+
+Name: assets/bundle_1149/0
+SHA1-Digest: 4xpuqkNgn7Mb4Nwh/zH0YwSVtwU=
+
+Name: assets/bundle_501/0
+SHA1-Digest: BzHYmtKp0vB48LGbbbcytMAXcgo=
+
+Name: res/drawable/com_facebook_profile_default_icon.png
+SHA1-Digest: hnc7R7K+VpzIWKki/iGEw6AlfPw=
+
+Name: assets/bundle_10/2.png
+SHA1-Digest: o98XvQ4rI7S7z1ddgu3mz2p98Jo=
+
+Name: assets/bundle_37/0
+SHA1-Digest: RcG/OQvouXDN4TKxo7T6/hCgzgg=
+
+Name: assets/bundle_1149/1.png
+SHA1-Digest: GYtAYqAjN5nW4DNxBZEm0U5SeZk=
+
+Name: assets/bundle_138/2.png
+SHA1-Digest: 2ChD29RpQt0nPaxFdEsr/DOSNLE=
+
+Name: assets/bundle_413/1.png
+SHA1-Digest: nYfIltvnf+Fmpt7J6u0Fy/uofjo=
+
+Name: res/drawable/progressbar.xml
+SHA1-Digest: ypBcN2whOVOX8lXG9ZYeysGVVcU=
+
+Name: assets/bundle_1027/0
+SHA1-Digest: Kn95nb7mSSK1c1wVnYRM9SfA3mA=
+
+Name: assets/bundle_162/0
+SHA1-Digest: J1k2Er2077dpE7RdBGEx+VXiwJA=
+
+Name: assets/bundle_188/1.png
+SHA1-Digest: 6J5Jc2G3Zf9Ky+Ni0rAszjVAKJQ=
+
+Name: fortumo_res/values-th/strings.xml
+SHA1-Digest: fT2L8dbeHqWc4deOlYPwQLYjzQU=
+
+Name: res/drawable-xhdpi-v4/com_facebook_button_grey_normal.9.png
+SHA1-Digest: lEEkZV10o/fTM2pB5w8MpFSsu+w=
+
+Name: assets/bundle_207/0
+SHA1-Digest: 485CbeMmS9epX3q6tkjjuw27pXk=
+
+Name: assets/bundle_1080/0
+SHA1-Digest: +kHOM4KWharWoNkU8rask3HY7uI=
+
+Name: assets/bundle_1136/0
+SHA1-Digest: HuKggGVVowYzcPZajymsnX6hOvE=
+
+Name: assets/l3_0
+SHA1-Digest: rwkiSpP1wPJKK14pANyJ0qxRKP8=
+
+Name: assets/bundle_64/2.png
+SHA1-Digest: suuoUeLq2WJxU8v+GP42Pf/qCvE=
+
+Name: assets/bundle_26/0
+SHA1-Digest: XyAGbd3VQFxg0Plq91mrG+Tc+xw=
+
+Name: assets/bundle_514/0
+SHA1-Digest: AA+6tuHn9Js2kwMKtdCJ76YVXMw=
+
+Name: assets/bundle_61/1.png
+SHA1-Digest: pyGnxYHG0ilwZGSrQnuJnjvyRj4=
+
+Name: assets/bundle_1001/3.png
+SHA1-Digest: 2ynfwtyzma6NFXrgfoavdgIl+Vs=
+
+Name: assets/bundle_139/2.png
+SHA1-Digest: YohFDzYYD2ptJnyQGFw2CPZZPCE=
+
+Name: assets/bundle_173/0
+SHA1-Digest: mCIq6dt31CntgATIfuO7xDWNDrg=
+
+Name: assets/bundle_414/1.png
+SHA1-Digest: N86eJcNrIEA5fY42MVYYCMvZyqc=
+
+Name: assets/bundle_189/1.png
+SHA1-Digest: ab+DVGIDe8CIii7TRxfsA1h/5Oc=
+
+Name: assets/bundle_63/2.png
+SHA1-Digest: HAlZcnSVRGLbIaMksi6+d2vG9UE=
+
+Name: assets/bundle_136/1.png
+SHA1-Digest: CcfCVGL41wdVM+FIzpwm+m78BjU=
+
+Name: assets/bundle_417/2.png
+SHA1-Digest: sLUGHu8BaqXhgtPBycDVn5GS1xE=
+
+Name: assets/bundle_60/1.png
+SHA1-Digest: +6JhicvfS+MEDON4HVtqrqJcYd0=
+
+Name: assets/bundle_427/0
+SHA1-Digest: prb0pGCb+cngqFiIbxDrqi1q4HU=
+
+Name: assets/bundle_1038/0
+SHA1-Digest: Klr7B9WJ12mnmH1t8L4srxy1g8U=
+
+Name: assets/bundle_1125/0
+SHA1-Digest: ZJXVfyCOnIufOIF+sN8Ou3NaOW0=
+
+Name: assets/bundle_1147/1.png
+SHA1-Digest: JcIb4jZ9JgA6f4yeeCHNW2fgDU0=
+
+Name: assets/bundle_109/0
+SHA1-Digest: VA5+62KE6t5dGHiGnX2f2ABIvC8=
+
+Name: assets/bundle_1091/0
+SHA1-Digest: YVSLtfk9/sHuRfva2+2eY5x9QwQ=
+
+Name: res/raw/sound_file_48.wav
+SHA1-Digest: 241e4rS+BdkvaQ3wWLp2BpHGqmE=
+
+Name: assets/bundle_150/2.png
+SHA1-Digest: mvQbb1CHQnXbr+5h/jDaqDeMJR8=
+
+Name: res/drawable-hdpi-v4/com_facebook_button_blue_normal.9.png
+SHA1-Digest: BEUCE9mA+fbTS9B593yrPaMniKQ=
+
+Name: res/drawable-mdpi-v4/com_facebook_tooltip_blue_background.9.png
+SHA1-Digest: catelxgP4Vurpy+V7+L3PNxSwKk=
+
+Name: assets/bundle_15/0
+SHA1-Digest: 5sW6pO1bJZy5JcSbaEt3PTJZq7U=
+
+Name: res/drawable-hdpi-v4/com_facebook_button_like_icon_selected.png
+SHA1-Digest: AI82AcgbBGuUm0saKN6cW1HPv+w=
+
+Name: assets/bundle_491/0
+SHA1-Digest: egPDyxERzWCO8H1PVQy8HZ6ryX4=
+
+Name: assets/bundle_1/2.png
+SHA1-Digest: zVSJQvFX5HykIctHDES6Jptjgsk=
+

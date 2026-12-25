@@ -1,0 +1,171 @@
+package javax.microedition.midlet;
+
+import android.app.Activity;
+import android.content.ActivityNotFoundException;
+import android.content.Intent;
+import android.content.res.Configuration;
+import android.net.Uri;
+import android.os.Bundle;
+import android.os.Process;
+import android.util.Log;
+import android.view.Window;
+import com.dchoc.idead.GameEngine;
+import com.dchoc.toolkit.Toolkit;
+import java.io.IOException;
+import java.util.Vector;
+import javax.microedition.io.ConnectionNotFoundException;
+import javax.microedition.lcdui.DCRenderer;
+import javax.microedition.sensor.AccelerometerConnection;
+import javax.microedition.sensor.DataListener;
+
+/* JADX INFO: loaded from: classes.dex */
+public abstract class MIDlet extends Activity {
+    private static final int ACCELEROMETER_BUFFER_SIZE = 1;
+    private static MIDlet instance;
+    private static boolean mPaused;
+    private static Window window;
+    private AccelerometerConnection accelerometerConnection = null;
+    private DataListener dataListener = null;
+    private static Vector<Integer> pids = new Vector<>();
+    private static boolean pauseable = true;
+    private static boolean isCreated = false;
+
+    public MIDlet() {
+        instance = this;
+    }
+
+    public static int getHeight() {
+        return DCRenderer.getSurfaceHeight();
+    }
+
+    public static final MIDlet getMIDletInstance() {
+        return instance;
+    }
+
+    public static int getWidth() {
+        return window.getWindowManager().getDefaultDisplay().getWidth();
+    }
+
+    public static boolean isPaused() {
+        return mPaused;
+    }
+
+    protected abstract void destroyApp(boolean z) throws MIDletStateChangeException;
+
+    public final String getAppProperty(String str) {
+        return null;
+    }
+
+    public final void notifyDestroyed() {
+        pids.removeAllElements();
+        finish();
+    }
+
+    @Override // android.app.Activity, android.content.ComponentCallbacks
+    public void onConfigurationChanged(Configuration configuration) {
+        Log.i("LCM", "MIDlet.onConfigurationChanged");
+        super.onConfigurationChanged(configuration);
+    }
+
+    @Override // android.app.Activity
+    protected void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        pids.add(Integer.valueOf(Process.myPid()));
+        if (isCreated) {
+            if (pids.size() > 1) {
+                Process.killProcess(pids.get(0).intValue());
+            }
+            startActivity(new Intent(instance, instance.getClass()));
+            System.exit(0);
+        }
+        isCreated = true;
+        window = instance.getWindow();
+        window.requestFeature(1);
+        window.addFlags(128);
+        window.setFlags(1024, 1024);
+        setVolumeControlStream(3);
+        Log.i("LCM", "MIDlet.onCreate");
+    }
+
+    @Override // android.app.Activity
+    protected void onDestroy() {
+        Log.i("LCM", "MIDlet.onDestroy");
+        Log.e("AJ", "MIDLet$onDestroy");
+        super.onDestroy();
+        try {
+            if (this.accelerometerConnection != null) {
+                try {
+                    this.accelerometerConnection.close();
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+            }
+            DCRenderer.mGLReady = false;
+            DCRenderer.smUnloadTextures.clear();
+            DCRenderer.smLoadTextures.clear();
+            DCRenderer.smActiveTextures.clear();
+            destroyApp(true);
+        } catch (MIDletStateChangeException e2) {
+            e2.printStackTrace();
+        }
+    }
+
+    @Override // android.app.Activity
+    protected void onPause() {
+        Log.i("LCM", "MIDlet.onPause");
+        mPaused = true;
+        Toolkit.pauseMidlet(pauseable);
+        Log.e("AJ", "MIDLet$onPause GameEngine.loading " + GameEngine.loading + " GameEngine.reloading " + GameEngine.reloading);
+        if (GameEngine.loading || GameEngine.reloading) {
+            DCRenderer.mGLReady = false;
+            DCRenderer.smUnloadTextures.clear();
+            try {
+                notifyDestroyed();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+        if (this.accelerometerConnection != null) {
+            this.dataListener = this.accelerometerConnection.getDataListener();
+            this.accelerometerConnection.removeDataListener();
+        }
+        super.onPause();
+    }
+
+    @Override // android.app.Activity
+    protected void onResume() {
+        Log.i("LCM", "MIDlet.onResume");
+        mPaused = false;
+        try {
+            if (pauseable) {
+                startApp();
+            }
+        } catch (MIDletStateChangeException e) {
+        }
+        if (this.accelerometerConnection != null) {
+            this.accelerometerConnection.setDataListener(this.dataListener, 1);
+        }
+        super.onResume();
+    }
+
+    protected abstract void pauseApp();
+
+    public final boolean platformRequest(String str) throws ConnectionNotFoundException {
+        try {
+            startActivity(new Intent("android.intent.action.VIEW", Uri.parse(str)));
+            return false;
+        } catch (ActivityNotFoundException e) {
+            throw new ConnectionNotFoundException();
+        }
+    }
+
+    public void setAccelerometerConnection(AccelerometerConnection accelerometerConnection) {
+        this.accelerometerConnection = accelerometerConnection;
+    }
+
+    public void setPauseable(boolean z) {
+        pauseable = z;
+    }
+
+    protected abstract void startApp() throws MIDletStateChangeException;
+}

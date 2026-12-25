@@ -1,0 +1,111 @@
+package com.mascotcapsule.micro3d.v3;
+
+import javax.microedition.lcdui.Graphics;
+
+/* JADX INFO: loaded from: classes.dex */
+public class Graphics3D {
+    public static final int COMMAND_AFFINE_INDEX = -2030043136;
+    public static final int COMMAND_AMBIENT_LIGHT = -1610612736;
+    public static final int COMMAND_ATTRIBUTE = -2097152000;
+    public static final int COMMAND_CENTER = -2063597568;
+    public static final int COMMAND_CLIP = -2080374784;
+    public static final int COMMAND_DIRECTION_LIGHT = -1593835520;
+    public static final int COMMAND_END = Integer.MIN_VALUE;
+    public static final int COMMAND_FLUSH = -2113929216;
+    public static final int COMMAND_LIST_VERSION_1_0 = -33554431;
+    public static final int COMMAND_NOP = -2130706432;
+    public static final int COMMAND_PARALLEL_SCALE = -1879048192;
+    public static final int COMMAND_PARALLEL_SIZE = -1862270976;
+    public static final int COMMAND_PERSPECTIVE_FOV = -1845493760;
+    public static final int COMMAND_PERSPECTIVE_WH = -1828716544;
+    public static final int COMMAND_TEXTURE_INDEX = -2046820352;
+    public static final int COMMAND_THRESHOLD = -1358954496;
+    public static final int ENV_ATTR_LIGHTING = 1;
+    public static final int ENV_ATTR_SEMI_TRANSPARENT = 8;
+    public static final int ENV_ATTR_SPHERE_MAP = 2;
+    public static final int ENV_ATTR_TOON_SHADING = 4;
+    public static final int PATTR_BLEND_ADD = 64;
+    public static final int PATTR_BLEND_HALF = 32;
+    public static final int PATTR_BLEND_NORMAL = 0;
+    public static final int PATTR_BLEND_SUB = 96;
+    public static final int PATTR_COLORKEY = 16;
+    public static final int PATTR_LIGHTING = 1;
+    public static final int PATTR_SPHERE_MAP = 2;
+    public static final int PDATA_COLOR_NONE = 0;
+    public static final int PDATA_COLOR_PER_COMMAND = 1024;
+    public static final int PDATA_COLOR_PER_FACE = 2048;
+    public static final int PDATA_NORMAL_NONE = 0;
+    public static final int PDATA_NORMAL_PER_FACE = 512;
+    public static final int PDATA_NORMAL_PER_VERTEX = 768;
+    public static final int PDATA_POINT_SPRITE_PARAMS_PER_CMD = 4096;
+    public static final int PDATA_POINT_SPRITE_PARAMS_PER_FACE = 8192;
+    public static final int PDATA_POINT_SPRITE_PARAMS_PER_VERTEX = 12288;
+    public static final int PDATA_TEXURE_COORD = 12288;
+    public static final int PDATA_TEXURE_COORD_NONE = 0;
+    public static final int POINT_SPRITE_LOCAL_SIZE = 0;
+    public static final int POINT_SPRITE_NO_PERS = 2;
+    public static final int POINT_SPRITE_PERSPECTIVE = 0;
+    public static final int POINT_SPRITE_PIXEL_SIZE = 1;
+    public static final int PRIMITVE_LINES = 33554432;
+    public static final int PRIMITVE_POINTS = 16777216;
+    public static final int PRIMITVE_POINT_SPRITES = 83886080;
+    public static final int PRIMITVE_QUADS = 67108864;
+    public static final int PRIMITVE_TRIANGLES = 50331648;
+    private static boolean mIsBound;
+    private Graphics mGraphics;
+    private int mHeight;
+    private int mWidth;
+    private int p;
+
+    private native int bindVRam();
+
+    private final void checkTargetIsValid() throws IllegalStateException {
+    }
+
+    private native void closeI();
+
+    private native int drawCmd(Figure figure, int i, int i2, FigureLayout figureLayout, Effect3D effect3D, int[] iArr);
+
+    private native int drawCmdT(Texture[] textureArr, int i, int i2, FigureLayout figureLayout, Effect3D effect3D, int[] iArr);
+
+    private native int drawFig(Figure figure, int i, int i2, FigureLayout figureLayout, Effect3D effect3D);
+
+    private final native int fluFooX();
+
+    private native int makeI();
+
+    private native int renderFig(Figure figure, int i, int i2, FigureLayout figureLayout, Effect3D effect3D);
+
+    private native int renderPrim(Figure figure, int i, int i2, FigureLayout figureLayout, Effect3D effect3D, int i3, int[] iArr, int[] iArr2, int[] iArr3, int[] iArr4);
+
+    private native int renderPrimT(Texture texture, int i, int i2, FigureLayout figureLayout, Effect3D effect3D, int i3, int[] iArr, int[] iArr2, int[] iArr3, int[] iArr4);
+
+    private final native int setup();
+
+    public final synchronized void bind(Graphics graphics) throws IllegalStateException, NullPointerException {
+    }
+
+    public final void dispose() {
+    }
+
+    public final void drawCommandList(Texture texture, int i, int i2, FigureLayout figureLayout, Effect3D effect3D, int[] iArr) {
+    }
+
+    public final void drawCommandList(Texture[] textureArr, int i, int i2, FigureLayout figureLayout, Effect3D effect3D, int[] iArr) {
+    }
+
+    public final void drawFigure(Figure figure, int i, int i2, FigureLayout figureLayout, Effect3D effect3D) throws IllegalStateException {
+    }
+
+    public final void flush() throws IllegalStateException {
+    }
+
+    public final synchronized void release(Graphics graphics) throws IllegalArgumentException, NullPointerException {
+    }
+
+    public final void renderFigure(Figure figure, int i, int i2, FigureLayout figureLayout, Effect3D effect3D) throws IllegalStateException {
+    }
+
+    public final void renderPrimitives(Texture texture, int i, int i2, FigureLayout figureLayout, Effect3D effect3D, int i3, int i4, int[] iArr, int[] iArr2, int[] iArr3, int[] iArr4) {
+    }
+}

@@ -218,8 +218,15 @@ public class HUDAutoTextField extends HUDObject {
             int y = getY() + this.mOffsetY;
             if (this.mText != null && this.mFont != null) {
                 if (this.mScaleToFit) {
-                    float fMin = this.mSearchScale ? this.mScale : Math.min(this.mWidth / this.mTextWidth, this.mHeight / this.mTextHeight);
-                    if (fMin < 1.0f) {
+                    float fMin;
+                    if (this.mSearchScale) {
+                        fMin = this.mScale;
+                    } else if (this.mTextWidth > 0 && this.mTextHeight > 0) {
+                        fMin = Math.min(((float) this.mWidth) / ((float) this.mTextWidth), ((float) this.mHeight) / ((float) this.mTextHeight));
+                    } else {
+                        fMin = 1.0f;
+                    }
+                    if (fMin > 0.0f && fMin < 1.0f) {
                         OGL.pushParameters();
                         OGL.setScale(fMin, fMin);
                         z = true;

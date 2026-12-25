@@ -2511,14 +2511,21 @@ public class DCiDead extends DChocMIDlet implements ApplicationControl {
         if (GameEngine.getInstance() != null && GameEngine.getInstance().getState() == 2) {
             mLoading = false;
             mInitialFlowLoadingPercentage = -1;
-            if (!smLoggedFirstDraw) {
+            boolean logThis = !smLoggedFirstDraw;
+            if (logThis) {
                 smLoggedFirstDraw = true;
-                android.util.Log.i("ZombieInit", "doDraw: entering live GameEngine state 2!");
+                android.util.Log.i("ZombieInit", "doDraw: 1 entering live GameEngine state 2! glReady=" + Toolkit.isGlReady() + " disable=" + smDisableDrawing);
             }
             if (Toolkit.isGlReady() && !smDisableDrawing) {
-                OGL.applyDefaults();
-                GameEngine.getInstance().doDraw();
-                drawActivityAnim();
+                try {
+                    OGL.applyDefaults();
+                    if (logThis) android.util.Log.i("ZombieInit", "doDraw: 2 calling GameEngine.doDraw()");
+                    GameEngine.getInstance().doDraw();
+                    if (logThis) android.util.Log.i("ZombieInit", "doDraw: 3 GameEngine.doDraw() DONE");
+                    drawActivityAnim();
+                } catch (Throwable t) {
+                    android.util.Log.e("ZombieInit", "doDraw THROWABLE: " + t.getClass().getSimpleName() + ": " + t.getMessage(), t);
+                }
             }
             return;
         }

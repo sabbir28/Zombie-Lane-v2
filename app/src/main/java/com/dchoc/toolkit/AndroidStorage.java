@@ -1,6 +1,7 @@
 package com.dchoc.toolkit;
 
 import android.content.Context;
+import android.util.Log;
 import java.io.ByteArrayOutputStream;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
@@ -27,6 +28,7 @@ final class AndroidStorage {
             }
             return out.toByteArray();
         } catch (IOException e) {
+            Log.e("ZombieLine", "Failed to read record: " + name, e);
             return null;
         }
     }
@@ -41,6 +43,7 @@ final class AndroidStorage {
             try (FileOutputStream fos = ctx.openFileOutput(name, Context.MODE_PRIVATE)) {
                 fos.write(data);
             } catch (IOException e) {
+                Log.e("ZombieLine", "Failed to write record: " + name, e);
             }
         }
     }

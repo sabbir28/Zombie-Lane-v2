@@ -1,6 +1,7 @@
 package com.dchoc.toolkit;
 
 import android.content.Context;
+import android.util.Log;
 import java.io.IOException;
 import java.io.InputStream;
 
@@ -20,7 +21,8 @@ final class AndroidAssetLoader {
         if (ctx != null) {
             try {
                 return ctx.getAssets().open(assetPath);
-            } catch (IOException ignored) {
+            } catch (IOException e) {
+                Log.w("ZombieLine", "AssetManager.open failed for " + assetPath + ", trying classpath", e);
             }
         }
         return AndroidAssetLoader.class.getResourceAsStream(path);

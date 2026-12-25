@@ -39,6 +39,8 @@ public class ZombieGdxGame extends ApplicationAdapter {
     private String statusText = "Initializing ZombieGdxGame...";
     private String engineStatus = "Engine: not started";
     private boolean engineActive = false;
+    private boolean loadingComplete = false;
+    private int loadingStep = 0;
     private boolean wasTouched = false;
 
     @Override
@@ -121,20 +123,42 @@ public class ZombieGdxGame extends ApplicationAdapter {
 
         GameEngine engine = GameEngine.getInstance();
         if (engineActive && engine != null) {
-            try {
-                int deltaMs = Math.max(1, (int) (Gdx.graphics.getDeltaTime() * 1000f));
-                dispatchTouchInput(engine);
-                engine.logicUpdate(deltaMs);
-                GdxOGLBackend.beginFrame();
-                engine.doDraw();
-                engine.doPostDraw();
-                GdxOGLBackend.endFrame();
-                return;
-            } catch (Throwable t) {
-                GdxOGLBackend.endFrame();
-                engineActive = false;
-                engineStatus = "Engine runtime: " + t.getClass().getSimpleName() + ": " + t.getMessage();
-                Gdx.app.error("ZombieGdx", engineStatus, t);
+            if (!loadingComplete) {
+                try {
+                    engine.load(loadingStep);
+                } catch (Throwable t) {
+                    Gdx.app.error("ZombieGdx", "load(" + loadingStep + ") warning: " + t.getClass().getSimpleName() + ": " + t.getMessage(), t);
+                }
+                loadingStep++;
+                engineStatus = "Loading Zombie Lane: " + loadingStep + "%";
+                if (loadingStep >= 100) {
+                    loadingComplete = true;
+                    try {
+                        if (engine.getState() == 0) {
+                            engine.changeState(2);
+                        }
+                        engineStatus = "Engine: RUNNING (state=" + engine.getState() + ")";
+                    } catch (Throwable t) {
+                        engineStatus = "changeState(2): " + t.getClass().getSimpleName() + ": " + t.getMessage();
+                        Gdx.app.error("ZombieGdx", engineStatus, t);
+                    }
+                }
+            } else {
+                try {
+                    int deltaMs = Math.max(1, (int) (Gdx.graphics.getDeltaTime() * 1000f));
+                    dispatchTouchInput(engine);
+                    engine.logicUpdate(deltaMs);
+                    GdxOGLBackend.beginFrame();
+                    engine.doDraw();
+                    engine.doPostDraw();
+                    GdxOGLBackend.endFrame();
+                    return;
+                } catch (Throwable t) {
+                    GdxOGLBackend.endFrame();
+                    engineActive = false;
+                    engineStatus = "Engine runtime: " + t.getClass().getSimpleName() + ": " + t.getMessage();
+                    Gdx.app.error("ZombieGdx", engineStatus, t);
+                }
             }
         }
 

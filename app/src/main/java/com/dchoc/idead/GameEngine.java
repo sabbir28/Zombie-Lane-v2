@@ -796,11 +796,8 @@ public class GameEngine {
                     DCiDead.applicationLaunched = false;
                 }
                 FlurryAgent.logEvent("Session Started");
-                if (this.mGame.isShowIntro()) {
-                    changeState(5);
-                } else {
-                    changeState(2);
-                }
+                this.mGame.setShowIntro(false);
+                changeState(2);
                 DCRenderer.sleepUntilTexturesLoaded();
                 iWrapper.playMusic(R.raw.sound_file_bg);
                 loading = false;

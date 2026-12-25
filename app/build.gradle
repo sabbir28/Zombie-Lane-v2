@@ -40,7 +40,4 @@ android {
 }
 
 dependencies {
-    implementation 'com.thoughtworks.paranamer:paranamer:2.8'
-    implementation 'org.xerial.snappy:snappy-java:1.1.10.5'
-    implementation 'joda-time:joda-time:2.12.7'
 }

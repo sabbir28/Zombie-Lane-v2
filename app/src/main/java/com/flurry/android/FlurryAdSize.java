@@ -1,18 +1,17 @@
 package com.flurry.android;
 
-/* JADX INFO: loaded from: classes.dex */
 public enum FlurryAdSize {
     BANNER_TOP(1),
     BANNER_BOTTOM(2),
     FULLSCREEN(3);
 
-    private int a;
+    private final int value;
 
-    FlurryAdSize(int i) {
-        this.a = i;
+    FlurryAdSize(int value) {
+        this.value = value;
     }
 
-    final int a() {
-        return this.a;
+    public int getValue() {
+        return value;
     }
 }

@@ -1060,8 +1060,6 @@ public class MenuObject implements IMenu {
                     i8 = i6 + 1;
                 }
             }
-            i9 += iArr2[i10];
-            i8 = i6;
         }
     }
 
@@ -1832,6 +1830,9 @@ public class MenuObject implements IMenu {
                             i3 = 1;
                         }
                     }
+                    break;
+                default:
+                    i3 = -1;
                     break;
             }
         } else {

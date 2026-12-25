@@ -328,33 +328,44 @@ public class Tuner {
                 smMissionToUnlockTutorHelping = resourceByteArray2.readInt();
                 smMissionToUnlockDailyBonus = resourceByteArray2.readInt();
                 smMissionToUnlockBuildingUpgrade = resourceByteArray2.readInt();
-                while (true) {
-                    try {
-                        LevelDefinition levelDefinition = new LevelDefinition(Toolkit.getResourceByteArray(ResourceIDs.RID_CSV_BINARY_LEVELS));
-                        smLevels.add(levelDefinition.getLevel(), levelDefinition);
-                    } catch (Exception e) {
-                        smCombos = new HashTable(16);
-                        while (true) {
-                            try {
-                                ComboDefinition comboDefinition = new ComboDefinition(Toolkit.getResourceByteArray(ResourceIDs.RID_CSV_BINARY_COMBOMETER));
-                                smCombos.add(comboDefinition.getLevel(), comboDefinition);
-                            } catch (Exception e2) {
-                                return;
-                            }
-                        }
-                    }
-                }
             } catch (Exception e3) {
             }
-            resourceByteArray = Toolkit.getResourceByteArray(ResourceIDs.RID_CSV_BINARY_DEFAULTGIFTITEMS);
-            smGift0 = ToolkitHelpers.readIntArray(resourceByteArray);
-            smGift1 = resourceByteArray.readInt();
-            smGift2 = resourceByteArray.readInt();
-            smGift3 = resourceByteArray.readInt();
-        } catch (Exception e4) {
+            try {
+                resourceByteArray = Toolkit.getResourceByteArray(ResourceIDs.RID_CSV_BINARY_DEFAULTGIFTITEMS);
+                if (resourceByteArray != null) {
+                    smGift0 = ToolkitHelpers.readIntArray(resourceByteArray);
+                    smGift1 = resourceByteArray.readInt();
+                    smGift2 = resourceByteArray.readInt();
+                    smGift3 = resourceByteArray.readInt();
+                }
+            } catch (Exception e4) {
+            }
+            smLevels = new HashTable(192);
+            DChocByteArray levelsData = Toolkit.getResourceByteArray(ResourceIDs.RID_CSV_BINARY_LEVELS);
+            if (levelsData != null) {
+                while (true) {
+                    try {
+                        LevelDefinition levelDefinition = new LevelDefinition(levelsData);
+                        smLevels.add(levelDefinition.getLevel(), levelDefinition);
+                    } catch (Exception e) {
+                        break;
+                    }
+                }
+            }
+            smCombos = new HashTable(16);
+            DChocByteArray combosData = Toolkit.getResourceByteArray(ResourceIDs.RID_CSV_BINARY_COMBOMETER);
+            if (combosData != null) {
+                while (true) {
+                    try {
+                        ComboDefinition comboDefinition = new ComboDefinition(combosData);
+                        smCombos.add(comboDefinition.getLevel(), comboDefinition);
+                    } catch (Exception e2) {
+                        break;
+                    }
+                }
+            }
+        } catch (Exception e5) {
         }
-        resourceByteArray = Toolkit.getResourceByteArray(ResourceIDs.RID_CSV_BINARY_DEFAULTGIFTITEMS);
-        smLevels = new HashTable(192);
     }
 
     public static void setPlayerSpeed(float f) {

@@ -170,7 +170,8 @@ public class AttackAction extends Action {
         if (this.mActor.isNeighbor()) {
             this.mWeapon = playerCharacter.getAvatar().getWeapon();
         } else {
-            this.mWeapon = (WeaponItem) PlayerProfile.getCurrentWeapon().getItem();
+            com.dchoc.idead.player.InventoryItem currentWeapon = PlayerProfile.getCurrentWeapon();
+            this.mWeapon = currentWeapon != null ? (WeaponItem) currentWeapon.getItem() : null;
         }
         if (this.mWeapon == null) {
             this.mDamage = 1;

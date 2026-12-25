@@ -275,8 +275,6 @@ public class MIDP2RenderingPlatform implements IRenderingPlatform {
                         i16 = i17 + 1;
                     }
                 }
-                i10++;
-                i9 = i5;
             }
         }
         return iArr3;
@@ -820,8 +818,6 @@ public class MIDP2RenderingPlatform implements IRenderingPlatform {
                         i32++;
                     }
                 }
-                i30++;
-                i31 = i32;
             }
             return;
         }
@@ -842,7 +838,6 @@ public class MIDP2RenderingPlatform implements IRenderingPlatform {
                     i37++;
                 }
             }
-            i4 = i37;
         }
     }
 
@@ -1176,9 +1171,6 @@ public class MIDP2RenderingPlatform implements IRenderingPlatform {
                                         }
                                     }
                                 }
-                                i19 = i23;
-                                i20 += i18;
-                                i21 = i22;
                             }
                         } else {
                             int i41 = 0;
@@ -1202,9 +1194,6 @@ public class MIDP2RenderingPlatform implements IRenderingPlatform {
                                         i48 = i49;
                                     }
                                 }
-                                i19 = i47;
-                                i41 += i18;
-                                i42 = i43;
                             }
                         }
                     }

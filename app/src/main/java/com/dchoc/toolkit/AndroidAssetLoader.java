@@ -8,15 +8,22 @@ import java.io.InputStream;
 /**
  * Modern Android AssetManager stream loader with classpath fallback.
  */
-final class AndroidAssetLoader {
+public final class AndroidAssetLoader {
     private AndroidAssetLoader() {
     }
 
-    static InputStream open(String path) {
+    public static InputStream open(String path) {
         if (path == null) {
             return null;
         }
-        String assetPath = path.startsWith("/") ? path.substring(1) : path;
+        String assetPath = path;
+        if (assetPath.startsWith("/assets/")) {
+            assetPath = assetPath.substring("/assets/".length());
+        } else if (assetPath.startsWith("assets/")) {
+            assetPath = assetPath.substring("assets/".length());
+        } else if (assetPath.startsWith("/")) {
+            assetPath = assetPath.substring(1);
+        }
         Context ctx = DChocMIDlet.getInstance();
         if (ctx != null) {
             try {

@@ -4,17 +4,35 @@ import com.badlogic.gdx.ApplicationAdapter;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.graphics.GL20;
+import com.badlogic.gdx.graphics.OrthographicCamera;
+import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.dchoc.idead.GameEngine;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Core libGDX ApplicationAdapter entry point for Zombie Lane.
- * Bridges libGDX lifecycle, delta timing, and touch input to GameEngine.
+ * Loads and renders real PNG sprite sheets from assets/bundle_* and bridges input to GameEngine.
  */
 public class ZombieGdxGame extends ApplicationAdapter {
+    private static final String[] SAMPLE_TEXTURES = new String[]{
+        "bundle_0/1.png",
+        "bundle_0/2.png",
+        "bundle_0/3.png",
+        "bundle_1/1.png",
+        "bundle_1/2.png",
+        "bundle_10/1.png",
+        "bundle_100/1.png"
+    };
+
     private SpriteBatch batch;
     private BitmapFont font;
+    private OrthographicCamera camera;
+    private final List<Texture> textures = new ArrayList<>();
+    private final List<String> textureNames = new ArrayList<>();
+    private int currentTextureIndex = 0;
     private String statusText = "Initializing ZombieGdxGame...";
     private boolean wasTouched = false;
 
@@ -23,15 +41,33 @@ public class ZombieGdxGame extends ApplicationAdapter {
         batch = new SpriteBatch();
         font = new BitmapFont();
         font.getData().setScale(2.0f);
+        camera = new OrthographicCamera();
+        camera.setToOrtho(false, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
+
+        for (String path : SAMPLE_TEXTURES) {
+            FileHandle fh = Gdx.files.internal(path);
+            if (fh.exists()) {
+                try {
+                    textures.add(new Texture(fh));
+                    textureNames.add(path);
+                } catch (Exception e) {
+                    Gdx.app.error("ZombieGdx", "Failed to load texture: " + path, e);
+                }
+            }
+        }
 
         FileHandle r1 = Gdx.files.internal("r1");
-        FileHandle resBin = Gdx.files.internal("res.bin");
-        if (r1.exists() && resBin.exists()) {
-            statusText = "libGDX Active | r1: " + r1.length() + " bytes | res.bin: " + resBin.length() + " bytes";
-        } else {
-            statusText = "libGDX Active | Missing r1 or res.bin in assets/";
-        }
+        statusText = "libGDX Active | Loaded " + textures.size() + " PNG sheets | r1: "
+                + (r1.exists() ? r1.length() + "B" : "missing") + " | Tap to cycle";
         Gdx.app.log("ZombieGdx", statusText);
+    }
+
+    @Override
+    public void resize(int width, int height) {
+        if (camera != null) {
+            camera.setToOrtho(false, width, height);
+            camera.update();
+        }
     }
 
     private void dispatchTouchInput(GameEngine engine) {
@@ -70,8 +106,32 @@ public class ZombieGdxGame extends ApplicationAdapter {
             return;
         }
 
+        if (Gdx.input.justTouched() && !textures.isEmpty()) {
+            currentTextureIndex = (currentTextureIndex + 1) % textures.size();
+        }
+
+        camera.update();
+        batch.setProjectionMatrix(camera.combined);
         batch.begin();
-        font.draw(batch, statusText, 40f, Gdx.graphics.getHeight() / 2f);
+        if (!textures.isEmpty()) {
+            Texture tex = textures.get(currentTextureIndex);
+            float scale = Math.min(
+                    (Gdx.graphics.getWidth() * 0.85f) / tex.getWidth(),
+                    (Gdx.graphics.getHeight() * 0.75f) / tex.getHeight()
+            );
+            float drawW = tex.getWidth() * scale;
+            float drawH = tex.getHeight() * scale;
+            float drawX = (Gdx.graphics.getWidth() - drawW) / 2f;
+            float drawY = (Gdx.graphics.getHeight() - drawH) / 2f;
+            batch.draw(tex, drawX, drawY, drawW, drawH);
+
+            String label = textureNames.get(currentTextureIndex)
+                    + " (" + tex.getWidth() + "x" + tex.getHeight() + ") ["
+                    + (currentTextureIndex + 1) + "/" + textures.size() + "] - Tap for next";
+            font.draw(batch, label, 24f, Gdx.graphics.getHeight() - 24f);
+        } else {
+            font.draw(batch, statusText, 40f, Gdx.graphics.getHeight() / 2f);
+        }
         batch.end();
     }
 
@@ -93,6 +153,10 @@ public class ZombieGdxGame extends ApplicationAdapter {
 
     @Override
     public void dispose() {
+        for (Texture tex : textures) {
+            tex.dispose();
+        }
+        textures.clear();
         if (font != null) {
             font.dispose();
         }

@@ -1,6 +1,10 @@
 package com.dchoc.opengl;
 
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.files.FileHandle;
+import com.badlogic.gdx.graphics.Texture;
 import com.dchoc.iphonewrappers.FileWrapper;
+import com.dchoc.toolkit.AndroidAssetLoader;
 import com.dchoc.toolkit.Toolkit;
 import java.io.InputStream;
 import java.nio.Buffer;
@@ -21,6 +25,7 @@ public class OGLTexture {
     private int mColorDepth;
     private String mFilePath;
     private String mFilename;
+    private Texture mGdxTexture;
     private int mHeight;
     private int mID;
     private boolean mUseRootDirectory;
@@ -117,7 +122,7 @@ public class OGLTexture {
         gl11.glTexParameteri(3553, 10242, 33071);
         gl11.glTexParameteri(3553, 10243, 33071);
         try {
-            inputStreamLoadFile = this.mUseRootDirectory ? FileWrapper.loadFile(this.mFilePath) : getClass().getResourceAsStream(this.mFilePath);
+            inputStreamLoadFile = this.mUseRootDirectory ? FileWrapper.loadFile(this.mFilePath) : AndroidAssetLoader.open(this.mFilePath);
         } catch (Exception e) {
             System.out.println("OGLTexture.load() - error " + e);
             inputStreamLoadFile = null;
@@ -179,7 +184,45 @@ public class OGLTexture {
         this.mID = iCreateTextureID;
     }
 
+    public Texture getGdxTexture() {
+        if (this.mGdxTexture == null && Gdx.files != null) {
+            loadGdx();
+        }
+        return this.mGdxTexture;
+    }
+
+    public void loadGdx() {
+        if (this.mGdxTexture != null || Gdx.files == null) {
+            return;
+        }
+        String assetPath = this.mFilePath;
+        if (assetPath.startsWith("/assets/")) {
+            assetPath = assetPath.substring("/assets/".length());
+        } else if (assetPath.startsWith("/")) {
+            assetPath = assetPath.substring(1);
+        }
+        FileHandle handle = Gdx.files.internal(assetPath);
+        if (handle.exists()) {
+            this.mGdxTexture = new Texture(handle);
+            this.mWidth = this.mGdxTexture.getWidth();
+            this.mHeight = this.mGdxTexture.getHeight();
+            this.mID = this.mGdxTexture.getTextureObjectHandle();
+        }
+    }
+
+    public void unloadGdx() {
+        if (this.mGdxTexture != null) {
+            this.mGdxTexture.dispose();
+            this.mGdxTexture = null;
+            this.mID = -1;
+        }
+    }
+
     public void unload(GL11 gl11) {
+        unloadGdx();
+        if (gl11 == null) {
+            return;
+        }
         if (smUnloadTextureNameBuffer == null) {
             smUnloadTextureNameBuffer = BufferUtils.createIntBuffer(1);
         }

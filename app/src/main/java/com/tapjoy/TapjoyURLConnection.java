@@ -49,17 +49,16 @@ public class TapjoyURLConnection {
                             break;
                         }
                         sb.append(line + '\n');
-                        TapjoyLog.e(TAPJOY_URL_CONNECTION, "Exception: " + e.toString());
-                        return string;
                     }
+                    String string = sb.toString();
                     TapjoyLog.i(TAPJOY_URL_CONNECTION, "--------------------");
                     TapjoyLog.i(TAPJOY_URL_CONNECTION, "response size: " + string.length());
                     TapjoyLog.i(TAPJOY_URL_CONNECTION, "response: ");
                     TapjoyLog.i(TAPJOY_URL_CONNECTION, "" + string);
                     TapjoyLog.i(TAPJOY_URL_CONNECTION, "--------------------");
+                    return string;
                 } catch (Exception e2) {
-                    e = e2;
-                    TapjoyLog.e(TAPJOY_URL_CONNECTION, "Exception: " + e.toString());
+                    TapjoyLog.e(TAPJOY_URL_CONNECTION, "Exception: " + e2.toString());
                 }
                 string = sb.toString();
             } catch (Exception e3) {

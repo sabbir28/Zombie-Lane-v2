@@ -26,6 +26,7 @@ public class ZombieGdxGame extends ApplicationAdapter {
     private boolean engineActive = false;
     private boolean loadingComplete = false;
     private int loadingStep = 0;
+    private int frameCounter = 0;
     private boolean wasTouched = false;
 
     @Override
@@ -127,7 +128,7 @@ public class ZombieGdxGame extends ApplicationAdapter {
                 if (loadingStep >= 100) {
                     loadingComplete = true;
                     try {
-                        if (engine.getState() == 0) {
+                        if (engine.getState() != 2) {
                             engine.changeState(2);
                         }
                         engineStatus = "Engine: RUNNING (state=" + engine.getState() + ")";
@@ -146,6 +147,12 @@ public class ZombieGdxGame extends ApplicationAdapter {
                     engine.doDraw();
                     engine.doPostDraw();
                     GdxOGLBackend.endFrame();
+                    frameCounter++;
+                    if (frameCounter == 1 || frameCounter % 120 == 0) {
+                        Gdx.app.log("ZombieGdx", "Frame #" + frameCounter + " state=" + engine.getState()
+                                + " texDraws=" + GdxOGLBackend.getTexDrawCount()
+                                + " rectDraws=" + GdxOGLBackend.getRectDrawCount());
+                    }
                     return;
                 } catch (Throwable t) {
                     GdxOGLBackend.endFrame();

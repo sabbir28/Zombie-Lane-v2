@@ -167,6 +167,7 @@ public class ObjectLoader {
                                 zombieCharacter = zombieCharacterCreateZombie;
                             }
                         } else {
+                            zombieCharacter = null;
                             LootObject lootObjectCreateLoot = scene.createLoot(destructibleItem, x, y);
                             lootObjectCreateLoot.setID(i);
                             if (i6 >= 0) {

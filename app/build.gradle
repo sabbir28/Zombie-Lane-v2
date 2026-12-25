@@ -11,8 +11,8 @@ android {
         minSdk 9
         //noinspection ExpiringTargetSdkVersion,ExpiredTargetSdkVersion
         targetSdk 34
-        versionCode 10330
-        versionName "1.0.33"
+        versionCode 10340
+        versionName "1.0.34"
         useLibrary 'org.apache.http.legacy'
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"

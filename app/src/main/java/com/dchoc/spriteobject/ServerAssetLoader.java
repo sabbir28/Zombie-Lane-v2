@@ -20,6 +20,11 @@ public class ServerAssetLoader implements ServerAssetListener {
     private boolean mLoadingStopped = false;
 
     public static void init() {
+        smEnabled = false;
+        return;
+    }
+
+    private static void initUnused() {
         if (!DeviceWrapper.useHDGraphics()) {
             smEnabled = false;
             return;

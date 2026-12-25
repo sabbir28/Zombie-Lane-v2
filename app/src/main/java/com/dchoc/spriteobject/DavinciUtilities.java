@@ -1140,7 +1140,6 @@ public class DavinciUtilities {
             }
         } catch (EOFException e) {
         }
-        return iArr;
     }
 
     public static void releaseUnreferencedImages() {

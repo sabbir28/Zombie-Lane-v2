@@ -73,12 +73,6 @@ public class DCRenderer implements GLSurfaceView.Renderer {
             gl11.glClear(16384);
             gl11.glEnable(CsvIDs.CSVID_OBJECTIVE255);
         }
-        if (MIDlet.isPaused()) {
-            mGLReady = false;
-            smUnloadTextures.clear();
-            return;
-        }
-        mGLReady = true;
         if (smLoadTextures != null && smLoadTextures.size() > 0) {
             synchronized (smProcessingTexturesLock) {
                 for (OGLTexture oGLTexture : smLoadTextures) {
@@ -90,6 +84,12 @@ public class DCRenderer implements GLSurfaceView.Renderer {
                 }
             }
         }
+        if (MIDlet.isPaused()) {
+            mGLReady = false;
+            smUnloadTextures.clear();
+            return;
+        }
+        mGLReady = true;
         gl11.glMatrixMode(5889);
         gl11.glLoadIdentity();
         GLU.gluOrtho2D(gl11, 0.0f, this._width, 0.0f, _height);

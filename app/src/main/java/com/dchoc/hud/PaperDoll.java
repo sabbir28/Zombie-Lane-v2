@@ -125,7 +125,6 @@ public class PaperDoll {
                         i8 = i9 + 1;
                     }
                 }
-                i6 = i7 + 1;
             }
         }
         if (item != null && item.getColorModification() != -8355712) {

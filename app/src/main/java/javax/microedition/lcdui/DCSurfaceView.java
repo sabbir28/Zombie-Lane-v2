@@ -44,7 +44,7 @@ public class DCSurfaceView extends GLSurfaceView implements View.OnTouchListener
         getHolder().setFormat(1);
         this.mRenderer = new DCRenderer(context, displayable);
         setRenderer(this.mRenderer);
-        setRenderMode(0);
+        setRenderMode(1);
         setOnTouchListener(this);
     }
 

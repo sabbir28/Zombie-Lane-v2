@@ -269,6 +269,10 @@ public final class AMagicBox {
         this.storeCRMHandler.post(new Runnable() { // from class: com.dchoc.amagicbox.AMagicBox.1
             @Override // java.lang.Runnable
             public void run() {
+            return;
+        }
+
+        private void runUnused() {
                 if (AMagicBox.logEnabled) {
                     Log.i(AMagicBox.TAG, AMagicBox.this.storeCRMEventHandlerThread.getName() + " is quitting..");
                 }
@@ -281,6 +285,10 @@ public final class AMagicBox {
         this.enqueueFedHandler.post(new Runnable() { // from class: com.dchoc.amagicbox.AMagicBox.2
             @Override // java.lang.Runnable
             public void run() {
+            return;
+        }
+
+        private void runUnused() {
                 if (AMagicBox.logEnabled) {
                     Log.i(AMagicBox.TAG, AMagicBox.this.enqueuFedEventHandlerThread.getName() + " is quitting..");
                 }
@@ -335,6 +343,10 @@ public final class AMagicBox {
 
         @Override // java.lang.Thread, java.lang.Runnable
         public void run() {
+            return;
+        }
+
+        private void runUnused() {
             while (this.isAlive) {
                 try {
                     if (!this.isSending) {
@@ -463,6 +475,10 @@ public final class AMagicBox {
 
         @Override // java.lang.Thread, java.lang.Runnable
         public void run() {
+            return;
+        }
+
+        private void runUnused() {
             while (this.isAlive) {
                 try {
                     if (!this.isSending) {
@@ -604,6 +620,10 @@ public final class AMagicBox {
 
         @Override // java.lang.Runnable
         public void run() {
+            return;
+        }
+
+        private void runUnused() {
             String url = AMagicBox.this.getProtocol() + AMagicBox.getHost(Constants.Service.CRM, AMagicBox.this.env) + Constants.CRM_CONFIG_API;
             HttpResult resp = new AMBHttpClient().httpGet(url, 5000, "CRM Config check");
             if (resp.getStatusCode() == 200) {
@@ -672,6 +692,10 @@ public final class AMagicBox {
 
         @Override // java.lang.Runnable
         public void run() {
+            return;
+        }
+
+        private void runUnused() {
             try {
                 AMagicBox.this.eventsQueue.enqueue(this.evt);
                 if (AMagicBox.logEnabled) {
@@ -692,6 +716,10 @@ public final class AMagicBox {
 
         @Override // java.lang.Runnable
         public void run() {
+            return;
+        }
+
+        private void runUnused() {
             try {
                 AMagicBox.this.federalQueue.offer(this.fedJob);
                 if (AMagicBox.logEnabled) {

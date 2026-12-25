@@ -122,6 +122,10 @@ public class FederalInterface {
 
     /* JADX INFO: Access modifiers changed from: private */
     public static void startSessionInFed() {
+        return;
+    }
+
+    private static void startSessionInFedUnused() {
         String deviceId = null;
         try {
             deviceId = ((TelephonyManager) MIDlet.getMIDletInstance().getSystemService("phone")).getDeviceId();

@@ -2178,7 +2178,6 @@ public class DCiDead extends DChocMIDlet implements ApplicationControl {
     }
 
     public static void initializeLoadingScreen() {
-        if (true) return;
         smLoadingScreen = new SpriteObject(DavinciUtilities.loadAnimation(ResourceIDs.ANM_SPLASH_SCREEN, true, 0));
         if (smResumeScreen == null) {
             smResumeScreen = new SpriteObject(DavinciUtilities.loadAnimation(ResourceIDs.ANM_SPLASH_SCREEN, true, 0));

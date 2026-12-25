@@ -52,7 +52,9 @@ public class DCRenderer implements GLSurfaceView.Renderer {
     }
 
     public static void sleepUntilTexturesLoaded() {
-        while (smLoadTextures.size() > 0) {
+        int retries = 0;
+        while (smLoadTextures.size() > 0 && retries < 10) {
+            retries++;
             try {
                 Thread.sleep(50L);
             } catch (Exception e) {

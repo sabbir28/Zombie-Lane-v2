@@ -56,7 +56,7 @@ public class AssetServerPackageLoader implements IHTTPResponseListener {
     private static boolean smGotResponse = false;
     private static boolean smErrorOccurred = false;
     private static boolean smGotHTTPOKResponse = false;
-    private static boolean smSkip = false;
+    private static boolean smSkip = true;
     private static AssetServerPackageLoader smInstance = null;
     private static String smPackageBaseName = new String("package");
     private static String smUnzippedPackageMarkerName = new String("unzippedPackage");

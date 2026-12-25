@@ -99,6 +99,7 @@ public class FlowProcessor {
     }
 
     private void activateNextState() {
+        android.util.Log.i("ZombieInit", "FlowProcessor.activateNextState: " + this.mCurrentState + " -> " + this.mNextState);
         if (this.mNextState < 0 || this.mNextState >= this.mStateGroups.length) {
             return;
         }

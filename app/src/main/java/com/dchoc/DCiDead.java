@@ -2079,6 +2079,7 @@ public class DCiDead extends DChocMIDlet implements ApplicationControl {
             resetTimer();
             return;
         }
+        android.util.Log.i("ZombieInit", "loadingStep=" + this.mLoadingCounter + "/" + this.mMaxLoadingCount);
         switch (this.mLoadingCounter) {
             case 0:
                 if (AssetServerPackageLoader.smScheduleDownload) {

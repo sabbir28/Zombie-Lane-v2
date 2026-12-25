@@ -13,6 +13,7 @@
         <activity
             android:label="@string/app_name"
             android:name="com.dchoc.DCiDead"
+            android:exported="true"
             android:screenOrientation="landscape"
             android:configChanges="orientation|keyboardHidden|keyboard">
             <intent-filter>
@@ -48,7 +49,9 @@
         <service android:name="com.dchoc.BillingService"/>
         <service android:name="com.dchoc.AllJoynService"/>
         <service android:name="org.alljoyn.bus.alljoyn.BundleDaemonService"/>
-        <receiver android:name="com.dchoc.BillingReceiver">
+        <receiver
+            android:name="com.dchoc.BillingReceiver"
+            android:exported="true">
             <intent-filter>
                 <action android:name="com.android.vending.billing.IN_APP_NOTIFY"/>
                 <action android:name="com.android.vending.billing.RESPONSE_CODE"/>

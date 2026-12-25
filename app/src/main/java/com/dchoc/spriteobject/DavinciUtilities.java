@@ -1,4 +1,4 @@
-package com.dchoc.spriteobject;
+﻿package com.dchoc.spriteobject;
 
 import android.support.v4.view.MotionEventCompat;
 import android.support.v4.view.ViewCompat;
@@ -109,7 +109,6 @@ public class DavinciUtilities {
     private static int[] smBundleStates;
     private static byte[] smBundleType;
     private static int[] smBundleVersions;
-    private static int[] smCrcTable;
     public static int smCurrentLoadingStep;
     private static Hashtable smImageCache;
     private static int[] smImageHandles;
@@ -152,18 +151,6 @@ public class DavinciUtilities {
             swap(smImageHandles, i6, i6 - 5, 5);
             i6 -= 5;
         }
-    }
-
-    private static int adler32(byte[] bArr, int i, int i2, int i3) {
-        int i4 = i3 >>> 16;
-        int i5 = 65535 & i3;
-        int i6 = i2 + i;
-        while (i < i6) {
-            i5 = (i5 + (bArr[i] & 255)) % 65521;
-            i4 = (i4 + i5) % 65521;
-            i++;
-        }
-        return i5 + (i4 << 16);
     }
 
     private static void animRefChange(int i, int i2) {
@@ -252,289 +239,8 @@ public class DavinciUtilities {
         smImageHandlesSize = 0;
     }
 
-    private static int crc32(byte[] bArr, int i, int i2) {
-        if (smCrcTable == null) {
-            smCrcTable = new int[256];
-            for (int i3 = 0; i3 < 256; i3++) {
-                int i4 = i3;
-                for (int i5 = 0; i5 < 8; i5++) {
-                    i4 = (i4 & 1) != 0 ? (i4 >>> 1) ^ (-306674912) : i4 >>> 1;
-                    smCrcTable[i3] = i4;
-                }
-            }
-        }
-        int i6 = -1;
-        int i7 = i2 + i;
-        while (i < i7) {
-            i6 = (i6 >>> 8) ^ smCrcTable[(bArr[i] ^ i6) & 255];
-            i++;
-        }
-        return i6 ^ (-1);
-    }
-
     public static byte[] createPng(int[] iArr, byte[] bArr, int i, int i2, int i3, int i4, int i5, int i6) {
-        int i7;
-        int i8;
-        int length;
-        int i9;
-        int i10;
-        boolean z = (i5 & 1) != 0;
-        boolean z2 = (i5 & 2) != 0;
-        boolean z3 = i3 == -1 && i4 != 0;
-        if (i3 == -1) {
-            i7 = 1;
-            i8 = 1;
-            length = (iArr.length * 3) + 4 + 4 + 4 + 1 + 4 + 4 + 4;
-        } else if (i3 == 254) {
-            i7 = 3;
-            i8 = 4;
-            length = 0;
-        } else {
-            i7 = 4;
-            i8 = 4;
-            length = 0;
-        }
-        int i11 = (i * i6) >> 10;
-        if (i11 <= 0) {
-            i11 = 1;
-        }
-        int i12 = (i2 * i6) >> 10;
-        if (i12 <= 0) {
-            i12 = 1;
-        }
-        int i13 = 65531 - (65531 % ((i11 * i8) + 1));
-        int i14 = (i11 * i12 * i8) + i12;
-        int i15 = ((i14 - 1) / i13) + 1;
-        int i16 = (i15 * 5) + i14 + 6;
-        byte[] bArr2 = new byte[length + i16 + 57];
-        bArr2[0] = -119;
-        bArr2[1] = 80;
-        bArr2[2] = 78;
-        bArr2[3] = 71;
-        bArr2[4] = 13;
-        bArr2[5] = 10;
-        bArr2[6] = 26;
-        bArr2[7] = 10;
-        bArr2[11] = 13;
-        bArr2[12] = 73;
-        bArr2[13] = 72;
-        bArr2[14] = 68;
-        bArr2[15] = 82;
-        bArr2[18] = (byte) (i11 >> 8);
-        bArr2[19] = (byte) i11;
-        bArr2[22] = (byte) (i12 >> 8);
-        bArr2[23] = (byte) i12;
-        bArr2[24] = 8;
-        bArr2[25] = (byte) (i3 == -1 ? 3 : 6);
-        int iCrc32 = crc32(bArr2, 12, 17);
-        bArr2[29] = (byte) (iCrc32 >> 24);
-        bArr2[30] = (byte) (iCrc32 >> 16);
-        bArr2[31] = (byte) (iCrc32 >> 8);
-        bArr2[32] = (byte) iCrc32;
-        int i17 = 33;
-        if (i3 == -1) {
-            int length2 = iArr.length * 3;
-            bArr2[35] = (byte) (length2 >> 8);
-            bArr2[36] = (byte) length2;
-            bArr2[37] = 80;
-            bArr2[38] = 76;
-            bArr2[39] = 84;
-            bArr2[40] = 69;
-            int i18 = 41;
-            for (int i19 = 0; i19 < iArr.length; i19++) {
-                int i20 = i18 + 1;
-                bArr2[i18] = (byte) (iArr[i19] >> 16);
-                int i21 = i20 + 1;
-                bArr2[i20] = (byte) (iArr[i19] >> 8);
-                i18 = i21 + 1;
-                bArr2[i21] = (byte) iArr[i19];
-            }
-            int iCrc33 = crc32(bArr2, (i18 - length2) - 4, length2 + 4);
-            int i22 = i18 + 1;
-            bArr2[i18] = (byte) (iCrc33 >>> 24);
-            int i23 = i22 + 1;
-            bArr2[i22] = (byte) (iCrc33 >>> 16);
-            int i24 = i23 + 1;
-            bArr2[i23] = (byte) (iCrc33 >>> 8);
-            bArr2[i24] = (byte) iCrc33;
-            int i25 = i24 + 1 + 3;
-            int i26 = i25 + 1;
-            bArr2[i25] = 1;
-            int i27 = i26 + 1;
-            bArr2[i26] = 116;
-            int i28 = i27 + 1;
-            bArr2[i27] = 82;
-            int i29 = i28 + 1;
-            bArr2[i28] = 78;
-            bArr2[i29] = 83;
-            int i30 = i29 + 1 + 1;
-            int iCrc34 = crc32(bArr2, i30 - 5, 5);
-            int i31 = i30 + 1;
-            bArr2[i30] = (byte) (iCrc34 >>> 24);
-            int i32 = i31 + 1;
-            bArr2[i31] = (byte) (iCrc34 >>> 16);
-            int i33 = i32 + 1;
-            bArr2[i32] = (byte) (iCrc34 >>> 8);
-            i17 = i33 + 1;
-            bArr2[i33] = (byte) iCrc34;
-        }
-        int i34 = i17 + 1;
-        bArr2[i17] = (byte) (i16 >> 24);
-        int i35 = i34 + 1;
-        bArr2[i34] = (byte) (i16 >> 16);
-        int i36 = i35 + 1;
-        bArr2[i35] = (byte) (i16 >> 8);
-        int i37 = i36 + 1;
-        bArr2[i36] = (byte) i16;
-        int i38 = i37 + 1;
-        bArr2[i37] = 73;
-        int i39 = i38 + 1;
-        bArr2[i38] = 68;
-        int i40 = i39 + 1;
-        bArr2[i39] = 65;
-        int i41 = i40 + 1;
-        bArr2[i40] = 84;
-        int i42 = i41 + 1;
-        bArr2[i41] = 120;
-        int i43 = i42 + 1;
-        bArr2[i42] = 1;
-        int iAdler32 = 1;
-        int i44 = 0;
-        boolean z4 = i6 == 1024 && i5 == 0 && z3;
-        int i45 = i8 * i11;
-        int i46 = 0;
-        int i47 = i13;
-        while (i46 < i15) {
-            if (i46 == i15 - 1) {
-                bArr2[i43] = 1;
-                i47 = ((i14 - 1) % i13) + 1;
-            }
-            int i48 = i43 + 1;
-            int i49 = i48 + 1;
-            bArr2[i48] = (byte) i47;
-            int i50 = i49 + 1;
-            bArr2[i49] = (byte) (i47 >> 8);
-            int i51 = i47 ^ 65535;
-            int i52 = i50 + 1;
-            bArr2[i50] = (byte) i51;
-            i43 = i52 + 1;
-            bArr2[i52] = (byte) (i51 >> 8);
-            int i53 = 0;
-            while (i44 < i12 && i53 < i47) {
-                int i54 = i53 + 1;
-                int i55 = i43 + 1;
-                int i56 = z2 ? (i12 - i44) - 1 : i44;
-                if (i6 != 1024) {
-                    i56 = (i56 << 10) / i6;
-                }
-                int i57 = (i56 * i * i7) + i4;
-                if (i3 != -1 || i6 != 1024) {
-                    int i58 = 0;
-                    while (i58 < i11) {
-                        int i59 = z ? (i11 - i58) - 1 : i58;
-                        if (i6 != 1024) {
-                            i59 = (i59 << 10) / i6;
-                        }
-                        int i60 = i57 + (i59 * i7);
-                        int i61 = i55 + 1;
-                        bArr2[i55] = bArr[i60];
-                        if (i3 != -1) {
-                            int i62 = i61 + 1;
-                            int i63 = i60 + 1;
-                            bArr2[i61] = bArr[i63];
-                            int i64 = i62 + 1;
-                            int i65 = i63 + 1;
-                            bArr2[i62] = bArr[i65];
-                            int i66 = i64 + 1;
-                            bArr2[i64] = i3 == 255 ? bArr[i65 + 1] : (byte) -1;
-                            i61 = i66;
-                        }
-                        i58++;
-                        i55 = i61;
-                    }
-                    i10 = i55;
-                } else if (z) {
-                    int i67 = (i57 + i11) - 1;
-                    i10 = i55;
-                    int i68 = i11;
-                    while (true) {
-                        i68--;
-                        if (i68 >= 0) {
-                            bArr2[i10] = bArr[i67];
-                            i67--;
-                            i10++;
-                        }
-                    }
-                } else {
-                    int i69 = i57;
-                    i10 = i55;
-                    int i70 = i11;
-                    while (true) {
-                        i70--;
-                        if (i70 >= 0) {
-                            bArr2[i10] = bArr[i69];
-                            i69++;
-                            i10++;
-                        }
-                    }
-                }
-                i44++;
-                i43 = i10;
-                i53 = i54 + i45;
-            }
-            i46++;
-            iAdler32 = !z4 ? adler32(bArr2, i43 - i47, i47, iAdler32) : iAdler32;
-        }
-        if (z4) {
-            int i71 = i43 + 1;
-            bArr2[i43] = bArr[2];
-            int i72 = i71 + 1;
-            bArr2[i71] = bArr[3];
-            int i73 = i72 + 1;
-            bArr2[i72] = bArr[4];
-            int i74 = i73 + 1;
-            bArr2[i73] = bArr[5];
-            int i75 = i74 + 1;
-            bArr2[i74] = bArr[6];
-            int i76 = i75 + 1;
-            bArr2[i75] = bArr[7];
-            i9 = i76 + 1;
-            bArr2[i76] = bArr[8];
-            bArr2[i9] = bArr[9];
-        } else {
-            int i77 = i43 + 1;
-            bArr2[i43] = (byte) (iAdler32 >>> 24);
-            int i78 = i77 + 1;
-            bArr2[i77] = (byte) (iAdler32 >>> 16);
-            int i79 = i78 + 1;
-            bArr2[i78] = (byte) (iAdler32 >>> 8);
-            int i80 = i79 + 1;
-            bArr2[i79] = (byte) iAdler32;
-            int iCrc35 = crc32(bArr2, i37, i80 - i37);
-            int i81 = i80 + 1;
-            bArr2[i80] = (byte) (iCrc35 >>> 24);
-            int i82 = i81 + 1;
-            bArr2[i81] = (byte) (iCrc35 >>> 16);
-            i9 = i82 + 1;
-            bArr2[i82] = (byte) (iCrc35 >>> 8);
-            bArr2[i9] = (byte) iCrc35;
-        }
-        int i83 = i9 + 5;
-        int i84 = i83 + 1;
-        bArr2[i83] = 73;
-        int i85 = i84 + 1;
-        bArr2[i84] = 69;
-        int i86 = i85 + 1;
-        bArr2[i85] = 78;
-        int i87 = i86 + 1;
-        bArr2[i86] = 68;
-        int i88 = i87 + 1;
-        bArr2[i87] = -82;
-        int i89 = i88 + 1;
-        bArr2[i88] = 66;
-        bArr2[i89] = 96;
-        bArr2[i89 + 1] = -126;
-        return bArr2;
+        return PngEncoder.createPng(iArr, bArr, i, i2, i3, i4, i5, i6);
     }
 
     public static void fillEllipse(Graphics graphics, int i, int i2, int i3, int i4) {
@@ -562,7 +268,7 @@ public class DavinciUtilities {
     }
 
     public static void freeCRCTable() {
-        smCrcTable = null;
+        PngEncoder.freeCRCTable();
     }
 
     public static void freeImageResources() {

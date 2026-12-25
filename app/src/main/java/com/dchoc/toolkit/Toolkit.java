@@ -35,7 +35,6 @@ import javax.microedition.media.control.MIDIControl;
 import javax.microedition.media.control.RateControl;
 import javax.microedition.media.control.VolumeControl;
 import javax.microedition.midlet.MIDlet;
-import javax.microedition.rms.RecordStore;
 
 /* JADX INFO: loaded from: classes.dex */
 public final class Toolkit extends GameCanvas implements PlayerListener {
@@ -673,7 +672,7 @@ public final class Toolkit extends GameCanvas implements PlayerListener {
             int i3 = 65535 & i;
             if (i2 == 0) {
                 try {
-                    InputStream resourceAsStream = sm_instance.getClass().getResourceAsStream(smResourcePath + i3);
+                    InputStream resourceAsStream = AndroidAssetLoader.open(smResourcePath + i3);
                     if (resourceAsStream != null) {
                         ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
                         for (int i4 = resourceAsStream.read(); i4 != -1; i4 = resourceAsStream.read()) {
@@ -710,7 +709,7 @@ public final class Toolkit extends GameCanvas implements PlayerListener {
                 }
                 resourceAsStream = fileInputStreamLoadFile;
             } else {
-                resourceAsStream = sm_instance.getClass().getResourceAsStream(smResourcePath + str);
+                resourceAsStream = AndroidAssetLoader.open(smResourcePath + str);
             }
             ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
             for (int i = resourceAsStream.read(); i != -1; i = resourceAsStream.read()) {
@@ -739,7 +738,7 @@ public final class Toolkit extends GameCanvas implements PlayerListener {
             return getResourceBytesFromLoadedFile(i3, sm_loadedFileData);
         }
         try {
-            InputStream resourceAsStream = sm_instance.getClass().getResourceAsStream(smResourcePath + Integer.toString(i3));
+            InputStream resourceAsStream = AndroidAssetLoader.open(smResourcePath + Integer.toString(i3));
             bArr = new byte[resourceAsStream.available()];
             for (int i4 = resourceAsStream.read(bArr, 0, bArr.length); i4 < bArr.length; i4 += resourceAsStream.read(bArr, i4, bArr.length - i4)) {
             }
@@ -756,7 +755,7 @@ public final class Toolkit extends GameCanvas implements PlayerListener {
             return null;
         }
         try {
-            InputStream resourceAsStream = sm_instance.getClass().getResourceAsStream(smResourcePath + str);
+            InputStream resourceAsStream = AndroidAssetLoader.open(smResourcePath + str);
             ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
             for (int i = resourceAsStream.read(); i != -1; i = resourceAsStream.read()) {
                 byteArrayOutputStream.write(i);
@@ -1018,7 +1017,7 @@ public final class Toolkit extends GameCanvas implements PlayerListener {
             smResourcePath = "/assets/";
         }
         try {
-            InputStream resourceAsStream = sm_instance.getClass().getResourceAsStream(smResourcePath + PROPERTY_FILE_NAME);
+            InputStream resourceAsStream = AndroidAssetLoader.open(smResourcePath + PROPERTY_FILE_NAME);
             if (resourceAsStream != null) {
                 DataInputStream dataInputStream = new DataInputStream(resourceAsStream);
                 while (true) {
@@ -1173,7 +1172,7 @@ public final class Toolkit extends GameCanvas implements PlayerListener {
                 switch (sm_dataSource) {
                     case 0:
                         sm_loadedFileData = new byte[4];
-                        InputStream resourceAsStream = sm_instance.getClass().getResourceAsStream(smResourcePath + str);
+                        InputStream resourceAsStream = AndroidAssetLoader.open(smResourcePath + str);
                         if (resourceAsStream != null) {
                             resourceAsStream.read(sm_loadedFileData, 0, 4);
                             int resourceInt = getResourceInt(0, sm_loadedFileData);
@@ -1353,15 +1352,7 @@ public final class Toolkit extends GameCanvas implements PlayerListener {
     }
 
     public static byte[] readRecord(String str) {
-        byte[] record = null;
-        try {
-            RecordStore recordStoreOpenRecordStore = RecordStore.openRecordStore(str, false);
-            record = recordStoreOpenRecordStore.getRecord(1);
-            recordStoreOpenRecordStore.closeRecordStore();
-            return record;
-        } catch (Exception e) {
-            return record;
-        }
+        return AndroidStorage.readRecord(str);
     }
 
     public static DChocByteArray readRecordByteArray(String str) {
@@ -1846,33 +1837,11 @@ public final class Toolkit extends GameCanvas implements PlayerListener {
     }
 
     public static void writeRecord(String str, byte[] bArr) {
-        try {
-            RecordStore.deleteRecordStore(str);
-        } catch (Exception e) {
-        }
-        if (bArr != null) {
-            try {
-                RecordStore recordStoreOpenRecordStore = RecordStore.openRecordStore(str, true);
-                recordStoreOpenRecordStore.addRecord(bArr, 0, bArr.length);
-                recordStoreOpenRecordStore.closeRecordStore();
-            } catch (Exception e2) {
-            }
-        }
+        AndroidStorage.writeRecord(str, bArr);
     }
 
     public static void writeRecord(String str, byte[] bArr, int i) {
-        try {
-            RecordStore.deleteRecordStore(str);
-        } catch (Exception e) {
-        }
-        if (bArr != null) {
-            try {
-                RecordStore recordStoreOpenRecordStore = RecordStore.openRecordStore(str, true);
-                recordStoreOpenRecordStore.addRecord(bArr, 0, bArr.length);
-                recordStoreOpenRecordStore.closeRecordStore();
-            } catch (Exception e2) {
-            }
-        }
+        AndroidStorage.writeRecord(str, bArr);
     }
 
     public static void writeRecordByteArray(String str, DChocByteArray dChocByteArray, int i) {

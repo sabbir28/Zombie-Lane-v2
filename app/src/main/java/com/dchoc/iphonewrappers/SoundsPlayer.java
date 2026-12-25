@@ -43,7 +43,10 @@ public class SoundsPlayer {
         }
         if (playerCreatePlayer != null) {
             playerCreatePlayer.setLoopCount(i2);
-            playerCreatePlayer.start();
+            try {
+                playerCreatePlayer.start();
+            } catch (Exception ignored) {
+            }
         }
         if (i4 == 1) {
             smCurrentMusic = playerCreatePlayer;

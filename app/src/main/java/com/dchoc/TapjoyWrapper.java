@@ -98,8 +98,10 @@ public class TapjoyWrapper implements TapjoyDisplayAdNotifier, TapjoyEarnedPoint
     }
 
     public void getEarnedPoints() {
-        Log.i(">>>>>>>>>>>>>iDead", "GET UPDATED TAP-POINTS<<<<<<<<<<<<<<");
-        TapjoyConnect.getTapjoyConnectInstance().getTapPoints(this);
+        TapjoyConnect instance = TapjoyConnect.getTapjoyConnectInstance();
+        if (instance != null) {
+            instance.getTapPoints(this);
+        }
     }
 
     @Override // com.tapjoy.TapjoySpendPointsNotifier

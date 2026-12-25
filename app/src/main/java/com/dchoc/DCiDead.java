@@ -2208,10 +2208,7 @@ public class DCiDead extends DChocMIDlet implements ApplicationControl {
 
     /* JADX INFO: Access modifiers changed from: private */
     public static void progressDialogShow() {
-        if (smProgressDialog != null) {
-            smProgressDialog.show();
-            smProgressDialogShown = true;
-        }
+        smProgressDialogShown = false;
     }
 
     /* JADX INFO: Access modifiers changed from: private */

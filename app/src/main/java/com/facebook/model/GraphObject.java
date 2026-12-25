@@ -67,7 +67,7 @@ public interface GraphObject {
             @Override // com.facebook.model.GraphObjectList
             public final <U extends GraphObject> GraphObjectList<U> castToListOf(Class<U> cls) {
                 if (GraphObject.class.isAssignableFrom(this.itemType)) {
-                    return cls.isAssignableFrom(this.itemType) ? this : Factory.createList(this.state, cls);
+                    return cls.isAssignableFrom(this.itemType) ? (GraphObjectList<U>) this : Factory.createList(this.state, cls);
                 }
                 throw new FacebookGraphObjectException("Can't cast GraphObjectCollection of non-GraphObject type " + this.itemType);
             }

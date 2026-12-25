@@ -82,6 +82,7 @@ public class WebViewAppLinkResolver implements AppLinkResolver {
                         ((HttpURLConnection) connection).disconnect();
                     }
                 }
+                return null;
             }
         }).onSuccessTask(new Continuation<Void, Task<JSONArray>>() { // from class: bolts.WebViewAppLinkResolver.2
             /* JADX WARN: Can't rename method to resolve collision */

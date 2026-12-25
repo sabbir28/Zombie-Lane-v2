@@ -169,10 +169,13 @@ public class ObjectLoader {
                         } else {
                             LootObject lootObjectCreateLoot = scene.createLoot(destructibleItem, x, y);
                             lootObjectCreateLoot.setID(i);
-                            zombieCharacter = lootObjectCreateLoot;
                             if (i6 >= 0) {
                                 lootObjectCreateLoot.setHealth(i6);
-                                zombieCharacter = lootObjectCreateLoot;
+                            }
+                            int rewardExtraType = destructibleItem.getRewardExtraType();
+                            int[][] rewardExtraItems = destructibleItem.getRewardExtraItems();
+                            if (rewardExtraType != -1 && rewardExtraItems != null) {
+                                lootObjectCreateLoot.setRewardItem(ItemManager.calculateItem(rewardExtraType, rewardExtraItems));
                             }
                         }
                         if (zombieCharacter != null) {

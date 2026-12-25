@@ -340,7 +340,7 @@ class LoaderManagerImpl extends LoaderManager {
             Log.v(TAG, "initLoader in " + this + ": args=" + bundle);
         }
         if (loaderInfoCreateAndInstallLoader == null) {
-            loaderInfoCreateAndInstallLoader = createAndInstallLoader(i, bundle, loaderCallbacks);
+            loaderInfoCreateAndInstallLoader = createAndInstallLoader(i, bundle, (LoaderCallbacks<Object>) loaderCallbacks);
             if (DEBUG) {
                 Log.v(TAG, "  Created new loader " + loaderInfoCreateAndInstallLoader);
             }
@@ -348,7 +348,7 @@ class LoaderManagerImpl extends LoaderManager {
             if (DEBUG) {
                 Log.v(TAG, "  Re-using existing loader " + loaderInfoCreateAndInstallLoader);
             }
-            loaderInfoCreateAndInstallLoader.mCallbacks = loaderCallbacks;
+            loaderInfoCreateAndInstallLoader.mCallbacks = (LoaderCallbacks<Object>) loaderCallbacks;
         }
         if (loaderInfoCreateAndInstallLoader.mHaveData && this.mStarted) {
             loaderInfoCreateAndInstallLoader.callOnLoadFinished(loaderInfoCreateAndInstallLoader.mLoader, loaderInfoCreateAndInstallLoader.mData);
@@ -393,7 +393,7 @@ class LoaderManagerImpl extends LoaderManager {
                     if (DEBUG) {
                         Log.v(TAG, "  Enqueuing as new pending loader");
                     }
-                    loaderInfo.mPendingLoader = createLoader(i, bundle, loaderCallbacks);
+                    loaderInfo.mPendingLoader = createLoader(i, bundle, (LoaderCallbacks<Object>) loaderCallbacks);
                     return (Loader<D>) loaderInfo.mPendingLoader.mLoader;
                 }
             } else {
@@ -404,7 +404,7 @@ class LoaderManagerImpl extends LoaderManager {
                 this.mInactiveLoaders.put(i, loaderInfo);
             }
         }
-        return (Loader<D>) createAndInstallLoader(i, bundle, loaderCallbacks).mLoader;
+        return (Loader<D>) createAndInstallLoader(i, bundle, (LoaderCallbacks<Object>) loaderCallbacks).mLoader;
     }
 
     @Override // android.support.v4.app.LoaderManager

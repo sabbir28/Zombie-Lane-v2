@@ -15,14 +15,20 @@ public class LocalNotificationReceiver extends BroadcastReceiver {
     @Override // android.content.BroadcastReceiver
     public void onReceive(Context context, Intent intent) {
         NotificationManager notificationManager = (NotificationManager) context.getSystemService("notification");
-        Notification notification = new Notification(R.drawable.icon, "Zombie Lane", System.currentTimeMillis());
         Bundle extras = intent.getExtras();
         int i = extras.getInt("ID");
         String string = extras.getString("Title");
         String string2 = extras.getString("Description");
         Intent intent2 = new Intent(context, (Class<?>) DCiDead.class);
         intent2.setFlags(603979776);
-        notification.setLatestEventInfo(context, string, string2, PendingIntent.getActivity(context, i, intent2, 0));
+        Notification notification = new Notification.Builder(context)
+                .setSmallIcon(R.drawable.icon)
+                .setTicker("Zombie Lane")
+                .setContentTitle(string)
+                .setContentText(string2)
+                .setContentIntent(PendingIntent.getActivity(context, i, intent2, PendingIntent.FLAG_IMMUTABLE))
+                .setWhen(System.currentTimeMillis())
+                .build();
         notification.flags = 16;
         notification.defaults = -1;
         notificationManager.notify(i, notification);

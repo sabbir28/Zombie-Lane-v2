@@ -161,13 +161,13 @@ public class WebDialog extends Dialog {
         /* JADX WARN: Multi-variable type inference failed */
         public CONCRETE setOnCompleteListener(OnCompleteListener onCompleteListener) {
             this.listener = onCompleteListener;
-            return this;
+            return (CONCRETE) this;
         }
 
         /* JADX WARN: Multi-variable type inference failed */
         public CONCRETE setTheme(int i) {
             this.theme = i;
-            return this;
+            return (CONCRETE) this;
         }
     }
 
@@ -288,42 +288,42 @@ public class WebDialog extends Dialog {
 
         public FeedDialogBuilder setCaption(String str) {
             getParameters().putString(CAPTION_PARAM, str);
-            return this;
+            return (CONCRETE) this;
         }
 
         public FeedDialogBuilder setDescription(String str) {
             getParameters().putString(DESCRIPTION_PARAM, str);
-            return this;
+            return (CONCRETE) this;
         }
 
         public FeedDialogBuilder setFrom(String str) {
             getParameters().putString(FROM_PARAM, str);
-            return this;
+            return (CONCRETE) this;
         }
 
         public FeedDialogBuilder setLink(String str) {
             getParameters().putString(LINK_PARAM, str);
-            return this;
+            return (CONCRETE) this;
         }
 
         public FeedDialogBuilder setName(String str) {
             getParameters().putString("name", str);
-            return this;
+            return (CONCRETE) this;
         }
 
         public FeedDialogBuilder setPicture(String str) {
             getParameters().putString(PICTURE_PARAM, str);
-            return this;
+            return (CONCRETE) this;
         }
 
         public FeedDialogBuilder setSource(String str) {
             getParameters().putString(SOURCE_PARAM, str);
-            return this;
+            return (CONCRETE) this;
         }
 
         public FeedDialogBuilder setTo(String str) {
             getParameters().putString(TO_PARAM, str);
-            return this;
+            return (CONCRETE) this;
         }
     }
 
@@ -361,22 +361,22 @@ public class WebDialog extends Dialog {
 
         public RequestsDialogBuilder setData(String str) {
             getParameters().putString(DATA_PARAM, str);
-            return this;
+            return (CONCRETE) this;
         }
 
         public RequestsDialogBuilder setMessage(String str) {
             getParameters().putString(MESSAGE_PARAM, str);
-            return this;
+            return (CONCRETE) this;
         }
 
         public RequestsDialogBuilder setTitle(String str) {
             getParameters().putString(TITLE_PARAM, str);
-            return this;
+            return (CONCRETE) this;
         }
 
         public RequestsDialogBuilder setTo(String str) {
             getParameters().putString(TO_PARAM, str);
-            return this;
+            return (CONCRETE) this;
         }
     }
 

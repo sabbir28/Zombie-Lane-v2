@@ -24,7 +24,7 @@ public class RequestAsyncTask extends AsyncTask<Void, Void, List<Response>> {
                 Class<?>[] parameterTypes = method.getParameterTypes();
                 if (parameterTypes.length == 2 && parameterTypes[0] == Executor.class && parameterTypes[1].isArray()) {
                     executeOnExecutorMethod = method;
-                    return;
+                    break;
                 }
             }
         }

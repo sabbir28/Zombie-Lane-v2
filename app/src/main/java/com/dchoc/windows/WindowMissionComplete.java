@@ -47,8 +47,8 @@ public final class WindowMissionComplete extends Window {
         this.mRewardsText = new HUDAutoTextField(getCollisionBox(2));
         this.mRewardsText.setText(112, DCiDead.getFont(4));
         this.mRewardsText.setCentered(true, true);
-        spriteObjectArr[0].setAnimationFrame(3);
         SpriteObject[] spriteObjectArr = {AnimationsManager.loadShared(ResourceIDs.ANM_COLLECTIBLES_COINS), AnimationsManager.loadShared(ResourceIDs.ANM_COLLECTABLES_XP)};
+        spriteObjectArr[0].setAnimationFrame(3);
         spriteObjectArr[1].setAnimationFrame(3);
         this.mRewardIconsPanel = new HUDRewardsPanel(getCollisionBox(12), spriteObjectArr, DCiDead.getFont(3));
         this.mButtonOk = new HUDButton(HUDButton.BUTTON_WINDOW_MISSION_COMPLETE_CLOSE, this.mCollisions.getCollisionBox(6), 2);

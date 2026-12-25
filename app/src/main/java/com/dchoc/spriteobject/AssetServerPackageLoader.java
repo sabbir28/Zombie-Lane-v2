@@ -358,7 +358,7 @@ public class AssetServerPackageLoader implements IHTTPResponseListener {
         }
         boolean z = (jCurrentTimeMillis > 20000 && !smGotHTTPOKResponse) || smPercentageReceivedTimeWaited > 20000;
         if (smSkip || smGotResponse || z) {
-            return (!smGotResponse || smErrorOccurred || smSkip) ? false : true ? 0 : 2;
+            return (!smGotResponse || smErrorOccurred || smSkip) ? 2 : 0;
         }
         return 1;
     }

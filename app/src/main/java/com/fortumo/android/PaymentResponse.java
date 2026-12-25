@@ -20,4 +20,20 @@ public class PaymentResponse {
     public String getPriceCurrency() {
         return "USD";
     }
+
+    public String getCreditAmount() {
+        return "0";
+    }
+
+    public String getCreditName() {
+        return "";
+    }
+
+    public String getPaymentCode() {
+        return "";
+    }
+
+    public String getServiceId() {
+        return "";
+    }
 }

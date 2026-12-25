@@ -452,10 +452,6 @@ public class Session implements Serializable {
         }
 
         @Override // com.facebook.Session.AuthorizationRequest
-        public /* bridge */ /* synthetic */ AuthorizationRequest setPermissions(List list) {
-            return setPermissions((List<String>) list);
-        }
-
         @Override // com.facebook.Session.AuthorizationRequest
         public final OpenRequest setPermissions(List<String> list) {
             super.setPermissions(list);

@@ -152,11 +152,13 @@ public class TapjoyVideo {
                 BufferedInputStream bufferedInputStream;
                 File file;
                 Exception e;
-                BufferedInputStream bufferedInputStream2;
-                FileOutputStream fileOutputStream;
-                boolean z;
-                boolean z2;
-                FileOutputStream fileOutputStream2;
+                BufferedInputStream bufferedInputStream = null;
+                File file = null;
+                BufferedInputStream bufferedInputStream2 = null;
+                FileOutputStream fileOutputStream = null;
+                boolean z = false;
+                boolean z2 = false;
+                FileOutputStream fileOutputStream2 = null;
                 long jCurrentTimeMillis = System.currentTimeMillis();
                 FileOutputStream fileOutputStream3 = null;
                 File file2 = null;

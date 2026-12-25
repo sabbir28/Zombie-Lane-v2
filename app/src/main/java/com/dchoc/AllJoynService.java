@@ -288,7 +288,10 @@ public class AllJoynService extends Service {
     static {
         $assertionsDisabled = !AllJoynService.class.desiredAssertionStatus();
         Log.i(TAG, "System.loadLibrary(\"alljoyn_java\") is started");
-        System.loadLibrary("alljoyn_java");
+        try {
+            System.loadLibrary("alljoyn_java");
+        } catch (Throwable ignored) {
+        }
         Log.i(TAG, "System.loadLibrary(\"alljoyn_java\") is completed");
     }
 

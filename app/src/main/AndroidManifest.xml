@@ -14,15 +14,24 @@
         <uses-library android:name="org.apache.http.legacy" android:required="false"/>
         <activity
             android:label="@string/app_name"
+            android:name="com.dchoc.gdx.ZombieGdxLauncher"
+            android:exported="true"
+            android:screenOrientation="landscape"
+            android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|screenLayout">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:label="@string/app_name"
             android:name="com.dchoc.DCiDead"
             android:exported="true"
             android:screenOrientation="landscape"
             android:configChanges="orientation|keyboardHidden|keyboard">
             <intent-filter>
-                <action android:name="android.intent.action.MAIN"/>
-                <category android:name="android.intent.category.LAUNCHER"/>
                 <action android:name="com.transpera.sdk.android.videoad.Playvideo"/>
-                <category android:name="android.intent.category.EMBED"/>
+                <category android:name="com.transpera.sdk.android.videoad.EMBED"/>
             </intent-filter>
         </activity>
         <activity

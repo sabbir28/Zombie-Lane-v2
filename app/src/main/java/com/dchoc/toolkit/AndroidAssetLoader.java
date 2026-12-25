@@ -38,8 +38,8 @@ public final class AndroidAssetLoader {
         if (ctx != null) {
             try {
                 return ctx.getAssets().open(assetPath);
-            } catch (IOException e) {
-                Log.w("ZombieLine", "AssetManager.open failed for " + assetPath + ", trying classpath", e);
+            } catch (IOException ignored) {
+                // Missing optional assets (e.g. bundle_N/0 probes or l5_0) are expected
             }
         }
         return AndroidAssetLoader.class.getResourceAsStream(path);

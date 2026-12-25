@@ -37,6 +37,8 @@ public final class AndroidStorage {
                 out.write(buffer, 0, read);
             }
             return out.toByteArray();
+        } catch (java.io.FileNotFoundException ignored) {
+            return null;
         } catch (IOException e) {
             Log.e("ZombieLine", "Failed to read record: " + name, e);
             return null;

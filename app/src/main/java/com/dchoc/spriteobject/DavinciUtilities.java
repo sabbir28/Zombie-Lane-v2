@@ -1,4 +1,4 @@
-﻿package com.dchoc.spriteobject;
+package com.dchoc.spriteobject;
 
 import android.support.v4.view.MotionEventCompat;
 import android.support.v4.view.ViewCompat;

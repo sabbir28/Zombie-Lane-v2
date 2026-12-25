@@ -111,6 +111,5 @@ final class GameNotificationHelper {
 
     static void removeNotifications() {
         LocalNotificationManager.removeAll();
-        LocalNotificationManager.clear();
     }
 }

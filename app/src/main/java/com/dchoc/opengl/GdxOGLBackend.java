@@ -18,6 +18,8 @@ public final class GdxOGLBackend {
     private static Texture sWhitePixel;
     private static boolean sActive = false;
     private static boolean sBatchOpen = false;
+    private static int sTexDrawCount = 0;
+    private static int sRectDrawCount = 0;
 
     private GdxOGLBackend() {
     }
@@ -52,10 +54,20 @@ public final class GdxOGLBackend {
         if (!sActive) {
             return;
         }
+        sTexDrawCount = 0;
+        sRectDrawCount = 0;
         sCamera.update();
         sBatch.setProjectionMatrix(sCamera.combined);
         sBatch.begin();
         sBatchOpen = true;
+    }
+
+    public static int getTexDrawCount() {
+        return sTexDrawCount;
+    }
+
+    public static int getRectDrawCount() {
+        return sRectDrawCount;
     }
 
     public static void endFrame() {
@@ -160,6 +172,7 @@ public final class GdxOGLBackend {
                 flipX, flipY
         );
         sBatch.setColor(Color.WHITE);
+        sTexDrawCount++;
     }
 
     public static void fillRect(int x, int y, int width, int height, int argbColor, OGLParameters params, float screenScaleX, float screenScaleY) {
@@ -187,6 +200,7 @@ public final class GdxOGLBackend {
                 height * scaleY * screenScaleY
         );
         sBatch.setColor(Color.WHITE);
+        sRectDrawCount++;
     }
 
     public static void drawRect(int x, int y, int width, int height, int argbColor, OGLParameters params, float screenScaleX, float screenScaleY) {

@@ -15,6 +15,11 @@ public class ZombieGdxLauncher extends AndroidApplication {
         super.onCreate(savedInstanceState);
         AndroidAssetLoader.setContext(this);
         AndroidStorage.setContext(this);
+        // Ensure DCiDead static initializers (Handlers) run on the main Looper thread
+        try {
+            Class.forName("com.dchoc.DCiDead");
+        } catch (Throwable ignored) {
+        }
         AndroidApplicationConfiguration config = new AndroidApplicationConfiguration();
         config.useAccelerometer = false;
         config.useCompass = false;

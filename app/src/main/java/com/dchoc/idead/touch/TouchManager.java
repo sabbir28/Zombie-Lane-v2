@@ -98,7 +98,7 @@ public class TouchManager {
             event.setDelta(0, 0);
         }
         this.mEvents.addElement(event);
-        this.mLastGestureEvent.assign(touchEventCreateEvent);
+        this.mLastGestureEvent.assign(event);
     }
 
     /* JADX WARN: Code duplicated, block: B:25:0x007c  */

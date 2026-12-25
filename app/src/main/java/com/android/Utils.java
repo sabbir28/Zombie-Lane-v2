@@ -48,9 +48,8 @@ public class Utils {
                         }
                     }
                 } catch (Exception e) {
-                    exc = e;
+                    e.printStackTrace();
                 }
-                exc.printStackTrace();
                 return;
             }
         } catch (Exception e2) {

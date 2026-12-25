@@ -8,13 +8,13 @@ public class InventoryItem {
     private int mAmount;
     private Item mItem;
 
-    public InventoryItem(Item item, int i) {
+    public InventoryItem(Item item, int amount) {
         this.mItem = item;
-        this.mAmount = i;
+        this.mAmount = amount;
     }
 
-    public void decreaseAmount(int i) {
-        this.mAmount -= i;
+    public void decreaseAmount(int amount) {
+        this.mAmount -= amount;
         if (this.mAmount < 0) {
             this.mAmount = 0;
         }
@@ -40,8 +40,8 @@ public class InventoryItem {
         return this.mItem.getType();
     }
 
-    public void increaseAmount(int i) {
-        this.mAmount += i;
+    public void increaseAmount(int amount) {
+        this.mAmount += amount;
     }
 
     public boolean isUsable() {

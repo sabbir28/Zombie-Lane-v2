@@ -23,10 +23,12 @@ public class LocationDefinition {
     }
 
     public IsometricTile calculateTile(Item item) {
-        if (this.mX >= 0 || this.mY >= 0) {
-            return IsometricUtils.getTile(item, this.mX < 0 ? 0 : ToolkitHelpers.getRandomInt(this.mX, this.mX + this.mWidth), this.mY >= 0 ? ToolkitHelpers.getRandomInt(this.mY, this.mY + this.mHeight) : 0);
+        if (this.mX < 0 && this.mY < 0) {
+            return IsometricUtils.getRandomTile(item);
         }
-        return IsometricUtils.getRandomTile(item);
+        int tileX = this.mX < 0 ? 0 : ToolkitHelpers.getRandomInt(this.mX, this.mX + this.mWidth);
+        int tileY = this.mY < 0 ? 0 : ToolkitHelpers.getRandomInt(this.mY, this.mY + this.mHeight);
+        return IsometricUtils.getTile(item, tileX, tileY);
     }
 
     public int getGamefield() {

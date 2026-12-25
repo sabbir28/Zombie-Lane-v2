@@ -26,17 +26,17 @@ public class TouchEvent {
         init(-1, -1, -1, -1, -1, -1, true);
     }
 
-    public TouchEvent(int i, int i2, int i3, int i4, int i5, int i6) {
-        init(i, i2, i3, i4, i5, i6, false);
+    public TouchEvent(int x, int y, int initialX, int initialY, int type, int id) {
+        init(x, y, initialX, initialY, type, id, false);
     }
 
-    public void assign(TouchEvent touchEvent) {
-        init(touchEvent.mX, touchEvent.mY, touchEvent.mInitialX, touchEvent.mInitialY, touchEvent.mType, touchEvent.mId, touchEvent.mConsumed);
+    public void assign(TouchEvent other) {
+        init(other.mX, other.mY, other.mInitialX, other.mInitialY, other.mType, other.mId, other.mConsumed);
     }
 
-    public void calculateDelta(int i, int i2) {
-        this.mDeltaX = this.mX - i;
-        this.mDeltaY = this.mY - i2;
+    public void calculateDelta(int originX, int originY) {
+        this.mDeltaX = this.mX - originX;
+        this.mDeltaY = this.mY - originY;
     }
 
     public int getDeltaX() {
@@ -71,13 +71,13 @@ public class TouchEvent {
         return this.mY;
     }
 
-    public void init(int i, int i2, int i3, int i4, int i5, int i6, boolean z) {
-        this.mX = i;
-        this.mY = i2;
-        this.mInitialX = i3;
-        this.mInitialY = i4;
-        this.mType = i5;
-        this.mConsumed = z;
+    public void init(int x, int y, int initialX, int initialY, int type, int id, boolean consumed) {
+        this.mX = x;
+        this.mY = y;
+        this.mInitialX = initialX;
+        this.mInitialY = initialY;
+        this.mType = type;
+        this.mConsumed = consumed;
         calculateDelta(this.mInitialX, this.mInitialY);
     }
 
@@ -85,36 +85,47 @@ public class TouchEvent {
         return this.mConsumed;
     }
 
-    public void setConsumed(boolean z) {
-        this.mConsumed = z;
+    public void setConsumed(boolean consumed) {
+        this.mConsumed = consumed;
     }
 
-    public void setDelta(int i, int i2) {
-        this.mDeltaX = i;
-        this.mDeltaY = i2;
+    public void setDelta(int deltaX, int deltaY) {
+        this.mDeltaX = deltaX;
+        this.mDeltaY = deltaY;
     }
 
-    public void setPosition(int i, int i2) {
-        this.mX = i;
-        this.mY = i2;
+    public void setPosition(int x, int y) {
+        this.mX = x;
+        this.mY = y;
     }
 
-    public void setType(int i) {
-        this.mType = i;
+    public void setType(int type) {
+        this.mType = type;
     }
 
     public String toString() {
-        String str;
-        StringBuilder sbAppend = new StringBuilder().append("Type: ");
-        if (this.mType == 0) {
-            str = "Pressed";
-        } else if (this.mType == 1) {
-            str = "Dragged";
-        } else if (this.mType == 2) {
-            str = "Released";
-        } else {
-            str = this.mType == 3 ? "Tapped" : AnalyticsEvents.PARAMETER_DIALOG_OUTCOME_VALUE_UNKNOWN;
+        String typeName;
+        switch (this.mType) {
+            case TYPE_PRESSED:
+                typeName = "Pressed";
+                break;
+            case TYPE_DRAGGED:
+                typeName = "Dragged";
+                break;
+            case TYPE_RELEASED:
+                typeName = "Released";
+                break;
+            case TYPE_TAPPED:
+                typeName = "Tapped";
+                break;
+            default:
+                typeName = AnalyticsEvents.PARAMETER_DIALOG_OUTCOME_VALUE_UNKNOWN;
+                break;
         }
-        return (((sbAppend.append(str).toString() + " Position: " + this.mX + " " + this.mY) + " Initial: " + this.mInitialX + " " + this.mInitialY) + " Delta: " + this.mDeltaX + " " + this.mDeltaY) + " Id: " + this.mId;
+        return "Type: " + typeName
+                + " Position: " + this.mX + " " + this.mY
+                + " Initial: " + this.mInitialX + " " + this.mInitialY
+                + " Delta: " + this.mDeltaX + " " + this.mDeltaY
+                + " Id: " + this.mId;
     }
 }

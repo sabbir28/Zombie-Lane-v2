@@ -15,13 +15,13 @@ public class VisitingRewards {
         DChocByteArray resourceByteArray = Toolkit.getResourceByteArray(ResourceIDs.RID_CSV_BINARY_VISITNEIGHBORREWARDS);
         try {
             resourceByteArray.readInt();
-            int i = resourceByteArray.readInt();
-            if (i > 0) {
-                this.mRewardXp = i;
+            int xpReward = resourceByteArray.readInt();
+            if (xpReward > 0) {
+                this.mRewardXp = xpReward;
             }
-            int i2 = resourceByteArray.readInt();
-            if (i2 > 0) {
-                this.mRewardCoins = i2;
+            int coinReward = resourceByteArray.readInt();
+            if (coinReward > 0) {
+                this.mRewardCoins = coinReward;
             }
             if (resourceByteArray.readInt() > 0) {
                 this.mRewardEnergy = 1;

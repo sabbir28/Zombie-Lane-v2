@@ -247,91 +247,9 @@ public class GameEngine {
     }
 
     private void saveGameStateCommon(boolean z, int i) {
-        String str;
-        boolean z2;
-        String str2;
-        String str3;
-        DChocByteArray dChocByteArraySave;
-        DChocByteArray dChocByteArraySaveCurrent;
-        DChocByteArray dChocByteArraySave2 = null;
-        boolean z3 = false;
         if (TutorialFlow.isCompleted()) {
             this.mMemoryTimer = 0;
-            try {
-                switch (i) {
-                    case 1:
-                        str2 = PlayerProfile.RMS_PROFILE_DBG_BACKUP;
-                        str = SceneLoader.RMS_GAMEFIELD_DBG_BACKUP;
-                        str3 = MissionManager.RMS_MISSIONS_DBG_BACKUP;
-                        z2 = false;
-                        z3 = true;
-                        break;
-                    case 2:
-                        str = SceneLoader.RMS_GAMEFIELD_BACKUP_V1;
-                        z2 = true;
-                        z3 = true;
-                        str2 = PlayerProfile.RMS_PROFILE_BACKUP_V1;
-                        str3 = MissionManager.RMS_MISSIONS_BACKUP_V1;
-                        break;
-                    case 3:
-                        str = SceneLoader.RMS_GAMEFIELD_BACKUP_V2;
-                        z2 = true;
-                        z3 = true;
-                        str2 = PlayerProfile.RMS_PROFILE_BACKUP_V2;
-                        str3 = MissionManager.RMS_MISSIONS_BACKUP_V2;
-                        break;
-                    case 4:
-                        str = SceneLoader.RMS_GAMEFIELD_BACKUP_V3;
-                        z2 = true;
-                        z3 = true;
-                        str2 = PlayerProfile.RMS_PROFILE_BACKUP_V3;
-                        str3 = MissionManager.RMS_MISSIONS_BACKUP_V3;
-                        break;
-                    default:
-                        str2 = PlayerProfile.RMS_PROFILE;
-                        str = SceneLoader.RMS_GAMEFIELD;
-                        str3 = MissionManager.RMS_MISSIONS;
-                        z2 = true;
-                        break;
-                }
-                synchronized (this) {
-                    dChocByteArraySave = PlayerProfile.save();
-                    if (dChocByteArraySave != null) {
-                        if (z2) {
-                            Toolkit.writeRecordByteArray(PlayerProfile.RMS_PROFILE, dChocByteArraySave, 0);
-                        }
-                        if (z3) {
-                            Toolkit.writeRecordByteArray(str2, dChocByteArraySave, 0);
-                        }
-                    }
-                    if (this.mState == 2) {
-                        dChocByteArraySaveCurrent = SceneLoader.saveCurrent();
-                        dChocByteArraySave2 = MissionManager.save();
-                        if (dChocByteArraySaveCurrent != null && dChocByteArraySave2 != null && smSceneAndMissionSavingEnabled) {
-                            if (z2) {
-                                Toolkit.writeRecordByteArray(SceneLoader.RMS_GAMEFIELD, dChocByteArraySaveCurrent, 0);
-                            }
-                            if (z3) {
-                                Toolkit.writeRecordByteArray(str, dChocByteArraySaveCurrent, 0);
-                            }
-                            if (z2) {
-                                Toolkit.writeRecordByteArray(MissionManager.RMS_MISSIONS, dChocByteArraySave2, 0);
-                            }
-                            if (z3) {
-                                Toolkit.writeRecordByteArray(str3, dChocByteArraySave2, 0);
-                            }
-                        }
-                    } else {
-                        dChocByteArraySaveCurrent = null;
-                    }
-                }
-                if (z && isConnected()) {
-                    UpdateAccountInformation updateAccountInformation = new UpdateAccountInformation();
-                    updateAccountInformation.init(dChocByteArraySave, dChocByteArraySaveCurrent, dChocByteArraySave2);
-                    updateAccountInformation.execute();
-                }
-            } catch (Exception e) {
-            }
+            GameSaveHelper.saveGameStateCommon(this, z, i, this.mState, smSceneAndMissionSavingEnabled);
         }
     }
 

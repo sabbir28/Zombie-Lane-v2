@@ -52,4 +52,6 @@ android {
 dependencies {
     implementation 'org.bouncycastle:bcprov-jdk15:1.46'
     implementation 'com.facebook.android:facebook-android-sdk:3.23.1'
+    implementation 'com.badlogicgames.gdx:gdx:1.12.1'
+    implementation 'com.badlogicgames.gdx:gdx-backend-android:1.12.1'
 }

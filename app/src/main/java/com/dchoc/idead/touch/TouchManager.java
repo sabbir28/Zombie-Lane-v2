@@ -39,65 +39,65 @@ public class TouchManager {
         return touchEvent;
     }
 
-    private void processGestureEvent(int[][] iArr) {
-        int i;
-        boolean z = this.mActiveGestureId != -1;
-        int i2 = 0;
-        int i3 = -1;
-        int i4 = -1;
-        int i5 = -1;
-        int i6 = -1;
-        while (i2 < iArr.length) {
-            iArr[i2][0] = Math.abs(iArr[i2][0]);
-            iArr[i2][1] = Math.abs(iArr[i2][1]);
-            int i7 = iArr[i2][0];
-            int i8 = iArr[i2][1];
-            int i9 = iArr[i2][2];
-            int i10 = iArr[i2][3];
-            switch (i9) {
+    private void processGestureEvent(int[][] pointers) {
+        boolean wasGestureActive = this.mActiveGestureId != -1;
+        int touchX = -1;
+        int touchY = -1;
+        int gestureX = -1;
+        int gestureY = -1;
+
+        for (int i = 0; i < pointers.length; i++) {
+            pointers[i][0] = Math.abs(pointers[i][0]);
+            pointers[i][1] = Math.abs(pointers[i][1]);
+            int x = pointers[i][0];
+            int y = pointers[i][1];
+            int action = pointers[i][2];
+            int pointerId = pointers[i][3];
+
+            switch (action) {
                 case 0:
-                    if (i10 != this.mActiveGestureId && this.mActiveTouchId == -1) {
-                        processTouchEvent(iArr[i2], true);
-                    } else if (this.mActiveGestureId == -1 && i10 != this.mActiveTouchId) {
-                        this.mActiveGestureId = i10;
+                    if (pointerId != this.mActiveGestureId && this.mActiveTouchId == -1) {
+                        processTouchEvent(pointers[i], true);
+                    } else if (this.mActiveGestureId == -1 && pointerId != this.mActiveTouchId) {
+                        this.mActiveGestureId = pointerId;
                     }
                     break;
                 case 1:
-                    if (this.mActiveTouchId != -1 && i10 == this.mActiveTouchId) {
-                        processTouchEvent(iArr[i2], true);
-                    } else if (this.mActiveGestureId != -1 && i10 == this.mActiveGestureId) {
+                    if (this.mActiveTouchId != -1 && pointerId == this.mActiveTouchId) {
+                        processTouchEvent(pointers[i], true);
+                    } else if (this.mActiveGestureId != -1 && pointerId == this.mActiveGestureId) {
                         this.mActiveGestureId = -1;
                     }
                     break;
                 case 2:
-                    if (this.mActiveTouchId != -1 && i10 == this.mActiveTouchId) {
-                        this.mLastTouchEvent.setPosition(i7, i8);
+                    if (this.mActiveTouchId != -1 && pointerId == this.mActiveTouchId) {
+                        this.mLastTouchEvent.setPosition(x, y);
                     }
                     break;
             }
-            if (i10 == this.mActiveTouchId) {
-                i3 = i8;
-                i4 = i7;
-                i = i6;
-            } else if (i10 == this.mActiveGestureId) {
-                i5 = i8;
-                i = i7;
-            } else {
-                i = i6;
+
+            if (pointerId == this.mActiveTouchId) {
+                touchX = x;
+                touchY = y;
+            } else if (pointerId == this.mActiveGestureId) {
+                gestureX = x;
+                gestureY = y;
             }
-            i2++;
-            i6 = i;
         }
-        if (i6 == -1 || i5 == -1 || i4 == -1 || i3 == -1) {
+
+        if (gestureX == -1 || gestureY == -1 || touchX == -1 || touchY == -1) {
             return;
         }
-        TouchEvent touchEventCreateEvent = createEvent(i6, i5, i4, i3, 4, this.mActiveGestureId);
-        if (z) {
-            touchEventCreateEvent.setDelta(Math.abs(i6 - i4) - Math.abs(this.mLastGestureEvent.getX() - this.mLastGestureEvent.getInitialX()), Math.abs(i5 - i3) - Math.abs(this.mLastGestureEvent.getY() - this.mLastGestureEvent.getInitialY()));
+
+        TouchEvent event = createEvent(gestureX, gestureY, touchX, touchY, 4, this.mActiveGestureId);
+        if (wasGestureActive) {
+            int deltaX = Math.abs(gestureX - touchX) - Math.abs(this.mLastGestureEvent.getX() - this.mLastGestureEvent.getInitialX());
+            int deltaY = Math.abs(gestureY - touchY) - Math.abs(this.mLastGestureEvent.getY() - this.mLastGestureEvent.getInitialY());
+            event.setDelta(deltaX, deltaY);
         } else {
-            touchEventCreateEvent.setDelta(0, 0);
+            event.setDelta(0, 0);
         }
-        this.mEvents.addElement(touchEventCreateEvent);
+        this.mEvents.addElement(event);
         this.mLastGestureEvent.assign(touchEventCreateEvent);
     }
 

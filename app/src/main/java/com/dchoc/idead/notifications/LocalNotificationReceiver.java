@@ -15,13 +15,19 @@ public class LocalNotificationReceiver extends BroadcastReceiver {
     @Override // android.content.BroadcastReceiver
     public void onReceive(Context context, Intent intent) {
         NotificationManager notificationManager = (NotificationManager) context.getSystemService("notification");
+        if (android.os.Build.VERSION.SDK_INT >= 26 && notificationManager != null) {
+            notificationManager.createNotificationChannel(new android.app.NotificationChannel("zombielane_reminders", "Game reminders", NotificationManager.IMPORTANCE_DEFAULT));
+        }
         Bundle extras = intent.getExtras();
         int i = extras.getInt("ID");
         String string = extras.getString("Title");
         String string2 = extras.getString("Description");
         Intent intent2 = new Intent(context, (Class<?>) DCiDead.class);
         intent2.setFlags(603979776);
-        Notification notification = new Notification.Builder(context)
+        Notification.Builder builder = android.os.Build.VERSION.SDK_INT >= 26
+                ? new Notification.Builder(context, "zombielane_reminders")
+                : new Notification.Builder(context);
+        Notification notification = builder
                 .setSmallIcon(R.drawable.icon)
                 .setTicker("Zombie Lane")
                 .setContentTitle(string)

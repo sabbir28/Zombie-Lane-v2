@@ -45,7 +45,6 @@ public class AddNeighborsRequest extends ServletRequestWithXml {
                         i2 = i + 1;
                     }
                 }
-                i2 = i + 2;
             }
             GameEngine.getInstance().setGetAccountInformation();
         }

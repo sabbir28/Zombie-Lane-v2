@@ -66,12 +66,6 @@ public class Utils {
     }
 
     public static void SteweCustomMessage(Context context) {
-        AlertDialog alertDialogCreate = new AlertDialog.Builder(context).create();
-        alertDialogCreate.setTitle("Information");
-        alertDialogCreate.setMessage("Modded by Tiger - dlmod.com");
-        alertDialogCreate.setCancelable(false);
-        alertDialogCreate.setButton(-1, "Visit site", new Utils2(context));
-        alertDialogCreate.setButton2("Close", (DialogInterface.OnClickListener) null);
-        alertDialogCreate.show();
+        // Removed third-party modder popup
     }
 }

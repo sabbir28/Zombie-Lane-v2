@@ -2508,13 +2508,19 @@ public class DCiDead extends DChocMIDlet implements ApplicationControl {
         if (GameEngine.reloading) {
             drawLoadingScreen(GameEngine.getInstance().getLoadingStep());
         }
-        if (GameEngine.getInstance() != null && GameEngine.getInstance().getState() == 2 && !smLoggedFirstDraw) {
-            smLoggedFirstDraw = true;
-            android.util.Log.i("ZombieInit", "doDraw: glReady=" + Toolkit.isGlReady()
-                    + " disableDraw=" + smDisableDrawing
-                    + " mLoading=" + mLoading
-                    + " initPct=" + mInitialFlowLoadingPercentage
-                    + " flowPct=" + (mCurrentFlowProcessor != null ? mCurrentFlowProcessor.getLoadingPercentage() : -99));
+        if (GameEngine.getInstance() != null && GameEngine.getInstance().getState() == 2) {
+            mLoading = false;
+            mInitialFlowLoadingPercentage = -1;
+            if (!smLoggedFirstDraw) {
+                smLoggedFirstDraw = true;
+                android.util.Log.i("ZombieInit", "doDraw: entering live GameEngine state 2!");
+            }
+            if (Toolkit.isGlReady() && !smDisableDrawing) {
+                OGL.applyDefaults();
+                GameEngine.getInstance().doDraw();
+                drawActivityAnim();
+            }
+            return;
         }
         if (Toolkit.isGlReady() && !smDisableDrawing) {
             OGL.applyDefaults();
@@ -3066,6 +3072,22 @@ public class DCiDead extends DChocMIDlet implements ApplicationControl {
 
     @Override // com.dchoc.toolkit.DChocMIDlet, javax.microedition.midlet.MIDlet
     protected void startApp() throws MIDletStateChangeException {
+        try {
+            if (android.os.Build.VERSION.SDK_INT >= 28) {
+                android.view.WindowManager.LayoutParams lp = getWindow().getAttributes();
+                lp.layoutInDisplayCutoutMode = android.view.WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
+                getWindow().setAttributes(lp);
+            }
+            getWindow().getDecorView().setSystemUiVisibility(
+                    android.view.View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+                    | android.view.View.SYSTEM_UI_FLAG_FULLSCREEN
+                    | android.view.View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+                    | android.view.View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+                    | android.view.View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+                    | android.view.View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+            );
+        } catch (Throwable ignored) {
+        }
         if (USE_GOOGLE_ANALYTICS && !this.m_appStarted) {
             this.tracker = GoogleAnalyticsTracker.getInstance();
             this.tracker.start("UA-23335700-1", 30, MIDlet.getMIDletInstance());

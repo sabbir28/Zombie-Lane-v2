@@ -242,11 +242,6 @@ public class FacebookDialog {
         }
 
         @Override // com.facebook.widget.FacebookDialog.ShareDialogBuilderBase
-        public /* bridge */ /* synthetic */ ShareDialogBuilderBase setFriends(List list) {
-            return setFriends((List<String>) list);
-        }
-
-        @Override // com.facebook.widget.FacebookDialog.ShareDialogBuilderBase
         public MessageDialogBuilder setPlace(String str) {
             return this;
         }

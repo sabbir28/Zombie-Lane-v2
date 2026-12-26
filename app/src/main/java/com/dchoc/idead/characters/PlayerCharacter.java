@@ -410,6 +410,9 @@ public class PlayerCharacter extends CharacterObject {
     }
 
     public void hit() {
+        if (this.mState == 4 || this.mDizzy) {
+            return;
+        }
         changeState(4);
         if (!DCiDead.HVGA) {
             this.mDizzy = true;

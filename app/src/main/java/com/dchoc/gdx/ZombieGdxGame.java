@@ -17,6 +17,7 @@ import com.dchoc.toolkit.Toolkit;
 /**
  * Core libGDX ApplicationAdapter entry point for Zombie Lane.
  * Initializes OGL + Game + GameEngine, steps through loading (0..99), and runs live gameplay.
+ * Features robust render error handling and batch state protection.
  */
 public class ZombieGdxGame extends ApplicationAdapter {
     private SpriteBatch uiBatch;
@@ -145,10 +146,15 @@ public class ZombieGdxGame extends ApplicationAdapter {
                     dispatchTouchInput(engine);
                     engine.logicUpdate(deltaMs);
                     if (frameCounter == 0) Gdx.app.log("ZombieGdx", "Frame #1: logicUpdate done -> doDraw start");
+
                     GdxOGLBackend.beginFrame();
-                    engine.doDraw();
-                    engine.doPostDraw();
-                    GdxOGLBackend.endFrame();
+                    try {
+                        engine.doDraw();
+                        engine.doPostDraw();
+                    } finally {
+                        GdxOGLBackend.endFrame();
+                    }
+
                     frameCounter++;
                     if (frameCounter == 1 || frameCounter % 120 == 0) {
                         Gdx.app.log("ZombieGdx", "Frame #" + frameCounter + " state=" + engine.getState()
@@ -157,7 +163,6 @@ public class ZombieGdxGame extends ApplicationAdapter {
                     }
                     return;
                 } catch (Throwable t) {
-                    GdxOGLBackend.endFrame();
                     engineActive = false;
                     engineStatus = "Engine runtime error: " + t.getClass().getSimpleName() + ": " + t.getMessage();
                     Gdx.app.error("ZombieGdx", engineStatus, t);

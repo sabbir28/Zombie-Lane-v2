@@ -501,7 +501,9 @@ public class PlayerProfile {
     }
 
     public static int getEnergyChargeTime(boolean z) {
-        return (30000 - ((int) Timing.getTimestampDelta(smEnergyChargeTimestamp))) / (z ? 1000 : 1);
+        long delta = Timing.getTimestampDelta(smEnergyChargeTimestamp);
+        long remaining = Tuner.PlAYER_ENERGY_CHARGE_TIME - (delta % Tuner.PlAYER_ENERGY_CHARGE_TIME);
+        return (int) (remaining / (z ? 1000 : 1));
     }
 
     public static int getEnergyMax() {
@@ -519,7 +521,7 @@ public class PlayerProfile {
     public static long getFullEnergyChargeTime() {
         int i = smEnergyMax - smEnergy;
         if (i > 0) {
-            return ((i - 1) * 30000) + getEnergyChargeTime(false);
+            return ((long) (i - 1)) * Tuner.PlAYER_ENERGY_CHARGE_TIME + getEnergyChargeTime(false);
         }
         return 0L;
     }
@@ -736,11 +738,13 @@ public class PlayerProfile {
 
     public static int logicUpdate(int i) {
         int timestampDelta;
-        if (smEnergy < smEnergyMax && (timestampDelta = (int) Timing.getTimestampDelta(smEnergyChargeTimestamp)) >= 30000) {
-            int iMin = Math.min(timestampDelta / 30000, smEnergyMax - smEnergy);
+        if (smEnergy < smEnergyMax && (timestampDelta = (int) Timing.getTimestampDelta(smEnergyChargeTimestamp)) >= Tuner.PlAYER_ENERGY_CHARGE_TIME) {
+            int iMin = Math.min(timestampDelta / Tuner.PlAYER_ENERGY_CHARGE_TIME, smEnergyMax - smEnergy);
             addEnergy(iMin, false);
             if (!hasFullEnergy()) {
-                smEnergyChargeTimestamp += (long) (iMin * 30000);
+                smEnergyChargeTimestamp += ((long) iMin) * Tuner.PlAYER_ENERGY_CHARGE_TIME;
+            } else {
+                smEnergyChargeTimestamp = Timing.getTimestamp();
             }
         }
         return 0;

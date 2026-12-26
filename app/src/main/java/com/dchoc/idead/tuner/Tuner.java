@@ -90,7 +90,7 @@ public class Tuner {
     public static final int PLAYER_NEIGHBOR_ACTIONS_MAX = 5;
     private static float PLAYER_SPEED = 0.0f;
     public static final int PlAYER_ENERGY_CHARGE = 1;
-    public static final int PlAYER_ENERGY_CHARGE_TIME = 30000;
+    public static final int PlAYER_ENERGY_CHARGE_TIME = 2000;
     public static final long SECONDS_TO_MILLISECONDS = 1000;
     public static boolean SKIP_GAME_REFRESH_BEHIND_WINDOWS = false;
     public static boolean SORT_SCENE_OBJECTS_USING_QUICKSORT = false;

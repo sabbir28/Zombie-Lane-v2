@@ -5,6 +5,7 @@ import com.dchoc.idead.Timing;
 import com.dchoc.idead.characters.ZombieCharacter;
 import com.dchoc.idead.isometric.IsometricScene;
 import com.dchoc.idead.isometric.IsometricTile;
+import com.dchoc.idead.isometric.IsometricUtils;
 import com.dchoc.idead.items.DestructibleItem;
 import com.dchoc.idead.items.ItemManager;
 import com.dchoc.idead.items.ZombieItem;
@@ -55,13 +56,23 @@ public class SpawningDefinition {
     }
 
     private int calculateCurrentAmount() {
-        Vector[] objects = GameEngine.getInstance().getScene().getObjects();
+        IsometricScene scene = GameEngine.getInstance().getScene();
+        if (scene == null) {
+            return 0;
+        }
+        Vector[] objects = scene.getObjects();
+        if (objects == null) {
+            return 0;
+        }
         switch (this.mSubType) {
             case 113:
             case 1988:
             case 1989:
             case 1991:
             case 1993:
+                if (objects.length <= 3 || objects[3] == null) {
+                    return 0;
+                }
                 int i = 0;
                 for (int i2 = 0; i2 < objects[3].size(); i2++) {
                     if (((LootObject) objects[3].elementAt(i2)).getSpawnID() == this.mSpawnID) {
@@ -70,6 +81,9 @@ public class SpawningDefinition {
                 }
                 return i;
             case 2776:
+                if (objects.length <= 2 || objects[2] == null) {
+                    return 0;
+                }
                 int i3 = 0;
                 for (int i4 = 0; i4 < objects[2].size(); i4++) {
                     if (((ZombieCharacter) objects[2].elementAt(i4)).getSpawnID() == this.mSpawnID) {
@@ -84,6 +98,9 @@ public class SpawningDefinition {
 
     private int getMaxAmount() {
         LevelDefinition level = Tuner.getLevel(PlayerProfile.getLevel());
+        if (level == null) {
+            return 10;
+        }
         switch (this.mSubType) {
             case 113:
                 return level.getMaxTrash();
@@ -104,8 +121,6 @@ public class SpawningDefinition {
 
     private void spawnObjects(int i, LocationDefinition locationDefinition) {
         int i2 = 0;
-        if (locationDefinition == null) {
-        }
         if (i <= 0) {
             i = ToolkitHelpers.getRandomInt(this.mMinAmount, this.mMaxAmount);
             if (this.mMaxPercentage > 0) {
@@ -116,8 +131,11 @@ public class SpawningDefinition {
                 }
             }
         }
-        if (i != 0) {
+        if (i > 0) {
             IsometricScene scene = GameEngine.getInstance().getScene();
+            if (scene == null) {
+                return;
+            }
             switch (this.mSubType) {
                 case 113:
                 case 1988:
@@ -128,14 +146,16 @@ public class SpawningDefinition {
                 case 1995:
                     DestructibleItem destructible = ItemManager.getDestructible(this.mSpawnID);
                     while (i2 < i) {
-                        IsometricTile isometricTileCalculateTile = locationDefinition.calculateTile(destructible);
+                        IsometricTile isometricTileCalculateTile = (locationDefinition != null) ? locationDefinition.calculateTile(destructible) : IsometricUtils.getRandomTile(destructible);
                         if (isometricTileCalculateTile != null) {
                             LootObject lootObjectCreateLoot = scene.createLoot(destructible, isometricTileCalculateTile.getX(), isometricTileCalculateTile.getY());
-                            lootObjectCreateLoot.setRewardItem(ItemManager.calculateItem(this.mRewardItemsType, this.mRewardItems));
-                            if (this.mHealth != 0) {
-                                lootObjectCreateLoot.setHealth(this.mHealth);
+                            if (lootObjectCreateLoot != null) {
+                                lootObjectCreateLoot.setRewardItem(ItemManager.calculateItem(this.mRewardItemsType, this.mRewardItems));
+                                if (this.mHealth != 0) {
+                                    lootObjectCreateLoot.setHealth(this.mHealth);
+                                }
+                                lootObjectCreateLoot.setSpawnID(this.mSpawnID);
                             }
-                            lootObjectCreateLoot.setSpawnID(this.mSpawnID);
                         }
                         i2++;
                     }
@@ -143,12 +163,14 @@ public class SpawningDefinition {
                 case 2776:
                     ZombieItem zombie = ItemManager.getZombie(this.mSpawnID);
                     while (i2 < i) {
-                        IsometricTile isometricTileCalculateTile2 = locationDefinition.calculateTile(zombie);
+                        IsometricTile isometricTileCalculateTile2 = (locationDefinition != null) ? locationDefinition.calculateTile(zombie) : IsometricUtils.getRandomTile(zombie);
                         if (isometricTileCalculateTile2 != null) {
                             ZombieCharacter zombieCharacterCreateZombie = scene.createZombie(zombie, isometricTileCalculateTile2.getX(), isometricTileCalculateTile2.getY());
-                            zombieCharacterCreateZombie.setRewardItem(ItemManager.calculateItem(this.mRewardItemsType, this.mRewardItems));
-                            zombieCharacterCreateZombie.setSpawnID(this.mSpawnID);
-                            zombieCharacterCreateZombie.respawn();
+                            if (zombieCharacterCreateZombie != null) {
+                                zombieCharacterCreateZombie.setRewardItem(ItemManager.calculateItem(this.mRewardItemsType, this.mRewardItems));
+                                zombieCharacterCreateZombie.setSpawnID(this.mSpawnID);
+                                zombieCharacterCreateZombie.respawn();
+                            }
                         }
                         i2++;
                     }
@@ -166,22 +188,24 @@ public class SpawningDefinition {
     }
 
     public boolean execute(int i, int i2) {
-        if (i2 != this.mLocationID && i2 == 2447) {
+        if (i2 != this.mLocationID && (i2 == 2447 || i2 <= 0)) {
             i2 = this.mLocationID;
         }
         GameEngine gameEngine = GameEngine.getInstance();
         IsometricScene scene = gameEngine.getScene();
         LocationDefinition location = SpawningManager.getLocation(i2);
-        int gamefield = location.getGamefield();
-        if (gameEngine.isVisitingNeighbor()) {
-            NeighborProfile neighbor = gameEngine.getNeighbor();
-            if (neighbor == null || neighbor.getType() != gamefield) {
+        if (location != null) {
+            int gamefield = location.getGamefield();
+            if (gameEngine.isVisitingNeighbor()) {
+                NeighborProfile neighbor = gameEngine.getNeighbor();
+                if (neighbor == null || neighbor.getType() != gamefield) {
+                    return false;
+                }
+            } else if (gamefield != -1) {
                 return false;
             }
-        } else if (gamefield != -1) {
-            return false;
         }
-        if (this.mSubType == 2776) {
+        if (this.mSubType == 2776 && scene != null) {
             scene.updateAccessibleTiles();
         }
         int iMin = this.mTimestamp != 0 ? Math.min(Math.max(((int) Math.abs(Timing.getTimestampDelta(this.mTimestamp))) / this.mSpawnInterval, 1), 2) : 1;
@@ -251,6 +275,9 @@ public class SpawningDefinition {
 
     public boolean reset() {
         IsometricScene scene = GameEngine.getInstance().getScene();
+        if (scene == null) {
+            return false;
+        }
         switch (this.mSubType) {
             case 113:
             case 1988:
@@ -259,19 +286,23 @@ public class SpawningDefinition {
             case 1991:
             case 1993:
                 Vector objects = scene.getObjects(3);
-                for (int i = 0; i < objects.size(); i++) {
-                    LootObject lootObject = (LootObject) objects.elementAt(i);
-                    if (this.mSpawnID == lootObject.getSpawnID()) {
-                        lootObject.setHealth(0);
+                if (objects != null) {
+                    for (int i = 0; i < objects.size(); i++) {
+                        LootObject lootObject = (LootObject) objects.elementAt(i);
+                        if (this.mSpawnID == lootObject.getSpawnID()) {
+                            lootObject.setHealth(0);
+                        }
                     }
                 }
                 break;
             case 2776:
                 Vector objects2 = scene.getObjects(2);
-                for (int i2 = 0; i2 < objects2.size(); i2++) {
-                    ZombieCharacter zombieCharacter = (ZombieCharacter) objects2.elementAt(i2);
-                    if (this.mSpawnID == zombieCharacter.getSpawnID()) {
-                        zombieCharacter.setHealth(0);
+                if (objects2 != null) {
+                    for (int i2 = 0; i2 < objects2.size(); i2++) {
+                        ZombieCharacter zombieCharacter = (ZombieCharacter) objects2.elementAt(i2);
+                        if (this.mSpawnID == zombieCharacter.getSpawnID()) {
+                            zombieCharacter.setHealth(0);
+                        }
                     }
                 }
                 break;

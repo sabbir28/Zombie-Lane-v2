@@ -19,7 +19,6 @@ android {
         targetSdk 34
         versionCode 10340
         versionName "1.0.34"
-        useLibrary 'org.apache.http.legacy'
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }

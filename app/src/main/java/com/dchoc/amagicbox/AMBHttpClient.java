@@ -1,98 +1,126 @@
 package com.dchoc.amagicbox;
 
 import android.util.Log;
-import java.io.IOException;
-import org.apache.http.HttpEntity;
-import org.apache.http.HttpResponse;
-import org.apache.http.StatusLine;
-import org.apache.http.client.HttpClient;
-import org.apache.http.client.methods.HttpGet;
-import org.apache.http.client.methods.HttpPost;
-import org.apache.http.client.methods.HttpUriRequest;
-import org.apache.http.entity.StringEntity;
-import org.apache.http.impl.client.DefaultHttpClient;
-import org.apache.http.params.BasicHttpParams;
-import org.apache.http.params.HttpConnectionParams;
-import org.apache.http.params.HttpParams;
-import org.apache.http.util.EntityUtils;
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.io.OutputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
 
 /* JADX INFO: loaded from: classes.dex */
 public class AMBHttpClient {
     public static final String CONTENT_TYPE_JSON = "application/json";
 
-    public HttpResult httpGet(String url, int timeOut, String desc) {
-        int code;
+    public HttpResult httpGet(String urlStr, int timeOut, String desc) {
+        int code = 500;
         String body = null;
         if (desc == null) {
             desc = "";
         }
+        HttpURLConnection connection = null;
         try {
-            HttpUriRequest httpGet = new HttpGet(url);
-            HttpParams hpParams = new BasicHttpParams();
-            HttpConnectionParams.setConnectionTimeout(hpParams, timeOut * 1000);
-            HttpConnectionParams.setSoTimeout(hpParams, timeOut * 1000);
-            HttpClient client = new DefaultHttpClient(hpParams);
+            URL url = new URL(urlStr);
+            connection = (HttpURLConnection) url.openConnection();
+            connection.setRequestMethod("GET");
+            connection.setConnectTimeout(timeOut * 1000);
+            connection.setReadTimeout(timeOut * 1000);
+            connection.setDoInput(true);
+
             long t = System.currentTimeMillis();
             if (AMagicBox.logEnabled) {
-                Log.d(AMagicBox.TAG, String.format("%s: calling %s with timeOut of %d ms...", desc, url, Integer.valueOf(timeOut)));
+                Log.d(AMagicBox.TAG, String.format("%s: calling %s with timeOut of %d ms...", desc, urlStr, Integer.valueOf(timeOut)));
             }
-            HttpResponse response = client.execute(httpGet);
+
+            code = connection.getResponseCode();
+            body = readStream(code >= 400 ? connection.getErrorStream() : connection.getInputStream());
             long t2 = System.currentTimeMillis() - t;
-            StatusLine statusLine = response.getStatusLine();
-            code = statusLine.getStatusCode();
-            body = getBody(response.getEntity());
+
             if (AMagicBox.logEnabled) {
-                Log.d(AMagicBox.TAG, String.format("HTTP GET Completed (" + (t2 / 1000.0d) + " s): %s: calling %s with timeOut of %d ms resulted in HTTP response code %d and body: %s", desc, url, Integer.valueOf(timeOut), Integer.valueOf(code), body));
+                Log.d(AMagicBox.TAG, String.format("HTTP GET Completed (%.3f s): %s: calling %s resulted in HTTP response code %d and body: %s", (t2 / 1000.0d), desc, urlStr, Integer.valueOf(code), body));
             }
         } catch (Throwable e) {
             if (AMagicBox.logEnabled) {
-                Log.e(AMagicBox.TAG, String.format("HTTP GET Failed: %s: calling %s with timeOut of %d ms!", desc, url, Integer.valueOf(timeOut)), e);
+                Log.e(AMagicBox.TAG, String.format("HTTP GET Failed: %s: calling %s with timeOut of %d ms!", desc, urlStr, Integer.valueOf(timeOut)), e);
             }
             code = 500;
+        } finally {
+            if (connection != null) {
+                try {
+                    connection.disconnect();
+                } catch (Throwable ignored) {
+                }
+            }
         }
         return new HttpResult(code, body);
     }
 
-    public HttpResult httpPost(String url, String data, String contentType, int timeOut, String desc) {
-        int code;
+    public HttpResult httpPost(String urlStr, String data, String contentType, int timeOut, String desc) {
+        int code = 500;
         String body = null;
         if (desc == null) {
             desc = "";
         }
+        HttpURLConnection connection = null;
         try {
-            HttpParams hpParams = new BasicHttpParams();
-            HttpConnectionParams.setConnectionTimeout(hpParams, timeOut * 1000);
-            HttpConnectionParams.setSoTimeout(hpParams, timeOut * 1000);
-            HttpClient client = new DefaultHttpClient(hpParams);
-            HttpPost httpPost = new HttpPost(url);
-            httpPost.addHeader("Content-Type", contentType);
-            httpPost.setEntity(new StringEntity(data));
-            if (AMagicBox.logEnabled) {
-                Log.d(AMagicBox.TAG, String.format("%s: calling %s with payload %s and timeOut of %d ms...", desc, url, data, Integer.valueOf(timeOut)));
+            URL url = new URL(urlStr);
+            connection = (HttpURLConnection) url.openConnection();
+            connection.setRequestMethod("POST");
+            connection.setConnectTimeout(timeOut * 1000);
+            connection.setReadTimeout(timeOut * 1000);
+            connection.setDoOutput(true);
+            connection.setDoInput(true);
+            if (contentType != null) {
+                connection.setRequestProperty("Content-Type", contentType);
             }
-            long t = System.currentTimeMillis();
-            HttpResponse response = client.execute(httpPost);
-            long t2 = System.currentTimeMillis() - t;
-            StatusLine statusLine = response.getStatusLine();
-            code = statusLine.getStatusCode();
-            body = getBody(response.getEntity());
+
             if (AMagicBox.logEnabled) {
-                Log.d(AMagicBox.TAG, String.format("HTTP POST Completed (" + (t2 / 1000.0d) + " s): %s: calling %s with payload %s and timeOut of %d ms resulted in HTTP response code %d and body:\n%s", desc, url, data, Integer.valueOf(timeOut), Integer.valueOf(code), body));
+                Log.d(AMagicBox.TAG, String.format("%s: calling %s with payload %s and timeOut of %d ms...", desc, urlStr, data, Integer.valueOf(timeOut)));
+            }
+
+            long t = System.currentTimeMillis();
+            if (data != null) {
+                try (OutputStream os = connection.getOutputStream()) {
+                    byte[] input = data.getBytes("UTF-8");
+                    os.write(input, 0, input.length);
+                }
+            }
+
+            code = connection.getResponseCode();
+            body = readStream(code >= 400 ? connection.getErrorStream() : connection.getInputStream());
+            long t2 = System.currentTimeMillis() - t;
+
+            if (AMagicBox.logEnabled) {
+                Log.d(AMagicBox.TAG, String.format("HTTP POST Completed (%.3f s): %s: calling %s resulted in HTTP response code %d and body:\n%s", (t2 / 1000.0d), desc, urlStr, Integer.valueOf(code), body));
             }
         } catch (Throwable e) {
             if (AMagicBox.logEnabled) {
-                Log.e(AMagicBox.TAG, String.format("HTTP POST Failed: %s: calling %s with payload %s and timeOut of %d ms!", desc, url, data, Integer.valueOf(timeOut)), e);
+                Log.e(AMagicBox.TAG, String.format("HTTP POST Failed: %s: calling %s with payload %s and timeOut of %d ms!", desc, urlStr, data, Integer.valueOf(timeOut)), e);
             }
             code = 500;
+        } finally {
+            if (connection != null) {
+                try {
+                    connection.disconnect();
+                } catch (Throwable ignored) {
+                }
+            }
         }
         return new HttpResult(code, body);
     }
 
-    private String getBody(HttpEntity entity) throws IOException {
-        if (entity == null) {
+    private String readStream(java.io.InputStream inputStream) {
+        if (inputStream == null) {
             return null;
         }
-        String body = EntityUtils.toString(entity);
-        return body;
+        try (BufferedReader reader = new BufferedReader(new InputStreamReader(inputStream, "UTF-8"))) {
+            StringBuilder sb = new StringBuilder();
+            String line;
+            while ((line = reader.readLine()) != null) {
+                sb.append(line).append("\n");
+            }
+            return sb.toString().trim();
+        } catch (Throwable e) {
+            return null;
+        }
     }
 }

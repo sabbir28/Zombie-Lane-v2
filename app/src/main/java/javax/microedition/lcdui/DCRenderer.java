@@ -6,6 +6,7 @@ import android.opengl.GLU;
 import com.dchoc.opengl.OGLTexture;
 import com.dchoc.toolkit.CsvIDs;
 import com.dchoc.toolkit.Toolkit;
+import java.util.Iterator;
 import java.util.concurrent.ConcurrentLinkedQueue;
 import javax.microedition.khronos.egl.EGLConfig;
 import javax.microedition.khronos.opengles.GL;
@@ -13,7 +14,11 @@ import javax.microedition.khronos.opengles.GL10;
 import javax.microedition.khronos.opengles.GL11;
 import javax.microedition.midlet.MIDlet;
 
-/* JADX INFO: loaded from: classes.dex */
+/**
+ * Robust OpenGL ES 1.1 / 1.0 renderer for Zombie Lane (`com.dchoc.DCiDead`).
+ * Handles surface creation, texture loading/unloading queues safely, viewport scaling,
+ * and frame rendering with full exception protection and matrix stack safety.
+ */
 public class DCRenderer implements GLSurfaceView.Renderer {
     private static int _height;
     private static int _width;
@@ -61,7 +66,7 @@ public class DCRenderer implements GLSurfaceView.Renderer {
 
     public static void sleepUntilTexturesLoaded() {
         int retries = 0;
-        while (smLoadTextures.size() > 0 && retries < 10) {
+        while (smLoadTextures != null && smLoadTextures.size() > 0 && retries < 10) {
             retries++;
             try {
                 Thread.sleep(50L);
@@ -72,60 +77,98 @@ public class DCRenderer implements GLSurfaceView.Renderer {
 
     @Override // android.opengl.GLSurfaceView.Renderer
     public void onDrawFrame(GL10 gl10) {
-        GL11 gl11 = (GL11) gl10;
+        if (gl10 == null) {
+            return;
+        }
+        GL11 gl11 = null;
+        if (gl10 instanceof GL11) {
+            gl11 = (GL11) gl10;
+        }
+
         smFrameCounter++;
         if (smFrameCounter < 0) {
             smFrameCounter = 5;
         }
         if (MIDlet.isPaused() || smFrameCounter < 5) {
-            gl11.glDisable(CsvIDs.CSVID_OBJECTIVE255);
-            gl11.glClearColor(1.0f, 1.0f, 1.0f, 0.0f);
-            gl11.glClear(16384);
-            gl11.glEnable(CsvIDs.CSVID_OBJECTIVE255);
+            try {
+                gl10.glClearColor(1.0f, 1.0f, 1.0f, 0.0f);
+                gl10.glClear(16384);
+            } catch (Throwable ignored) {
+            }
+            return;
         }
-        if (smLoadTextures != null && smLoadTextures.size() > 0) {
+
+        // Process texture loading queue safely without concurrent modification
+        if (smLoadTextures != null && !smLoadTextures.isEmpty()) {
             synchronized (smProcessingTexturesLock) {
-                for (OGLTexture oGLTexture : smLoadTextures) {
-                    oGLTexture.load((GL11) gl10);
-                    smLoadTextures.remove(oGLTexture);
-                    if (!smActiveTextures.contains(oGLTexture)) {
-                        smActiveTextures.add(oGLTexture);
+                Iterator<OGLTexture> it = smLoadTextures.iterator();
+                while (it.hasNext()) {
+                    OGLTexture oGLTexture = it.next();
+                    try {
+                        if (gl11 != null) {
+                            oGLTexture.load(gl11);
+                        }
+                        it.remove();
+                        if (!smActiveTextures.contains(oGLTexture)) {
+                            smActiveTextures.add(oGLTexture);
+                        }
+                    } catch (Throwable t) {
+                        it.remove();
                     }
                 }
             }
         }
+
         if (MIDlet.isPaused()) {
             mGLReady = false;
-            smUnloadTextures.clear();
+            if (smUnloadTextures != null) {
+                smUnloadTextures.clear();
+            }
             return;
         }
         mGLReady = true;
-        gl11.glMatrixMode(5889);
-        gl11.glLoadIdentity();
-        GLU.gluOrtho2D(gl11, 0.0f, _width, 0.0f, _height);
-        gl11.glMatrixMode(5888);
-        gl11.glLoadIdentity();
-        if (isGLReady()) {
-            try {
+
+        try {
+            gl10.glMatrixMode(5889); // GL_PROJECTION
+            gl10.glLoadIdentity();
+            GLU.gluOrtho2D(gl10, 0.0f, _width, 0.0f, _height);
+            gl10.glMatrixMode(5888); // GL_MODELVIEW
+            gl10.glLoadIdentity();
+
+            if (isGLReady() && this.mDisplayable != null) {
                 GLGraphics gLGraphics = GLGraphics.getInstance();
-                gLGraphics.setGl(gl11);
+                if (gl11 != null) {
+                    gLGraphics.setGl(gl11);
+                }
                 this.mDisplayable.paint(gLGraphics);
-                gl11.glPopMatrix();
-            } catch (Exception e) {
-                System.out.println("DRAW EXCEPTION! " + e);
-                e.printStackTrace();
             }
+        } catch (Throwable e) {
+            System.out.println("DRAW EXCEPTION! " + e);
+            e.printStackTrace();
         }
-        if (smUnloadTextures != null && smUnloadTextures.size() > 0) {
+
+        // Process texture unloading queue safely without concurrent modification
+        if (smUnloadTextures != null && !smUnloadTextures.isEmpty()) {
             synchronized (smProcessingTexturesLock) {
-                for (OGLTexture oGLTexture2 : smUnloadTextures) {
-                    for (OGLTexture oGLTexture3 : smActiveTextures) {
-                        if (oGLTexture3.getFilename().equals(oGLTexture2.getFilename())) {
-                            smActiveTextures.remove(oGLTexture3);
+                Iterator<OGLTexture> it2 = smUnloadTextures.iterator();
+                while (it2.hasNext()) {
+                    OGLTexture oGLTexture2 = it2.next();
+                    try {
+                        Iterator<OGLTexture> activeIt = smActiveTextures.iterator();
+                        while (activeIt.hasNext()) {
+                            OGLTexture oGLTexture3 = activeIt.next();
+                            if (oGLTexture3.getFilename() != null && oGLTexture3.getFilename().equals(oGLTexture2.getFilename())) {
+                                activeIt.remove();
+                            }
                         }
+                        if (gl11 != null) {
+                            oGLTexture2.unload(gl11);
+                        }
+                        it2.remove();
                     }
-                    oGLTexture2.unload((GL11) gl10);
-                    smUnloadTextures.remove(oGLTexture2);
+                    catch (Throwable t) {
+                        it2.remove();
+                    }
                 }
             }
         }
@@ -134,28 +177,36 @@ public class DCRenderer implements GLSurfaceView.Renderer {
 
     @Override // android.opengl.GLSurfaceView.Renderer
     public void onSurfaceChanged(GL10 gl10, int i, int i2) {
-        GL11 gl11 = (GL11) gl10;
-        gl11.glViewport(0, 0, i, i2);
-        gl11.glMatrixMode(5889);
-        gl11.glLoadIdentity();
-        gl11.glDisable(CsvIDs.CSVID_OBJECTIVE255);
-        gl11.glClear(16384);
-        gl11.glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
-        gl11.glEnable(CsvIDs.CSVID_OBJECTIVE255);
-        gl11.glMatrixMode(5888);
-        gl11.glLoadIdentity();
+        if (gl10 == null) {
+            return;
+        }
+        try {
+            gl10.glViewport(0, 0, i, i2);
+            gl10.glMatrixMode(5889);
+            gl10.glLoadIdentity();
+            gl10.glClear(16384);
+            gl10.glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
+            gl10.glMatrixMode(5888);
+            gl10.glLoadIdentity();
+        } catch (Throwable ignored) {
+        }
         _width = i;
         _height = i2;
     }
 
     @Override // android.opengl.GLSurfaceView.Renderer
     public void onSurfaceCreated(GL10 gl10, EGLConfig eGLConfig) {
-        GL11 gl11 = (GL11) gl10;
-        gl11.glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
-        gl11.glHint(CsvIDs.CSVID_OBJECTIVE280, 4354);
-        gl11.glHint(CsvIDs.CSVID_OBJECTIVE281, 4354);
+        if (gl10 == null) {
+            return;
+        }
+        try {
+            gl10.glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
+            gl10.glHint(CsvIDs.CSVID_OBJECTIVE280, 4354);
+            gl10.glHint(CsvIDs.CSVID_OBJECTIVE281, 4354);
+        } catch (Throwable ignored) {
+        }
         mLoadingComplete = false;
-        mGL = gl11;
+        mGL = gl10;
         mGLReady = false;
     }
 }

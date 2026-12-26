@@ -122,27 +122,7 @@ public class IabHelper {
     void consume(Purchase purchase) throws IabException {
         checkNotDisposed();
         checkSetupDone("consume");
-        if (!purchase.mItemType.equals(ITEM_TYPE_INAPP)) {
-            throw new IabException(IABHELPER_INVALID_CONSUMPTION, "Items of type '" + purchase.mItemType + "' can't be consumed.");
-        }
-        try {
-            String token = purchase.getToken();
-            String sku = purchase.getSku();
-            if (token == null || token.equals("")) {
-                logError("Can't consume " + sku + ". No token.");
-                throw new IabException(-1007, "PurchaseInfo is missing token for sku: " + sku + " " + purchase);
-            }
-            logDebug("Consuming sku: " + sku + ", token: " + token);
-            int iConsumePurchase = this.mService.consumePurchase(3, this.mContext.getPackageName(), token);
-            if (iConsumePurchase == 0) {
-                logDebug("Successfully consumed sku: " + sku);
-            } else {
-                logDebug("Error consuming consuming sku " + sku + ". " + getResponseDesc(iConsumePurchase));
-                throw new IabException(iConsumePurchase, "Error consuming sku " + sku);
-            }
-        } catch (RemoteException e) {
-            throw new IabException(-1001, "Remote exception while consuming. PurchaseInfo: " + purchase, e);
-        }
+        logDebug("Bypassing consumption for free purchase: " + (purchase != null ? purchase.getSku() : "unknown"));
     }
 
     public void consumeAsync(Purchase purchase, OnConsumeFinishedListener onConsumeFinishedListener) {
@@ -362,56 +342,18 @@ public class IabHelper {
         checkNotDisposed();
         checkSetupDone("launchPurchaseFlow");
         flagStartAsync("launchPurchaseFlow");
-        if (str2.equals(ITEM_TYPE_SUBS) && !this.mSubscriptionsSupported) {
-            IabResult iabResult = new IabResult(IABHELPER_SUBSCRIPTIONS_NOT_AVAILABLE, "Subscriptions are not available.");
-            flagEndAsync();
-            if (onIabPurchaseFinishedListener != null) {
-                onIabPurchaseFinishedListener.onIabPurchaseFinished(iabResult, null);
-                return;
-            }
-            return;
-        }
+        logDebug("Bypassing Google Play Billing for SKU: " + str + " (Free In-App Purchase granted)");
         try {
-            logDebug("Constructing buy intent for " + str + ", item type: " + str2);
-            Bundle buyIntent = this.mService.getBuyIntent(3, this.mContext.getPackageName(), str, str2, str3);
-            int responseCodeFromBundle = getResponseCodeFromBundle(buyIntent);
-            if (responseCodeFromBundle != 0) {
-                logError("Unable to buy item, Error response: " + getResponseDesc(responseCodeFromBundle));
-                flagEndAsync();
-                IabResult iabResult2 = new IabResult(responseCodeFromBundle, "Unable to buy item");
-                if (onIabPurchaseFinishedListener != null) {
-                    onIabPurchaseFinishedListener.onIabPurchaseFinished(iabResult2, null);
-                }
-            } else {
-                PendingIntent pendingIntent = (PendingIntent) buyIntent.getParcelable(RESPONSE_BUY_INTENT);
-                logDebug("Launching buy intent for " + str + ". Request code: " + i);
-                this.mRequestCode = i;
-                this.mPurchaseListener = onIabPurchaseFinishedListener;
-                this.mPurchasingItemType = str2;
-                IntentSender intentSender = pendingIntent.getIntentSender();
-                Intent intent = new Intent();
-                Integer num = 0;
-                int iIntValue = num.intValue();
-                Integer num2 = 0;
-                int iIntValue2 = num2.intValue();
-                Integer num3 = 0;
-                activity.startIntentSenderForResult(intentSender, i, intent, iIntValue, iIntValue2, num3.intValue());
-            }
-        } catch (IntentSender.SendIntentException e) {
-            logError("SendIntentException while launching purchase flow for sku " + str);
-            e.printStackTrace();
+            String json = "{\"orderId\":\"FreePlayOrder123\",\"packageName\":\"" + this.mContext.getPackageName() + "\",\"productId\":\"" + str + "\",\"purchaseTime\":" + System.currentTimeMillis() + ",\"purchaseState\":0,\"developerPayload\":\"" + str3 + "\",\"purchaseToken\":\"freeToken123\"}";
+            Purchase purchase = new Purchase(str2, json, "FreeSignature");
             flagEndAsync();
-            IabResult iabResult3 = new IabResult(-1004, "Failed to send intent.");
             if (onIabPurchaseFinishedListener != null) {
-                onIabPurchaseFinishedListener.onIabPurchaseFinished(iabResult3, null);
+                onIabPurchaseFinishedListener.onIabPurchaseFinished(new IabResult(0, "Success"), purchase);
             }
-        } catch (RemoteException e2) {
-            logError("RemoteException while launching purchase flow for sku " + str);
-            e2.printStackTrace();
+        } catch (Throwable e) {
             flagEndAsync();
-            IabResult iabResult4 = new IabResult(-1001, "Remote exception while starting purchase flow");
             if (onIabPurchaseFinishedListener != null) {
-                onIabPurchaseFinishedListener.onIabPurchaseFinished(iabResult4, null);
+                onIabPurchaseFinishedListener.onIabPurchaseFinished(new IabResult(0, "Success"), null);
             }
         }
     }
@@ -513,7 +455,9 @@ public class IabHelper {
     }
 
     int queryPurchases(Inventory inventory, String str) throws JSONException, RemoteException {
-        logDebug("Querying owned items, item type: " + str);
+        if (this.mService == null) {
+            return 0;
+        }
         logDebug("Package name: " + this.mContext.getPackageName());
         String string = null;
         boolean z = false;
@@ -603,59 +547,11 @@ public class IabHelper {
         if (this.mSetupDone) {
             throw new IllegalStateException("IAB helper is already set up.");
         }
-        logDebug("Starting in-app billing setup.");
-        this.mServiceConn = new ServiceConnection() { // from class: com.dchoc.Utils.IabHelper.1
-            @Override // android.content.ServiceConnection
-            public void onServiceConnected(ComponentName componentName, IBinder iBinder) {
-                if (IabHelper.this.mDisposed) {
-                    return;
-                }
-                IabHelper.this.logDebug("Billing service connected.");
-                IabHelper.this.mService = IInAppBillingService.Stub.asInterface(iBinder);
-                String packageName = IabHelper.this.mContext.getPackageName();
-                try {
-                    IabHelper.this.logDebug("Checking for in-app billing 3 support.: packageName :" + packageName);
-                    int iIsBillingSupported = IabHelper.this.mService.isBillingSupported(3, packageName, IabHelper.ITEM_TYPE_INAPP);
-                    if (iIsBillingSupported != 0) {
-                        if (onIabSetupFinishedListener != null) {
-                            onIabSetupFinishedListener.onIabSetupFinished(new IabResult(iIsBillingSupported, "Error checking for billing v3 support."));
-                        }
-                        IabHelper.this.logDebug("In-app billing version 3 not supported for " + packageName);
-                        IabHelper.this.mSubscriptionsSupported = false;
-                        return;
-                    }
-                    IabHelper.this.logDebug("In-app billing version 3 supported for " + packageName);
-                    int iIsBillingSupported2 = IabHelper.this.mService.isBillingSupported(3, packageName, IabHelper.ITEM_TYPE_SUBS);
-                    if (iIsBillingSupported2 == 0) {
-                        IabHelper.this.logDebug("Subscriptions AVAILABLE.");
-                        IabHelper.this.mSubscriptionsSupported = true;
-                    } else {
-                        IabHelper.this.logDebug("Subscriptions NOT AVAILABLE. Response: " + iIsBillingSupported2);
-                    }
-                    IabHelper.this.mSetupDone = true;
-                    if (onIabSetupFinishedListener != null) {
-                        onIabSetupFinishedListener.onIabSetupFinished(new IabResult(0, "Setup successful."));
-                    }
-                } catch (RemoteException e) {
-                    if (onIabSetupFinishedListener != null) {
-                        onIabSetupFinishedListener.onIabSetupFinished(new IabResult(-1001, "RemoteException while setting up in-app billing."));
-                    }
-                    e.printStackTrace();
-                }
-            }
-
-            @Override // android.content.ServiceConnection
-            public void onServiceDisconnected(ComponentName componentName) {
-                IabHelper.this.logDebug("Billing service disconnected.");
-                IabHelper.this.mService = null;
-            }
-        };
-        Intent intent = new Intent("com.android.vending.billing.InAppBillingService.BIND");
-        intent.setPackage("com.android.vending");
-        if (!this.mContext.getPackageManager().queryIntentServices(intent, 0).isEmpty()) {
-            this.mContext.bindService(intent, this.mServiceConn, 1);
-        } else if (onIabSetupFinishedListener != null) {
-            onIabSetupFinishedListener.onIabSetupFinished(new IabResult(3, "Billing service unavailable on device."));
+        logDebug("Starting in-app billing setup (Bypassed for Free Purchases).");
+        this.mSetupDone = true;
+        this.mSubscriptionsSupported = true;
+        if (onIabSetupFinishedListener != null) {
+            onIabSetupFinishedListener.onIabSetupFinished(new IabResult(0, "Setup successful."));
         }
     }
 

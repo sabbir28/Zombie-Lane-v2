@@ -5,19 +5,12 @@ import com.dchoc.hud.HUDButton;
 import com.dchoc.idead.servlets.ServletRequest;
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
+import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
-import java.util.ArrayList;
+import java.net.URLEncoder;
 import java.util.Hashtable;
 import java.util.Map;
-import org.apache.http.HttpResponse;
-import org.apache.http.client.entity.UrlEncodedFormEntity;
-import org.apache.http.client.methods.HttpPost;
-import org.apache.http.impl.client.DefaultHttpClient;
-import org.apache.http.message.BasicNameValuePair;
-import org.apache.http.params.BasicHttpParams;
-import org.apache.http.params.HttpConnectionParams;
-import org.apache.http.util.EntityUtils;
 
 /* JADX INFO: loaded from: classes.dex */
 public class TapjoyURLConnection {
@@ -29,7 +22,6 @@ public class TapjoyURLConnection {
 
     public String connectToURL(String str, String str2) {
         String string;
-        Exception e;
         try {
             String strReplaceAll = (str + str2).replaceAll(" ", ServletRequest.WHITE_SPACE_URL);
             TapjoyLog.i(TAPJOY_URL_CONNECTION, "baseURL: " + str);
@@ -37,81 +29,77 @@ public class TapjoyURLConnection {
             HttpURLConnection httpURLConnection = (HttpURLConnection) new URL(strReplaceAll).openConnection();
             httpURLConnection.setConnectTimeout(HUDButton.BUTTON_WINDOW_LEVEL_UP_CLOSE);
             httpURLConnection.setReadTimeout(30000);
-            String responseMessage = httpURLConnection.getResponseMessage();
-            try {
-                httpURLConnection.connect();
-                BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(httpURLConnection.getInputStream()));
-                StringBuilder sb = new StringBuilder();
-                try {
-                    while (true) {
-                        String line = bufferedReader.readLine();
-                        if (line == null) {
-                            break;
-                        }
-                        sb.append(line + '\n');
-                    }
-                    string = sb.toString();
-                    TapjoyLog.i(TAPJOY_URL_CONNECTION, "--------------------");
-                    TapjoyLog.i(TAPJOY_URL_CONNECTION, "response size: " + string.length());
-                    TapjoyLog.i(TAPJOY_URL_CONNECTION, "response: ");
-                    TapjoyLog.i(TAPJOY_URL_CONNECTION, "" + string);
-                    TapjoyLog.i(TAPJOY_URL_CONNECTION, "--------------------");
-                    return string;
-                } catch (Exception e2) {
-                    TapjoyLog.e(TAPJOY_URL_CONNECTION, "Exception: " + e2.toString());
-                }
-                string = sb.toString();
-            } catch (Exception e3) {
-                string = responseMessage;
-                e = e3;
+            httpURLConnection.connect();
+            BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(httpURLConnection.getInputStream(), "UTF-8"));
+            StringBuilder sb = new StringBuilder();
+            String line;
+            while ((line = bufferedReader.readLine()) != null) {
+                sb.append(line).append('\n');
             }
-        } catch (Exception e4) {
-            string = null;
-            e = e4;
+            string = sb.toString().trim();
+            TapjoyLog.i(TAPJOY_URL_CONNECTION, "--------------------");
+            TapjoyLog.i(TAPJOY_URL_CONNECTION, "response size: " + string.length());
+            TapjoyLog.i(TAPJOY_URL_CONNECTION, "response: ");
+            TapjoyLog.i(TAPJOY_URL_CONNECTION, "" + string);
+            TapjoyLog.i(TAPJOY_URL_CONNECTION, "--------------------");
+            return string;
+        } catch (Exception e2) {
+            TapjoyLog.e(TAPJOY_URL_CONNECTION, "Exception: " + e2.toString());
+            return null;
         }
-        return string;
     }
 
     public String connectToURLwithPOST(String str, Hashtable<String, String> hashtable, Hashtable<String, String> hashtable2) {
-        Exception e;
-        String string;
+        String string = null;
         try {
             String strReplaceAll = str.replaceAll(" ", ServletRequest.WHITE_SPACE_URL);
             TapjoyLog.i(TAPJOY_URL_CONNECTION, "baseURL: " + str);
             TapjoyLog.i(TAPJOY_URL_CONNECTION, "requestURL: " + strReplaceAll);
-            HttpPost httpPost = new HttpPost(strReplaceAll);
-            ArrayList arrayList = new ArrayList();
+
+            StringBuilder postData = new StringBuilder();
             for (Map.Entry<String, String> entry : hashtable.entrySet()) {
-                arrayList.add(new BasicNameValuePair(entry.getKey(), entry.getValue()));
+                if (postData.length() > 0) postData.append("&");
+                postData.append(URLEncoder.encode(entry.getKey(), "UTF-8")).append("=").append(URLEncoder.encode(entry.getValue(), "UTF-8"));
                 TapjoyLog.i(TAPJOY_URL_CONNECTION, "key: " + entry.getKey() + ", value: " + Uri.encode(entry.getValue()));
             }
             if (hashtable2 != null && hashtable2.size() > 0) {
                 for (Map.Entry<String, String> entry2 : hashtable2.entrySet()) {
-                    arrayList.add(new BasicNameValuePair("data[" + entry2.getKey() + "]", entry2.getValue()));
+                    if (postData.length() > 0) postData.append("&");
+                    postData.append(URLEncoder.encode("data[" + entry2.getKey() + "]", "UTF-8")).append("=").append(URLEncoder.encode(entry2.getValue(), "UTF-8"));
                     TapjoyLog.i(TAPJOY_URL_CONNECTION, "key: " + entry2.getKey() + ", value: " + Uri.encode(entry2.getValue()));
                 }
             }
-            httpPost.setEntity(new UrlEncodedFormEntity(arrayList));
-            TapjoyLog.i(TAPJOY_URL_CONNECTION, "HTTP POST: " + httpPost.toString());
-            BasicHttpParams basicHttpParams = new BasicHttpParams();
-            HttpConnectionParams.setConnectionTimeout(basicHttpParams, HUDButton.BUTTON_WINDOW_LEVEL_UP_CLOSE);
-            HttpConnectionParams.setSoTimeout(basicHttpParams, 30000);
-            HttpResponse httpResponseExecute = new DefaultHttpClient(basicHttpParams).execute(httpPost);
-            string = EntityUtils.toString(httpResponseExecute.getEntity());
-            try {
-                TapjoyLog.i(TAPJOY_URL_CONNECTION, "--------------------");
-                TapjoyLog.i(TAPJOY_URL_CONNECTION, "response status: " + httpResponseExecute.getStatusLine().getStatusCode());
-                TapjoyLog.i(TAPJOY_URL_CONNECTION, "response size: " + string.length());
-                TapjoyLog.i(TAPJOY_URL_CONNECTION, "response: ");
-                TapjoyLog.i(TAPJOY_URL_CONNECTION, "" + string);
-                TapjoyLog.i(TAPJOY_URL_CONNECTION, "--------------------");
-            } catch (Exception e2) {
-                e = e2;
-                TapjoyLog.e(TAPJOY_URL_CONNECTION, "Exception: " + e.toString());
+
+            byte[] postDataBytes = postData.toString().getBytes("UTF-8");
+            HttpURLConnection conn = (HttpURLConnection) new URL(strReplaceAll).openConnection();
+            conn.setRequestMethod("POST");
+            conn.setConnectTimeout(HUDButton.BUTTON_WINDOW_LEVEL_UP_CLOSE);
+            conn.setReadTimeout(30000);
+            conn.setDoOutput(true);
+            conn.setRequestProperty("Content-Type", "application/x-www-form-urlencoded");
+            conn.setRequestProperty("Content-Length", String.valueOf(postDataBytes.length));
+
+            try (OutputStream os = conn.getOutputStream()) {
+                os.write(postDataBytes);
             }
+
+            int responseCode = conn.getResponseCode();
+            BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(responseCode >= 400 ? conn.getErrorStream() : conn.getInputStream(), "UTF-8"));
+            StringBuilder sb = new StringBuilder();
+            String line;
+            while ((line = bufferedReader.readLine()) != null) {
+                sb.append(line).append('\n');
+            }
+            string = sb.toString().trim();
+
+            TapjoyLog.i(TAPJOY_URL_CONNECTION, "--------------------");
+            TapjoyLog.i(TAPJOY_URL_CONNECTION, "response status: " + responseCode);
+            TapjoyLog.i(TAPJOY_URL_CONNECTION, "response size: " + string.length());
+            TapjoyLog.i(TAPJOY_URL_CONNECTION, "response: ");
+            TapjoyLog.i(TAPJOY_URL_CONNECTION, "" + string);
+            TapjoyLog.i(TAPJOY_URL_CONNECTION, "--------------------");
         } catch (Exception e3) {
-            e = e3;
-            string = null;
+            TapjoyLog.e(TAPJOY_URL_CONNECTION, "Exception: " + e3.toString());
         }
         return string;
     }

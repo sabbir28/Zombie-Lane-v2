@@ -37,23 +37,32 @@ public class BasicPlayer implements Player {
         fileStreamPath.mkdirs();
         this.tempMediaFile = File.createTempFile("temp" + System.currentTimeMillis(), "", fileStreamPath);
         FileOutputStream fileOutputStream = new FileOutputStream(this.tempMediaFile);
-        byte[] bArr = new byte[1024];
-        while (true) {
-            int i = inputStream.read(bArr);
-            if (i <= 0) {
-                inputStream.close();
-                this.state = 0;
-                this.mediaPlayer = null;
-                try {
-                    realize();
-                    return;
-                } catch (Exception e) {
-                    this.state = 0;
-                    this.mediaPlayer = null;
-                    return;
+        try {
+            byte[] bArr = new byte[1024];
+            while (true) {
+                int i = inputStream.read(bArr);
+                if (i <= 0) {
+                    break;
                 }
+                fileOutputStream.write(bArr, 0, i);
             }
-            fileOutputStream.write(bArr, 0, i);
+        } finally {
+            try {
+                fileOutputStream.close();
+            } catch (IOException ignored) {
+            }
+            try {
+                inputStream.close();
+            } catch (IOException ignored) {
+            }
+        }
+        this.state = 0;
+        this.mediaPlayer = null;
+        try {
+            realize();
+        } catch (Exception e) {
+            this.state = 0;
+            this.mediaPlayer = null;
         }
     }
 
@@ -136,10 +145,15 @@ public class BasicPlayer implements Player {
     public void close() {
         try {
             stop();
-        } catch (MediaException e) {
+        } catch (Exception e) {
         }
-        this.mediaPlayer.release();
-        this.mediaPlayer = null;
+        if (this.mediaPlayer != null) {
+            try {
+                this.mediaPlayer.release();
+            } catch (Exception ignored) {
+            }
+            this.mediaPlayer = null;
+        }
         this.state = 0;
     }
 
@@ -148,9 +162,9 @@ public class BasicPlayer implements Player {
         if (this.state == 400) {
             try {
                 stop();
-            } catch (MediaException e) {
+            } catch (Exception e) {
             }
-        } else {
+        } else if (this.mediaPlayer != null) {
             this.mediaPlayer.reset();
             this.state = 200;
         }
@@ -189,12 +203,12 @@ public class BasicPlayer implements Player {
 
     @Override // javax.microedition.media.Player
     public long getDuration() {
-        return this.mediaPlayer.getDuration();
+        return this.mediaPlayer != null ? this.mediaPlayer.getDuration() : 0L;
     }
 
     @Override // javax.microedition.media.Player
     public long getMediaTime() {
-        return this.mediaPlayer.getCurrentPosition();
+        return this.mediaPlayer != null ? this.mediaPlayer.getCurrentPosition() : 0L;
     }
 
     @Override // javax.microedition.media.Player
@@ -251,6 +265,9 @@ public class BasicPlayer implements Player {
 
     @Override // javax.microedition.media.Player
     public void setLoopCount(int i) {
+        if (this.mediaPlayer == null) {
+            return;
+        }
         if (i == 1) {
             this.mediaPlayer.setLooping(false);
         } else {
@@ -260,7 +277,9 @@ public class BasicPlayer implements Player {
 
     @Override // javax.microedition.media.Player
     public long setMediaTime(long j) throws MediaException {
-        this.mediaPlayer.seekTo((int) j);
+        if (this.mediaPlayer != null) {
+            this.mediaPlayer.seekTo((int) j);
+        }
         return j;
     }
 

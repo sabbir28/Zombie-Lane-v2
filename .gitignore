@@ -9,3 +9,7 @@
 .cxx
 local.properties
 app/build/
+
+# Local APK watcher script and downloads
+watch_apk.py
+apk_downloads/

@@ -1248,6 +1248,7 @@ public final class Toolkit extends GameCanvas implements PlayerListener {
     }
 
     public static void pauseMusic() {
+        AndroidAudioManager.pauseLoopingMusic();
         if (sm_currentMusic != null) {
             try {
                 sm_currentMusic.stop();
@@ -1257,11 +1258,16 @@ public final class Toolkit extends GameCanvas implements PlayerListener {
     }
 
     public static Player playMidi(int i, int i2, int i3, int i4) {
-        if (i2 == -1) {
-            AndroidAudioManager.playLoopingmusic(i);
-            sm_currentMusicRID = i;
-            sm_soundTimeStamp = System.currentTimeMillis();
-        } else {
+        if (i == -1) {
+            return null;
+        }
+        if (i4 == 1 || i2 == -1 || i == R.raw.sound_file_bg) {
+            if (sm_musicVolume > 0) {
+                AndroidAudioManager.playMusic(i, i2 == -1);
+                sm_currentMusicRID = i;
+            }
+            sm_soundTimeStamp = 0L;
+        } else if (sm_soundEffectVolume > 0) {
             AndroidAudioManager.playSoundEffect(i, i2);
             sm_currentSoundEffectRID = i;
         }
@@ -1269,24 +1275,14 @@ public final class Toolkit extends GameCanvas implements PlayerListener {
     }
 
     public static void playMusic(int i, int i2) {
-        if (sm_musicVolume != 0 && i != -1) {
-            resetDynamicSoundSettings();
-            stopMusic();
-            sm_musicLoopsLeft = i2;
-            sm_currentMusic = null;
-            sm_currentMusic = playMidi(i, i2, sm_musicVolume, 1);
-            setDynamicSoundSettings();
-            sm_currentMusicRID = i;
-        }
         if (sm_musicVolume == 0 || i == -1) {
             return;
         }
-        iWrapper.stopMusic();
-        if (i2 == -1) {
-            iWrapper.playMusic(i);
-        } else {
-            iWrapper.playMusicNoLoop(i);
-        }
+        resetDynamicSoundSettings();
+        sm_musicLoopsLeft = i2;
+        sm_currentMusic = playMidi(i, i2, sm_musicVolume, 1);
+        setDynamicSoundSettings();
+        sm_currentMusicRID = i;
     }
 
     public static void playSoundEffect(int i, int i2) {
@@ -1294,16 +1290,17 @@ public final class Toolkit extends GameCanvas implements PlayerListener {
             return;
         }
         sm_soundEffectLoopsLeft = i2;
-        sm_currentSoundEffect = playMidi(i, i2, sm_soundEffectVolume, 1);
+        sm_currentSoundEffect = playMidi(i, i2, sm_soundEffectVolume, 0);
         sm_currentSoundEffectRID = i;
         int index = getIndex(i);
-        if (index != -1 && sm_soundEffects[index] == null) {
-            sm_soundEffects[index] = new Vector();
+        if (index != -1 && sm_soundEffects != null && index < sm_soundEffects.length) {
+            if (sm_soundEffects[index] == null) {
+                sm_soundEffects[index] = new Vector();
+            }
+            if (sm_currentSoundEffect != null && !sm_soundEffects[index].contains(sm_currentSoundEffect)) {
+                sm_soundEffects[index].addElement(sm_currentSoundEffect);
+            }
         }
-        if (sm_soundEffects[index].contains(sm_currentSoundEffect)) {
-            return;
-        }
-        sm_soundEffects[index].addElement(sm_currentSoundEffect);
     }
 
     public static void preloadSound(int i) {
@@ -1589,8 +1586,10 @@ public final class Toolkit extends GameCanvas implements PlayerListener {
 
     public static void setMusicVolume(int i) {
         sm_musicVolume = i;
-        if (sm_musicVolume == 0) {
+        if (sm_musicVolume <= 0) {
             stopMusic();
+        } else {
+            AndroidAudioManager.updateMusicVolume();
         }
     }
 
@@ -1694,7 +1693,8 @@ public final class Toolkit extends GameCanvas implements PlayerListener {
 
     public static void setSoundEffectVolume(int i) {
         sm_soundEffectVolume = i;
-        if (sm_soundEffectVolume == 0) {
+        AndroidAudioManager.PLAY_SOUND_EFFECTS = i > 0;
+        if (sm_soundEffectVolume <= 0) {
             stopSoundEffect();
         }
     }
@@ -1800,20 +1800,16 @@ public final class Toolkit extends GameCanvas implements PlayerListener {
         if (sm_currentSoundEffectRID != -1) {
             AndroidAudioManager.stopSound(sm_currentSoundEffectRID);
         }
+        AndroidAudioManager.stopAllSounds();
         sm_currentSoundEffectRID = -1;
     }
 
     public static void stopSoundEffect(int i) {
+        AndroidAudioManager.stopSound(i);
         int index = getIndex(i);
-        if (index != -1 && sm_soundEffects[index] != null) {
-            int i2 = 0;
-            while (true) {
-                int i3 = i2;
-                if (i3 >= sm_soundEffects[index].size()) {
-                    break;
-                }
+        if (index != -1 && sm_soundEffects != null && index < sm_soundEffects.length && sm_soundEffects[index] != null) {
+            for (int i3 = 0; i3 < sm_soundEffects[index].size(); i3++) {
                 stopMidi((Player) sm_soundEffects[index].elementAt(i3));
-                i2 = i3 + 1;
             }
             if (sm_soundEffects[index].size() > 0) {
                 sm_soundEffects[index].removeAllElements();
@@ -1837,16 +1833,8 @@ public final class Toolkit extends GameCanvas implements PlayerListener {
                 sm_listener.keyEventOccurred(sm_lastPressedKeys[i2], 1);
             }
             sm_lastPressedKeyIndex = -1;
-        }
-        if (i == 0) {
             sm_soundTimeStamp = 0L;
         }
-        if (i != 2 || sm_soundTimeStamp == 0 || System.currentTimeMillis() - sm_soundTimeStamp <= getSoundLength(sm_currentMusicRID)) {
-            return;
-        }
-        iWrapper.stopMusic();
-        iWrapper.playMusic(sm_currentMusicRID);
-        sm_soundTimeStamp = System.currentTimeMillis();
     }
 
     public static void translateControllerEventToKeyEvent(int i, int i2, int i3, int i4) {

@@ -934,8 +934,14 @@ public class GameEngine {
                     this.mFacebook.logicUpdate(i);
                     this.mGameCenter.logicUpdate(i);
                     this.mTwitter.logicUpdate(i);
+                    // Dispatch queued touch events to HUD/WindowManager first. Modal UI windows
+                    // (such as WindowCreateCharacter) consume the TouchEvent so it does not leak
+                    // into the background isometric game scene below.
                     while (this.mTouchManager.hasEvents()) {
                         TouchEvent touchEventPopEvent = this.mTouchManager.popEvent();
+                        if (touchEventPopEvent == null) {
+                            break;
+                        }
                         if (!touchEventPopEvent.isConsumed()) {
                             HUD.pointerEvent(touchEventPopEvent);
                         }

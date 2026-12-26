@@ -180,6 +180,13 @@ public final class WindowManager {
         firstOpenedWindow().invalidate();
     }
 
+    /**
+     * Routes touch input to the topmost open window.
+     *
+     * @return {@code false} if a modal window handled/blocked the touch (preventing
+     *         in-game HUD and background scene from receiving it), or {@code true}
+     *         if no modal window is blocking further HUD/scene dispatch.
+     */
     public static boolean pointerEvent(TouchEvent touchEvent) {
         if (!smOpenedWindows.isEmpty()) {
             Window window = (Window) smOpenedWindows.firstElement();

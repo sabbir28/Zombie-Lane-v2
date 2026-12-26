@@ -50,130 +50,137 @@ public class HUDAutoTextField extends HUDObject {
         setParent(hUDObject);
     }
 
+    /**
+     * Splits {@code str} into lines stored in {@link #mSplittedText} and computes
+     * {@link #mTextWidth} and {@link #mTextHeight}.
+     *
+     * Note: Fixed a JADX decompilation bug where {@code lineStart} and {@code currentPos}
+     * were merged into a single index variable ({@code str.substring(i, i)}), which caused
+     * every HUDAutoTextField (window titles, button labels, dialogs) to render empty text.
+     */
     private void splitText(String str) {
-        boolean z;
-        if (str == null) {
+        if (str == null || this.mFont == null) {
             return;
         }
         int length = str.length();
         this.mTextHeight = (short) 0;
-        if (str.length() == 0) {
+        if (length == 0) {
             smLines.removeAllElements();
             smLines.addElement(str);
         } else {
-            boolean z2 = this.mSearchScale;
+            boolean keepSearchingScale = this.mSearchScale;
             this.mScale = 1.0f;
             do {
                 smLines.removeAllElements();
-                int i = 0;
-                int iIndexOf = 0;
+                int lineStart = 0;
+                int paragraphEnd = 0;
                 this.mTextWidth = (short) 0;
-                while (iIndexOf < length) {
-                    iIndexOf = str.indexOf(LINE_CHANGE_SYMBOL, i);
-                    if (iIndexOf == -1) {
-                        iIndexOf = length;
+                while (paragraphEnd < length && lineStart <= length) {
+                    paragraphEnd = str.indexOf(LINE_CHANGE_SYMBOL, lineStart);
+                    if (paragraphEnd == -1) {
+                        paragraphEnd = length;
                     }
-                    boolean z3 = false;
-                    while (!z3) {
-                        int iFloor = 0;
-                        int i2 = -1;
-                        int iFloor2 = 0;
-                        int i3 = this.mSplitUsingWidth ? this.mWidth : Integer.MAX_VALUE;
-                        while (iFloor <= i3 && i < iIndexOf) {
-                            char cCharAt = str.charAt(i);
-                            iFloor += (int) Math.floor(this.mFont.charWidth(cCharAt) * this.mScale);
-                            int i4 = i + 1;
-                            if (cCharAt == ' ') {
-                                iFloor2 = iFloor;
-                                i2 = i4;
+                    boolean reachedParagraphEnd = false;
+                    while (!reachedParagraphEnd) {
+                        int scannedWidth = 0;
+                        int lastSpaceAfterIdx = -1;
+                        int widthAtLastSpace = 0;
+                        int maxLineWidth = (this.mSplitUsingWidth && this.mWidth > 0) ? this.mWidth : Integer.MAX_VALUE;
+                        int currentPos = lineStart;
+
+                        // Scan characters until we reach the explicit line break or exceed maxLineWidth.
+                        while (scannedWidth <= maxLineWidth && currentPos < paragraphEnd) {
+                            char ch = str.charAt(currentPos);
+                            scannedWidth += (int) Math.floor(this.mFont.charWidth(ch) * this.mScale);
+                            int nextPos = currentPos + 1;
+                            if (ch == ' ') {
+                                widthAtLastSpace = scannedWidth;
+                                lastSpaceAfterIdx = nextPos;
                             }
-                            i = i4;
+                            currentPos = nextPos;
                         }
-                        if (i != iIndexOf || iFloor > i3) {
-                            if (i2 == -1) {
-                                boolean z4 = false;
-                                for (int i5 = i - 1; i5 > i; i5--) {
-                                    char cCharAt2 = str.charAt(i5);
-                                    if (cCharAt2 == '.' || cCharAt2 == '/' || cCharAt2 == ' ') {
-                                        z4 = true;
-                                    }
-                                }
-                                if (!z4) {
-                                    iFloor2 = iFloor;
-                                    while (true) {
-                                        if (i >= length) {
-                                            z = z3;
-                                            break;
-                                        }
-                                        i++;
-                                        if (i == iIndexOf) {
-                                            z = true;
-                                            break;
-                                        }
-                                        iFloor2 += (int) Math.floor(this.mFont.charWidth(str.charAt(i)) * this.mScale);
-                                        if (str.charAt(i) == ' ') {
-                                            z = true;
-                                            break;
-                                        }
-                                    }
-                                } else {
-                                    int i6 = i - 1;
-                                    int i7 = i6;
-                                    i = i6;
-                                    boolean z5 = false;
-                                    int iFloor3 = iFloor;
-                                    while (i7 > i && !z5) {
-                                        char cCharAt3 = str.charAt(i7);
-                                        if (cCharAt3 == '.' || cCharAt3 == '/') {
-                                            z5 = true;
-                                            i = i7 + 1;
-                                            iFloor = iFloor3;
-                                        }
-                                        i7--;
-                                        iFloor3 -= (int) Math.floor(this.mFont.charWidth(cCharAt3) * this.mScale);
-                                    }
-                                    iFloor2 = iFloor;
-                                    z = z3;
-                                }
-                            } else {
-                                i = i2 - 1;
-                                z = z3;
-                            }
+
+                        int lineEnd;
+                        int finalLineWidth;
+                        int nextLineStart;
+
+                        if (currentPos == paragraphEnd && scannedWidth <= maxLineWidth) {
+                            // Entire remaining paragraph fits on this line.
+                            reachedParagraphEnd = true;
+                            lineEnd = currentPos;
+                            finalLineWidth = scannedWidth;
+                            nextLineStart = (currentPos < length)
+                                    ? currentPos + LINE_CHANGE_SYMBOL.length()
+                                    : currentPos;
+                        } else if (lastSpaceAfterIdx != -1) {
+                            // Wrap cleanly at the last space before exceeding maxLineWidth.
+                            lineEnd = lastSpaceAfterIdx - 1;
+                            finalLineWidth = widthAtLastSpace;
+                            nextLineStart = lastSpaceAfterIdx;
                         } else {
-                            int i8 = iFloor;
-                            z = true;
-                            iFloor2 = i8;
+                            // Single token exceeds maxLineWidth: check if we can wrap after '.' or '/'.
+                            int breakAfterDelimiter = -1;
+                            int widthUpToDelimiter = scannedWidth;
+                            for (int k = currentPos - 1; k > lineStart; k--) {
+                                char ch = str.charAt(k);
+                                if (ch == '.' || ch == '/') {
+                                    breakAfterDelimiter = k + 1;
+                                    break;
+                                }
+                                widthUpToDelimiter -= (int) Math.floor(this.mFont.charWidth(ch) * this.mScale);
+                            }
+
+                            if (breakAfterDelimiter != -1) {
+                                lineEnd = breakAfterDelimiter;
+                                finalLineWidth = widthUpToDelimiter;
+                                nextLineStart = breakAfterDelimiter;
+                            } else {
+                                // Keep an unbreakable word intact on one line (scaleToFit/searchScale will shrink it)
+                                // and advance to the next space or paragraph boundary.
+                                finalLineWidth = scannedWidth;
+                                while (currentPos < paragraphEnd && str.charAt(currentPos) != ' ') {
+                                    finalLineWidth += (int) Math.floor(this.mFont.charWidth(str.charAt(currentPos)) * this.mScale);
+                                    currentPos++;
+                                }
+                                lineEnd = currentPos;
+                                if (currentPos >= paragraphEnd) {
+                                    reachedParagraphEnd = true;
+                                    nextLineStart = (currentPos < length)
+                                            ? currentPos + LINE_CHANGE_SYMBOL.length()
+                                            : currentPos;
+                                } else {
+                                    // Stopped at ' '; skip the space and continue wrapping remaining words.
+                                    nextLineStart = currentPos + 1;
+                                }
+                            }
                         }
-                        smLines.addElement(str.substring(i, i));
-                        if (z && i < length) {
-                            i += 2;
-                        } else if (i2 != -1) {
-                            i++;
+
+                        smLines.addElement(str.substring(lineStart, lineEnd));
+                        this.mTextWidth = (short) Math.max((int) this.mTextWidth, finalLineWidth);
+
+                        // Guarantee forward progress to prevent any infinite loop on malformed strings.
+                        if (!reachedParagraphEnd && nextLineStart <= lineStart) {
+                            nextLineStart = Math.min(paragraphEnd, lineStart + 1);
+                            if (nextLineStart >= paragraphEnd) {
+                                reachedParagraphEnd = true;
+                            }
                         }
-                        this.mTextWidth = (short) Math.max((int) this.mTextWidth, iFloor2);
-                        z3 = z;
-                        i = i;
+                        lineStart = nextLineStart;
                     }
                 }
                 this.mTextHeight = (short) (smLines.size() * this.mFont.getHeight() * this.mScale);
-                if (z2) {
+                if (keepSearchingScale) {
                     if (this.mTextHeight <= this.mHeight || this.mScale - 0.2f < 0.2f) {
-                        z2 = false;
+                        keepSearchingScale = false;
                     } else {
                         this.mScale -= 0.2f;
                     }
                 }
-            } while (z2);
+            } while (keepSearchingScale);
         }
         this.mSplittedText = new String[smLines.size()];
-        int i9 = 0;
-        while (true) {
-            int i10 = i9;
-            if (i10 >= smLines.size()) {
-                return;
-            }
-            this.mSplittedText[i10] = (String) smLines.elementAt(i10);
-            i9 = i10 + 1;
+        for (int idx = 0; idx < smLines.size(); idx++) {
+            this.mSplittedText[idx] = (String) smLines.elementAt(idx);
         }
     }
 

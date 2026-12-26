@@ -16,8 +16,8 @@ import javax.microedition.midlet.MIDlet;
 /* JADX INFO: loaded from: classes.dex */
 public class DCRenderer implements GLSurfaceView.Renderer {
     private static int _height;
+    private static int _width;
     private static GL mGL;
-    private int _width;
     private Context mContext;
     private Displayable mDisplayable;
     public static boolean mGLReady = false;
@@ -45,6 +45,14 @@ public class DCRenderer implements GLSurfaceView.Renderer {
 
     public static int getSurfaceHeight() {
         return _height;
+    }
+
+    /**
+     * Returns the actual OpenGL surface width reported to {@link #onSurfaceChanged},
+     * keeping HUD/window layout and touch hitboxes 1:1 aligned on edge-to-edge/cutout displays.
+     */
+    public static int getSurfaceWidth() {
+        return _width;
     }
 
     public static boolean isGLReady() {
@@ -94,7 +102,7 @@ public class DCRenderer implements GLSurfaceView.Renderer {
         mGLReady = true;
         gl11.glMatrixMode(5889);
         gl11.glLoadIdentity();
-        GLU.gluOrtho2D(gl11, 0.0f, this._width, 0.0f, _height);
+        GLU.gluOrtho2D(gl11, 0.0f, _width, 0.0f, _height);
         gl11.glMatrixMode(5888);
         gl11.glLoadIdentity();
         if (isGLReady()) {
@@ -136,7 +144,7 @@ public class DCRenderer implements GLSurfaceView.Renderer {
         gl11.glEnable(CsvIDs.CSVID_OBJECTIVE255);
         gl11.glMatrixMode(5888);
         gl11.glLoadIdentity();
-        this._width = i;
+        _width = i;
         _height = i2;
     }
 

@@ -19,6 +19,16 @@ import com.dchoc.toolkit.ResourceIDs;
 import java.util.Vector;
 
 /* JADX INFO: loaded from: classes.dex */
+/**
+ * Modal character-selection window shown at the start of a new game
+ * ({@link TutorialFlow#STATE_TALK_TO_ROB}).
+ *
+ * Renders the "Create Your Character" title, gender toggle buttons (male/female),
+ * skin-tone option buttons, "Random" outfit button, live {@link PaperDoll} preview,
+ * and "Play" confirmation button. Because this window is modal ({@code mIsModal = true}),
+ * {@link WindowManager#pointerEvent} consumes all touch input while it is open so taps
+ * are handled by these UI controls rather than the background isometric scene.
+ */
 public final class WindowCreateCharacter extends Window {
     private static final int BOX_ID_BUTTON_FEMALE = 4;
     private static final int BOX_ID_BUTTON_MALE = 3;

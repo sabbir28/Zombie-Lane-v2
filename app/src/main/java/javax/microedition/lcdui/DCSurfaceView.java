@@ -200,16 +200,22 @@ public class DCSurfaceView extends GLSurfaceView implements View.OnTouchListener
         return false;
     }
 
+    /**
+     * Forwards single-pointer Android touch events to the MIDP {@link Displayable} canvas.
+     * Uses {@link MotionEvent#getActionMasked()} and treats {@link MotionEvent#ACTION_CANCEL}
+     * as a release so Android system-edge gestures never leave HUD buttons stuck pressed.
+     */
     @Override // android.view.View
     public boolean onTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            this.displayable.pointerPressed((int) motionEvent.getX(), (int) motionEvent.getY());
-        }
-        if (motionEvent.getAction() == 1) {
-            this.displayable.pointerReleased((int) motionEvent.getX(), (int) motionEvent.getY());
-        }
-        if (motionEvent.getAction() == 2) {
-            this.displayable.pointerDragged((int) motionEvent.getX(), (int) motionEvent.getY());
+        int action = motionEvent.getActionMasked();
+        int x = (int) motionEvent.getX();
+        int y = (int) motionEvent.getY();
+        if (action == MotionEvent.ACTION_DOWN) {
+            this.displayable.pointerPressed(x, y);
+        } else if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL) {
+            this.displayable.pointerReleased(x, y);
+        } else if (action == MotionEvent.ACTION_MOVE) {
+            this.displayable.pointerDragged(x, y);
         }
         try {
             Thread.sleep(15L);

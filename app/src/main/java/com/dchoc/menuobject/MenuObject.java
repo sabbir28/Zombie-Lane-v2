@@ -1217,194 +1217,175 @@ public class MenuObject implements IMenu {
         this.mLastDrawY = Integer.MAX_VALUE;
     }
 
+    /**
+     * Splits {@code str} into wrapped lines using {@code imageFont} and writes them into {@code strArr}.
+     * Fixed JADX variable-merging bug where {@code lineStart} and {@code currentPos} were collapsed into {@code i3},
+     * causing empty substrings or {@link StringIndexOutOfBoundsException}.
+     */
     public static int splitString(String str, ImageFont imageFont, int i, String[] strArr) {
-        int i2;
-        boolean z;
-        boolean z2;
+        int lineEnd;
+        boolean reachedParagraphEnd;
         smSplitStringFont = imageFont;
-        char[] cArr = {'.', '/'};
-        int emptyStringWidth = i - smSplitStringFont.getEmptyStringWidth();
-        int i3 = 0;
-        int iIndexOf = 0;
+        char[] delimiters = {'.', '/'};
+        int maxBaseWidth = Math.max(1, i - smSplitStringFont.getEmptyStringWidth());
+        int lineStart = 0;
+        int paragraphEnd = 0;
         int length = str.length();
         if (smLineVector == null) {
             smLineVector = new Vector();
         } else {
             smLineVector.removeAllElements();
         }
-        int i4 = 0;
-        if (str.length() == 0) {
+        int lineIndex = 0;
+        if (length == 0) {
             smLineVector.addElement(str);
         }
-        while (iIndexOf < length) {
-            iIndexOf = str.indexOf(ImageFont.LINE_CHANGE_SYMBOL, i3);
-            if (iIndexOf == -1) {
-                iIndexOf = length;
+        while (paragraphEnd < length && lineStart <= length) {
+            paragraphEnd = str.indexOf(ImageFont.LINE_CHANGE_SYMBOL, lineStart);
+            if (paragraphEnd == -1) {
+                paragraphEnd = length;
             }
-            boolean z3 = false;
-            int i5 = i4;
-            while (!z3) {
-                int i6 = 0;
-                int i7 = -1;
-                int i8 = i5 < 0 ? emptyStringWidth - 0 : emptyStringWidth;
-                while (i6 <= i8 && i3 < iIndexOf) {
-                    char cCharAt = str.charAt(i3);
-                    int iCharWidth = smSplitStringFont.charWidth(cCharAt) + i6;
-                    int i9 = i3 + 1;
-                    if (cCharAt == ' ') {
-                        i7 = i9;
+            boolean doneParagraph = false;
+            int currentLineIdx = lineIndex;
+            while (!doneParagraph) {
+                int lineWidth = 0;
+                int lastSpaceAfterIdx = -1;
+                int allowedWidth = maxBaseWidth;
+                int currentPos = lineStart;
+                while (lineWidth <= allowedWidth && currentPos < paragraphEnd) {
+                    char ch = str.charAt(currentPos);
+                    int nextWidth = smSplitStringFont.charWidth(ch) + lineWidth;
+                    int nextPos = currentPos + 1;
+                    if (ch == ' ') {
+                        lastSpaceAfterIdx = nextPos;
                     }
-                    i3 = i9;
-                    i6 = iCharWidth;
+                    currentPos = nextPos;
+                    lineWidth = nextWidth;
                 }
-                if (i3 == iIndexOf && i6 <= i8) {
-                    z = true;
-                    i2 = i3;
-                } else if (i7 != -1) {
-                    boolean z4 = z3;
-                    i2 = i7 - 1;
-                    z = z4;
+                if (currentPos == paragraphEnd && lineWidth <= allowedWidth) {
+                    reachedParagraphEnd = true;
+                    lineEnd = currentPos;
+                } else if (lastSpaceAfterIdx != -1) {
+                    reachedParagraphEnd = false;
+                    lineEnd = lastSpaceAfterIdx - 1;
                 } else {
-                    int i10 = i3 - 1;
-                    int i11 = i10;
-                    for (boolean z5 = false; i11 > i3 && !z5; z5 = z2) {
-                        char cCharAt2 = str.charAt(i11);
-                        z2 = z5;
-                        int i12 = i10;
-                        int length2 = cArr.length;
-                        while (true) {
-                            length2--;
-                            if (length2 < 0 || z2) {
+                    int fallbackEnd = Math.max(lineStart + 1, currentPos - 1);
+                    boolean foundDelimiter = false;
+                    for (int k = currentPos - 1; k > lineStart && !foundDelimiter; k--) {
+                        char ch = str.charAt(k);
+                        for (int d = delimiters.length - 1; d >= 0; d--) {
+                            if (ch == delimiters[d]) {
+                                fallbackEnd = k + 1;
+                                foundDelimiter = true;
                                 break;
                             }
-                            if (cCharAt2 == cArr[length2]) {
-                                i12 = i11 + 1;
-                                z2 = true;
-                            }
                         }
-                        i11--;
-                        i10 = i12;
                     }
-                    boolean z6 = z3;
-                    i2 = i10;
-                    z = z6;
+                    reachedParagraphEnd = false;
+                    lineEnd = fallbackEnd;
                 }
-                smLineVector.addElement(str.substring(i3, i2));
-                int i13 = i5 + 1;
-                if (z && i2 < length) {
-                    i2 += 2;
-                } else if (i7 != -1) {
-                    i2++;
+                smLineVector.addElement(str.substring(lineStart, lineEnd));
+                int nextLineIdx = currentLineIdx + 1;
+                int nextStart = lineEnd;
+                if (reachedParagraphEnd && nextStart < length) {
+                    nextStart += ImageFont.LINE_CHANGE_SYMBOL.length();
+                } else if (lastSpaceAfterIdx != -1 && !reachedParagraphEnd) {
+                    nextStart++;
                 }
-                i5 = i13;
-                i3 = i2;
-                z3 = z;
+                currentLineIdx = nextLineIdx;
+                lineStart = nextStart;
+                doneParagraph = reachedParagraphEnd;
             }
-            i4 = i5;
+            lineIndex = currentLineIdx;
         }
-        int i14 = 0;
-        while (true) {
-            int i15 = i14;
-            if (i15 >= smLineVector.size()) {
-                smSplitStringFont = null;
-                return smLineVector.size();
-            }
-            strArr[i15] = (String) smLineVector.elementAt(i15);
-            i14 = i15 + 1;
+        for (int idx = 0; idx < smLineVector.size(); idx++) {
+            strArr[idx] = (String) smLineVector.elementAt(idx);
         }
+        smSplitStringFont = null;
+        return smLineVector.size();
     }
 
+    /**
+     * Splits {@code str} into wrapped lines using {@link #smSplitStringFont} (for loading screen taglines and menus).
+     * Fixed JADX variable-merging bug where {@code lineStart} and {@code currentPos} were collapsed into {@code i5}.
+     */
     private static String[] splitString(String str, int i, int i2, int i3) {
-        int i4;
-        boolean z;
-        boolean z2;
-        char[] cArr = {'.', '/'};
-        int emptyStringWidth = i - smSplitStringFont.getEmptyStringWidth();
-        int i5 = 0;
-        int iIndexOf = 0;
+        int lineEnd;
+        boolean reachedParagraphEnd;
+        char[] delimiters = {'.', '/'};
+        int maxBaseWidth = Math.max(1, i - smSplitStringFont.getEmptyStringWidth());
+        int lineStart = 0;
+        int paragraphEnd = 0;
         int length = str.length();
         Vector vector = new Vector();
-        int i6 = 0;
-        if (str.length() == 0) {
+        int lineIndex = 0;
+        if (length == 0) {
             vector.addElement(str);
         }
-        while (iIndexOf < length) {
-            iIndexOf = str.indexOf(ImageFont.LINE_CHANGE_SYMBOL, i5);
-            if (iIndexOf == -1) {
-                iIndexOf = length;
+        while (paragraphEnd < length && lineStart <= length) {
+            paragraphEnd = str.indexOf(ImageFont.LINE_CHANGE_SYMBOL, lineStart);
+            if (paragraphEnd == -1) {
+                paragraphEnd = length;
             }
-            boolean z3 = false;
-            int i7 = i6;
-            while (!z3) {
-                int i8 = 0;
-                int i9 = -1;
-                int i10 = i7 < i3 ? emptyStringWidth - i2 : emptyStringWidth;
-                while (i8 <= i10 && i5 < iIndexOf) {
-                    char cCharAt = str.charAt(i5);
-                    int iCharWidth = smSplitStringFont.charWidth(cCharAt) + i8;
-                    int i11 = i5 + 1;
-                    if (cCharAt == ' ') {
-                        i9 = i11;
+            boolean doneParagraph = false;
+            int currentLineIdx = lineIndex;
+            while (!doneParagraph) {
+                int lineWidth = 0;
+                int lastSpaceAfterIdx = -1;
+                int allowedWidth = Math.max(1, currentLineIdx < i3 ? maxBaseWidth - i2 : maxBaseWidth);
+                int currentPos = lineStart;
+                while (lineWidth <= allowedWidth && currentPos < paragraphEnd) {
+                    char ch = str.charAt(currentPos);
+                    int nextWidth = smSplitStringFont.charWidth(ch) + lineWidth;
+                    int nextPos = currentPos + 1;
+                    if (ch == ' ') {
+                        lastSpaceAfterIdx = nextPos;
                     }
-                    i5 = i11;
-                    i8 = iCharWidth;
+                    currentPos = nextPos;
+                    lineWidth = nextWidth;
                 }
-                if (i5 == iIndexOf && i8 <= i10) {
-                    z = true;
-                    i4 = i5;
-                } else if (i9 != -1) {
-                    boolean z4 = z3;
-                    i4 = i9 - 1;
-                    z = z4;
+                if (currentPos == paragraphEnd && lineWidth <= allowedWidth) {
+                    reachedParagraphEnd = true;
+                    lineEnd = currentPos;
+                } else if (lastSpaceAfterIdx != -1) {
+                    reachedParagraphEnd = false;
+                    lineEnd = lastSpaceAfterIdx - 1;
                 } else {
-                    int i12 = i5 - 1;
-                    int i13 = i12;
-                    for (boolean z5 = false; i13 > i5 && !z5; z5 = z2) {
-                        char cCharAt2 = str.charAt(i13);
-                        z2 = z5;
-                        int i14 = i12;
-                        int length2 = cArr.length;
-                        while (true) {
-                            length2--;
-                            if (length2 < 0 || z2) {
+                    int fallbackEnd = Math.max(lineStart + 1, currentPos - 1);
+                    boolean foundDelimiter = false;
+                    for (int k = currentPos - 1; k > lineStart && !foundDelimiter; k--) {
+                        char ch = str.charAt(k);
+                        for (int d = delimiters.length - 1; d >= 0; d--) {
+                            if (ch == delimiters[d]) {
+                                fallbackEnd = k + 1;
+                                foundDelimiter = true;
                                 break;
                             }
-                            if (cCharAt2 == cArr[length2]) {
-                                i14 = i13 + 1;
-                                z2 = true;
-                            }
                         }
-                        i13--;
-                        i12 = i14;
                     }
-                    boolean z6 = z3;
-                    i4 = i12;
-                    z = z6;
+                    reachedParagraphEnd = false;
+                    lineEnd = fallbackEnd;
                 }
-                vector.addElement(str.substring(i5, i4));
-                int i15 = i7 + 1;
-                if (z && i4 < length) {
-                    i4 += 2;
-                } else if (i9 != -1) {
-                    i4++;
+                vector.addElement(str.substring(lineStart, lineEnd));
+                int nextLineIdx = currentLineIdx + 1;
+                int nextStart = lineEnd;
+                if (reachedParagraphEnd && nextStart < length) {
+                    nextStart += ImageFont.LINE_CHANGE_SYMBOL.length();
+                } else if (lastSpaceAfterIdx != -1 && !reachedParagraphEnd) {
+                    nextStart++;
                 }
-                i7 = i15;
-                i5 = i4;
-                z3 = z;
+                currentLineIdx = nextLineIdx;
+                lineStart = nextStart;
+                doneParagraph = reachedParagraphEnd;
             }
-            i6 = i7;
+            lineIndex = currentLineIdx;
         }
         String[] strArr = new String[vector.size()];
-        int i16 = 0;
-        while (true) {
-            int i17 = i16;
-            if (i17 >= strArr.length) {
-                smSplitStringFont = null;
-                return strArr;
-            }
-            strArr[i17] = (String) vector.elementAt(i17);
-            i16 = i17 + 1;
+        for (int idx = 0; idx < strArr.length; idx++) {
+            strArr[idx] = (String) vector.elementAt(idx);
         }
+        smSplitStringFont = null;
+        return strArr;
     }
 
     public static String[] splitString(String str, ImageFont imageFont, int i) {

@@ -3021,21 +3021,26 @@ public class DCiDead extends DChocMIDlet implements ApplicationControl {
     public void pauseApp() {
     }
 
+    /**
+     * Converts single-pointer MIDP canvas events into {@link #touchEventOccurred} arrays
+     * whenever gameplay is active ({@code Game} state 2 or {@code GameEngine} in home/neighbor
+     * states), ensuring UI windows such as {@code WindowCreateCharacter} always receive taps.
+     */
     @Override // com.dchoc.toolkit.DChocMIDlet
     public void pointerEventOccurred(int i, int i2, int i3) {
-        if (mLoading || GameEngine.reloading) {
+        boolean engineInGameplay = GameEngine.getInstance() != null
+                && (GameEngine.getInstance().getState() == 2 || GameEngine.getInstance().getState() == 4);
+        if ((mLoading || GameEngine.reloading) && !engineInGameplay) {
             if (AssetServerPackageLoader.smDownloading) {
                 AssetServerPackageLoader.handleSkipButtonClick(i, i2);
             }
-        } else if (Game.getInstance().getCurrentState() != 2) {
+        } else if (!engineInGameplay && Game.getInstance().getCurrentState() != 2) {
             if (mCurrentFlowProcessor != null) {
                 mCurrentFlowProcessor.pointerEventOccurred(i, i2, i3);
             }
         } else {
-            smEvents[0][0] = i;
-            smEvents[0][1] = i2;
-            smEvents[0][2] = i3;
-            touchEventOccurred(smEvents, smGestures);
+            int[][] touchArgs = new int[][]{{i, i2, i3, 0}};
+            touchEventOccurred(touchArgs, smGestures);
         }
     }
 
@@ -3144,9 +3149,14 @@ public class DCiDead extends DChocMIDlet implements ApplicationControl {
         this.mNextFlowProcessor = this.mGameFlowProcessor;
     }
 
+    /**
+     * Routes multi-pointer/converted touch packets directly to {@link GameEngine} during live
+     * home/neighbor gameplay, bypassing {@code mLoading} guards once gameplay is active.
+     */
     @Override // com.dchoc.toolkit.DChocMIDlet
     public void touchEventOccurred(int[][] iArr, int[] iArr2) {
-        if (GameEngine.getInstance() != null && GameEngine.getInstance().getState() == 2) {
+        if (GameEngine.getInstance() != null
+                && (GameEngine.getInstance().getState() == 2 || GameEngine.getInstance().getState() == 4)) {
             GameEngine.getInstance().touchEventOccurred(iArr, iArr2);
             return;
         }

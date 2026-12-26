@@ -181,11 +181,16 @@ public class TouchManager {
         }
     }
 
-    public boolean hasEvents() {
+    /**
+     * Thread-safe touch queue access: Android dispatches {@link #touchEventOccurred} on the
+     * main UI thread while {@code GameEngine.logicUpdate} drains and recycles pooled
+     * {@link TouchEvent} instances on the {@code DChocMIDlet} game loop thread.
+     */
+    public synchronized boolean hasEvents() {
         return !this.mEvents.isEmpty();
     }
 
-    public int logicUpdate(int i) {
+    public synchronized int logicUpdate(int i) {
         if (this.mHoldTimerActivated) {
             this.mHoldTime += i;
             if (this.mHoldTime >= 500) {
@@ -198,8 +203,8 @@ public class TouchManager {
         return 0;
     }
 
-    public TouchEvent popEvent() {
-        if (!hasEvents()) {
+    public synchronized TouchEvent popEvent() {
+        if (this.mEvents.isEmpty()) {
             return null;
         }
         TouchEvent touchEvent = (TouchEvent) this.mEvents.elementAt(0);
@@ -207,15 +212,15 @@ public class TouchManager {
         return touchEvent;
     }
 
-    public void pushEvent(TouchEvent touchEvent) {
+    public synchronized void pushEvent(TouchEvent touchEvent) {
         this.mEventsPool.addElement(touchEvent);
     }
 
-    public void setIgnoreTouchEvents(boolean z) {
+    public synchronized void setIgnoreTouchEvents(boolean z) {
         this.mIgnoreTouchEvents = z;
     }
 
-    public void touchEventOccurred(int[][] iArr, int[] iArr2) {
+    public synchronized void touchEventOccurred(int[][] iArr, int[] iArr2) {
         if (this.mIgnoreTouchEvents) {
             return;
         }

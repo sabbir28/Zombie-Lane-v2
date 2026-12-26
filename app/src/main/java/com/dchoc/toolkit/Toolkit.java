@@ -2022,11 +2022,11 @@ public final class Toolkit extends GameCanvas implements PlayerListener {
     @Override // javax.microedition.lcdui.Canvas, javax.microedition.lcdui.Displayable
     public void pointerPressed(int i, int i2) {
         try {
-            if (isSoftKeyVisible()) {
-            }
             toolkitEventOccurred(3);
             if (!sm_screenRatioNotSupported) {
-                if (i2 > getScreenHeight() - getSoftKeyAreaHeight()) {
+                // Only reserve the bottom softkey strip when J2ME softkeys are actually visible;
+                // otherwise touches near the bottom edge of gameplay/window UI were dropped.
+                if (isSoftKeyVisible() && i2 > getScreenHeight() - getSoftKeyAreaHeight()) {
                     boolean z = i < getScreenWidth() / 2;
                     if (sm_leftSoftKey != -1 && z) {
                         sm_listener.keyEventOccurred(sm_leftSoftKey, 3);

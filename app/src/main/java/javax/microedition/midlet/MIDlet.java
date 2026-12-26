@@ -34,16 +34,32 @@ public abstract class MIDlet extends Activity {
         instance = this;
     }
 
+    /**
+     * Uses the live {@link DCRenderer} surface height when available so OpenGL viewport,
+     * HUD/window positioning, and {@code DCSurfaceView.onTouchEvent} share identical coordinates.
+     */
     public static int getHeight() {
-        return DCRenderer.getSurfaceHeight();
+        int surfaceHeight = DCRenderer.getSurfaceHeight();
+        if (surfaceHeight > 0) {
+            return surfaceHeight;
+        }
+        return window != null ? window.getWindowManager().getDefaultDisplay().getHeight() : 480;
     }
 
     public static final MIDlet getMIDletInstance() {
         return instance;
     }
 
+    /**
+     * Uses the live {@link DCRenderer} surface width when available so immersive/cutout
+     * displays do not offset {@code GLGraphics} or HUD hitboxes relative to touch events.
+     */
     public static int getWidth() {
-        return window.getWindowManager().getDefaultDisplay().getWidth();
+        int surfaceWidth = DCRenderer.getSurfaceWidth();
+        if (surfaceWidth > 0) {
+            return surfaceWidth;
+        }
+        return window != null ? window.getWindowManager().getDefaultDisplay().getWidth() : 800;
     }
 
     public static boolean isPaused() {

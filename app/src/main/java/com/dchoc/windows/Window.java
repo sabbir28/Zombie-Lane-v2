@@ -336,12 +336,21 @@ public abstract class Window extends HUDObject {
         setState(0);
     }
 
+    /**
+     * Forwards touch events to child HUD controls when the window is fully open
+     * ({@link #STATE_OPENED}), and marks the event consumed whenever this window
+     * is modal so background isometric scene logic cannot intercept UI clicks.
+     * For non-modal windows (e.g. tutorial NPC monolog bubbles), preserves any
+     * consumption already set by an interactive child button.
+     */
     @Override // com.dchoc.hud.HUDObject
     public void pointerEvent(TouchEvent touchEvent) {
         if (this.mState == 0) {
             this.mObjects.pointerEvent(touchEvent);
         }
-        touchEvent.setConsumed(this.mIsModal);
+        if (this.mIsModal) {
+            touchEvent.setConsumed(true);
+        }
     }
 
     protected void setAsTooltipBubble() {

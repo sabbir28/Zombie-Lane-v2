@@ -378,6 +378,15 @@ public class HUD {
         MissionManager.updateCounter(2895, mission.getID(), 1);
     }
 
+    /**
+     * Dispatches pointer/touch events to HUD layers in priority order:
+     * 1. Active modal/non-modal windows via {@link WindowManager#pointerEvent(TouchEvent)}
+     *    (must ALWAYS run even before {@link TutorialFlow#isCompleted()}, so initial
+     *    character selection {@code WindowCreateCharacter} and tutorial dialogs receive
+     *    button clicks and consume modal touches before the isometric scene runs).
+     * 2. In-game HUD bars/buttons ({@link #smInGame}) once the tutorial is completed
+     *    and no modal window consumed the event.
+     */
     public static void pointerEvent(TouchEvent touchEvent) {
         checkTooltipClose(touchEvent);
         if (touchEvent.getType() == 0) {
@@ -389,7 +398,11 @@ public class HUD {
             smInGame.getPaperDoll().pointerEventProfile(touchEvent);
             return;
         }
-        if (TutorialFlow.isCompleted() ? WindowManager.pointerEvent(touchEvent) : false) {
+        // Always route touches through WindowManager first; previously a JADX-mangled
+        // ternary skipped WindowManager whenever !TutorialFlow.isCompleted(), leaving
+        // WindowCreateCharacter unclickable and letting touches fall through to IsometricScene.
+        boolean passToInGameHud = WindowManager.pointerEvent(touchEvent);
+        if (passToInGameHud && !touchEvent.isConsumed() && TutorialFlow.isCompleted()) {
             smInGame.pointerEvent(touchEvent);
         }
     }

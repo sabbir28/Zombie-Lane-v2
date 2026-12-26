@@ -622,23 +622,15 @@ public class IsometricUtils {
         }
         int column = isometricTile.getColumn();
         int row = isometricTile.getRow();
-        int i3 = 0;
-        while (true) {
-            int i4 = i3;
-            if (i4 >= i) {
-                return true;
-            }
-            int i5 = 0;
-            while (true) {
-                int i6 = i5;
-                if (i6 < i2) {
-                    if (!isValidTile(isometricObject, smScene.getTile(column + i4, row - i6), z, z2, z3, z4, z5, z6, z7)) {
-                        return false;
-                    }
-                    i5 = i6 + 1;
+        // Fixed JADX missing-break infinite loop when validating multi-tile (> 1x1) objects.
+        for (int dx = 0; dx < i; dx++) {
+            for (int dy = 0; dy < i2; dy++) {
+                if (!isValidTile(isometricObject, smScene.getTile(column + dx, row - dy), z, z2, z3, z4, z5, z6, z7)) {
+                    return false;
                 }
             }
         }
+        return true;
     }
 
     public static boolean isValidTile(IsometricObject isometricObject, IsometricTile isometricTile, boolean z, boolean z2, boolean z3, boolean z4, boolean z5, boolean z6, boolean z7) {

@@ -63,15 +63,30 @@ public class BinaryHeap {
         return this.mSize == 0;
     }
 
+    /**
+     * Restores min-heap order after an existing element's key/cost decreases.
+     *
+     * Fixed a JADX/decompilation bug where {@code this.mObjects[parentIdx] = current}
+     * was omitted during the swap, which erased the updated {@code PathNode} from the
+     * open list and duplicated its parent entry in two heap slots.
+     */
     public void percolateUp(BinaryHeapObject binaryHeapObject) {
         if (binaryHeapObject == null) {
             return;
         }
-        for (int heap = binaryHeapObject.getHeap(); heap > 1 && this.mObjects[heap].compare(this.mObjects[heap / 2]) < 0; heap /= 2) {
-            BinaryHeapObject binaryHeapObject2 = this.mObjects[heap];
-            this.mObjects[heap / 2].setHeap(heap);
-            this.mObjects[heap] = this.mObjects[heap / 2];
-            binaryHeapObject2.setHeap(heap / 2);
+        int heap = binaryHeapObject.getHeap();
+        if (heap <= 1 || heap > this.mSize) {
+            return;
+        }
+        while (heap > 1 && this.mObjects[heap].compare(this.mObjects[heap / 2]) < 0) {
+            int parentIdx = heap / 2;
+            BinaryHeapObject current = this.mObjects[heap];
+            BinaryHeapObject parent = this.mObjects[parentIdx];
+            this.mObjects[heap] = parent;
+            parent.setHeap(heap);
+            this.mObjects[parentIdx] = current;
+            current.setHeap(parentIdx);
+            heap = parentIdx;
         }
     }
 

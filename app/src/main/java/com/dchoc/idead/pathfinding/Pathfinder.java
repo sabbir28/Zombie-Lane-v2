@@ -43,10 +43,33 @@ public class Pathfinder {
         return smInstance;
     }
 
+    private short nextPathID() {
+        this.mPathID = (short) (this.mPathID + 1);
+        // Reserve 0 for uninitialized PathNodes so short wraparound still resets node state.
+        if (this.mPathID == 0) {
+            this.mPathID = 1;
+        }
+        return this.mPathID;
+    }
+
+    /**
+     * Pops the lowest-cost node from the open heap and marks it closed so A* cannot
+     * re-open already-expanded nodes and create parent pointer cycles.
+     */
     private PathNode removeFromOpen() {
         PathNode pathNode = (PathNode) this.mOpen.removeFirst();
-        pathNode.setOpen(false);
+        if (pathNode != null) {
+            pathNode.setOpen(false);
+            pathNode.setClosed(true);
+            pathNode.setHeap(-1);
+        }
         return pathNode;
+    }
+
+    private boolean isWalkableForDiagonalCorner(IsometricTile cornerTile, boolean allowFences) {
+        return cornerTile != null
+                && !cornerTile.isOccupied()
+                && (allowFences || !cornerTile.hasFence());
     }
 
     public Vector findPath(float f, float f2, float f3, float f4, boolean z, boolean z2) {
@@ -70,14 +93,17 @@ public class Pathfinder {
             return false;
         }
         this.mOpen.removeAll(false);
-        this.mPathID = (short) (this.mPathID + 1);
+        nextPathID();
         tileAt.setPathID(this.mPathID, false);
         tileAt2.setPathID(this.mPathID, false);
         addToOpen(tileAt, 0, calculateHeurestic(tileAt, tileAt2), null);
         while (!this.mOpen.isEmpty()) {
             PathNode pathNodeRemoveFromOpen = removeFromOpen();
+            if (pathNodeRemoveFromOpen == null) {
+                break;
+            }
             if (pathNodeRemoveFromOpen.getColumn() == tileAt2.getColumn() && pathNodeRemoveFromOpen.getRow() == tileAt2.getRow()) {
-                int maxSteps = 2500;
+                int maxSteps = this.mScene.getColumns() * this.mScene.getRows();
                 for (PathNode parent = pathNodeRemoveFromOpen; parent != null && maxSteps-- > 0; parent = parent.getParent()) {
                     if (parent == tileAt) {
                         break;
@@ -88,21 +114,32 @@ public class Pathfinder {
                 }
                 return true;
             }
+            int currCol = pathNodeRemoveFromOpen.getColumn();
+            int currRow = pathNodeRemoveFromOpen.getRow();
             for (int i2 = -1; i2 < 2; i2++) {
                 for (int i4 = -1; i4 < 2; i4++) {
-                    if ((i2 != 0 || i4 != 0) && (tile = this.mScene.getTile((column = pathNodeRemoveFromOpen.getColumn() + i2), (row = pathNodeRemoveFromOpen.getRow() + i4))) != null) {
+                    if ((i2 != 0 || i4 != 0) && (tile = this.mScene.getTile((column = currCol + i2), (row = currRow + i4))) != null) {
+                        // Prevent diagonal corner-cutting across occupied tiles or blocking fences.
+                        if (i2 != 0 && i4 != 0) {
+                            if (!isWalkableForDiagonalCorner(this.mScene.getTile(column, currRow), z)
+                                    || !isWalkableForDiagonalCorner(this.mScene.getTile(currCol, row), z)) {
+                                continue;
+                            }
+                        }
                         tile.setPathID(this.mPathID, false);
-                        if (!tile.isOccupied() && !tile.isClosed() && ((z || (!z && !tile.hasFence())) && (z2 || (!z2 && !tile.hasZombie())))) {
-                            short s = (column == pathNodeRemoveFromOpen.getColumn() || row == pathNodeRemoveFromOpen.getRow()) ? (short) 10 : (short) 14;
+                        boolean allowZombieOnTile = z2 || tile == tileAt2 || !tile.hasZombie();
+                        if (!tile.isOccupied() && !tile.isClosed() && (z || !tile.hasFence()) && allowZombieOnTile) {
+                            short stepCost = (column == currCol || row == currRow) ? (short) VERTICAL_COST : (short) DIAGONAL_COST;
+                            short newG = (short) (stepCost + pathNodeRemoveFromOpen.getG());
                             if (tile.isOpen()) {
-                                short g = (short) (s + pathNodeRemoveFromOpen.getG());
-                                if (tile.getG() > g) {
-                                    tile.setCost(g, tile.getH());
+                                if (tile.getG() > newG) {
+                                    tile.setCost(newG, tile.getH());
                                     tile.setParent(pathNodeRemoveFromOpen);
                                     this.mOpen.percolateUp(tile);
                                 }
                             } else {
-                                addToOpen(tile, s, calculateHeurestic(tile, tileAt2), pathNodeRemoveFromOpen);
+                                // Pass cumulative G cost (parent.getG() + stepCost) rather than raw stepCost.
+                                addToOpen(tile, newG, calculateHeurestic(tile, tileAt2), pathNodeRemoveFromOpen);
                             }
                         }
                     }
@@ -118,7 +155,7 @@ public class Pathfinder {
 
     public void updateAccessibleNodes() {
         IsometricTile tile;
-        this.mPathID = (short) (this.mPathID + 1);
+        nextPathID();
         for (int i = 0; i < this.mScene.getColumns(); i++) {
             IsometricTile tile2 = this.mScene.getTile(i, 0);
             tile2.setPathID(this.mPathID, true);

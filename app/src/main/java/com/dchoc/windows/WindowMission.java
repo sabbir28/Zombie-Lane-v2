@@ -86,19 +86,29 @@ public final class WindowMission extends Window {
         this.mPosY = ((Toolkit.getScreenHeight() - this.mBackground.getCollisionBox(1).getHeight()) >> 1) - 10;
         CollisionBox collisionBox = this.mCollisions.getCollisionBox(61);
         this.mRectangleDescription = new RoundRectangle(0);
-        this.mRectangleDescription.setSizes(collisionBox.getX(), collisionBox.getY(), collisionBox.getWidth(), collisionBox.getHeight());
+        if (collisionBox != null) {
+            this.mRectangleDescription.setSizes(collisionBox.getX(), collisionBox.getY(), collisionBox.getWidth(), collisionBox.getHeight());
+        }
         this.mObjects.addObject(this.mRectangleDescription);
         CollisionBox collisionBox2 = this.mCollisions.getCollisionBox(60);
         this.mRectangleHint = new RoundRectangle(0);
-        this.mRectangleHint.setSizes(collisionBox2.getX(), collisionBox2.getY(), collisionBox2.getWidth(), collisionBox2.getHeight());
+        if (collisionBox2 != null) {
+            this.mRectangleHint.setSizes(collisionBox2.getX(), collisionBox2.getY(), collisionBox2.getWidth(), collisionBox2.getHeight());
+        }
         this.mObjects.addObject(this.mRectangleHint);
         CollisionBox collisionBox3 = this.mCollisions.getCollisionBox(100);
         this.mRectangleTimeRemaining = new RoundRectangle(0);
         this.mRectangleTimeRemaining.setGradient(false);
-        this.mRectangleTimeRemaining.setSizes(collisionBox3.getX(), collisionBox3.getY(), collisionBox3.getWidth(), collisionBox3.getHeight());
+        if (collisionBox3 != null) {
+            this.mRectangleTimeRemaining.setSizes(collisionBox3.getX(), collisionBox3.getY(), collisionBox3.getWidth(), collisionBox3.getHeight());
+        }
         this.mObjects.addObject(this.mRectangleTimeRemaining);
         CollisionBox collisionBox4 = this.mCollisions.getCollisionBox(50);
-        this.mSlotObjectives = new SlotBackground(collisionBox4.getX(), collisionBox4.getY(), this.mCollisions.getWidth(), this.mCollisions.getHeight());
+        if (collisionBox4 != null) {
+            this.mSlotObjectives = new SlotBackground(collisionBox4.getX(), collisionBox4.getY(), this.mCollisions.getWidth(), this.mCollisions.getHeight());
+        } else {
+            this.mSlotObjectives = new SlotBackground(0, 0, 100, 100);
+        }
         this.mObjects.addObject(this.mSlotObjectives);
         this.mImageObjectiveIcon = new HUDImage[3];
         this.mTextObjectiveDescription = new HUDAutoTextField[3];
@@ -108,7 +118,11 @@ public final class WindowMission extends Window {
         this.mImageObjectiveComplete = new HUDImage[3];
         for (int i = 0; i < 3; i++) {
             CollisionBox collisionBox5 = this.mCollisions.getCollisionBox(i + 10);
-            this.mImageObjectiveIcon[i] = new HUDImage(null, collisionBox5.getX() + (collisionBox5.getWidth() >> 1), (collisionBox5.getHeight() >> 1) + collisionBox5.getY(), false);
+            if (collisionBox5 != null) {
+                this.mImageObjectiveIcon[i] = new HUDImage(null, collisionBox5.getX() + (collisionBox5.getWidth() >> 1), (collisionBox5.getHeight() >> 1) + collisionBox5.getY(), false);
+            } else {
+                this.mImageObjectiveIcon[i] = new HUDImage(null, 0, 0, false);
+            }
             this.mTextObjectiveDescription[i] = new HUDAutoTextField(this.mCollisions.getCollisionBox(i + 20));
             this.mTextObjectiveDescription[i].setCentered(false, true);
             this.mTextObjectiveDescription[i].setSplitUsingWidth(true);
@@ -117,10 +131,16 @@ public final class WindowMission extends Window {
             this.mTargetObjectiveText[i] = new HUDAutoTextField(collisionBox6);
             this.mTargetObjectiveText[i].setCentered(false, true);
             CollisionBox collisionBox7 = this.mCollisions.getCollisionBox(i + 40);
-            this.mButtonObjectiveBuy[i] = new HUDButton(i + 0, collisionBox7.getX(), collisionBox7.getY(), ResourceIDs.ANM_BUTTON_GREEN_SMALL_IDLE);
+            if (collisionBox7 != null) {
+                this.mButtonObjectiveBuy[i] = new HUDButton(i + 0, collisionBox7.getX(), collisionBox7.getY(), ResourceIDs.ANM_BUTTON_GREEN_SMALL_IDLE);
+            } else {
+                this.mButtonObjectiveBuy[i] = new HUDButton(i + 0, 0, 0, ResourceIDs.ANM_BUTTON_GREEN_SMALL_IDLE);
+            }
             CollisionBox collisionBox8 = this.mCollisions.getCollisionBox(i + 40);
             this.mImageObjectiveComplete[i] = new HUDImage(ResourceIDs.ANM_ICONS_MISSION_COMPLETE);
-            this.mImageObjectiveComplete[i].setPosition((collisionBox8.getX() + collisionBox8.getWidth()) - (this.mImageObjectiveComplete[i].getWidth() / 2), (collisionBox8.getHeight() >> 1) + collisionBox8.getY());
+            if (collisionBox8 != null) {
+                this.mImageObjectiveComplete[i].setPosition((collisionBox8.getX() + collisionBox8.getWidth()) - (this.mImageObjectiveComplete[i].getWidth() / 2), (collisionBox8.getHeight() >> 1) + collisionBox8.getY());
+            }
             this.mObjects.addObject(this.mImageObjectiveIcon[i]);
             this.mObjects.addObject(this.mTextObjectiveDescription[i]);
             this.mObjects.addObject(this.mTargetObjective[i]);
@@ -130,44 +150,77 @@ public final class WindowMission extends Window {
         }
         if (!DCiDead.HVGA) {
             CollisionBox collisionBox9 = this.mCollisions.getCollisionBox(8);
-            this.mImageHint = new HUDImage(ResourceIDs.ANM_ICONS_MISSION_HINT, collisionBox9.getX(), collisionBox9.getY());
-            this.mObjects.addObject(this.mImageHint);
+            if (collisionBox9 != null) {
+                this.mImageHint = new HUDImage(ResourceIDs.ANM_ICONS_MISSION_HINT, collisionBox9.getX(), collisionBox9.getY());
+                this.mObjects.addObject(this.mImageHint);
+            }
         }
         CollisionBox collisionBox10 = this.mCollisions.getCollisionBox(5);
-        this.mTextTitle = new HUDAutoTextField(collisionBox10.getX(), collisionBox10.getY(), collisionBox10.getWidth(), collisionBox10.getHeight());
+        if (collisionBox10 != null) {
+            this.mTextTitle = new HUDAutoTextField(collisionBox10.getX(), collisionBox10.getY(), collisionBox10.getWidth(), collisionBox10.getHeight());
+        } else {
+            this.mTextTitle = new HUDAutoTextField(0, 0, 100, 20);
+        }
         this.mTextTitle.setCentered(true, true);
         this.mTextTitle.setScaleToFit(true);
         this.mObjects.addObject(this.mTextTitle);
         CollisionBox collisionBox11 = this.mCollisions.getCollisionBox(2);
-        this.mTextDescription = new HUDAutoTextField(collisionBox11.getX(), collisionBox11.getY(), collisionBox11.getWidth(), collisionBox11.getHeight());
+        if (collisionBox11 != null) {
+            this.mTextDescription = new HUDAutoTextField(collisionBox11.getX(), collisionBox11.getY(), collisionBox11.getWidth(), collisionBox11.getHeight());
+        } else {
+            this.mTextDescription = new HUDAutoTextField(0, 0, 100, 40);
+        }
         this.mTextDescription.setCentered(true, true);
         this.mTextDescription.setSplitUsingWidth(true);
         this.mObjects.addObject(this.mTextDescription);
         CollisionBox collisionBox12 = this.mCollisions.getCollisionBox(5);
-        this.mTextComingSoon = new HUDAutoTextField(collisionBox12.getX(), Toolkit.getScreenHeight() >> 1, collisionBox12.getWidth(), collisionBox12.getHeight());
+        if (collisionBox12 != null) {
+            this.mTextComingSoon = new HUDAutoTextField(collisionBox12.getX(), Toolkit.getScreenHeight() >> 1, collisionBox12.getWidth(), collisionBox12.getHeight());
+        } else {
+            this.mTextComingSoon = new HUDAutoTextField(0, 0, 100, 20);
+        }
         this.mTextComingSoon.setCentered(true, true);
         this.mObjects.addObject(this.mTextComingSoon);
         CollisionBox collisionBox13 = this.mCollisions.getCollisionBox(3);
-        this.mTextHint = new HUDAutoTextField(collisionBox13.getX(), collisionBox13.getY(), collisionBox13.getWidth(), collisionBox13.getHeight());
+        if (collisionBox13 != null) {
+            this.mTextHint = new HUDAutoTextField(collisionBox13.getX(), collisionBox13.getY(), collisionBox13.getWidth(), collisionBox13.getHeight());
+        } else {
+            this.mTextHint = new HUDAutoTextField(0, 0, 100, 20);
+        }
         this.mTextHint.setCentered(false, true);
         this.mTextHint.setSplitUsingWidth(true);
         this.mObjects.addObject(this.mTextHint);
         CollisionBox collisionBox14 = this.mCollisions.getCollisionBox(101);
-        this.mTextTimeRemaining = new HUDAutoTextField(collisionBox14.getX(), collisionBox14.getY(), collisionBox14.getWidth(), collisionBox14.getHeight());
+        if (collisionBox14 != null) {
+            this.mTextTimeRemaining = new HUDAutoTextField(collisionBox14.getX(), collisionBox14.getY(), collisionBox14.getWidth(), collisionBox14.getHeight());
+        } else {
+            this.mTextTimeRemaining = new HUDAutoTextField(0, 0, 100, 20);
+        }
         this.mTextTimeRemaining.setCentered(true, true);
         this.mObjects.addObject(this.mTextTimeRemaining);
         this.mButtonOK = new HUDButton(3, this.mCollisions.getCollisionBox(4), 2);
         this.mButtonOK.setText(54);
         this.mObjects.addObject(this.mButtonOK);
         CollisionBox collisionBox15 = this.mCollisions.getCollisionBox(6);
-        this.mButtonFacebook = new HUDButton(4, collisionBox15.getX() + (collisionBox15.getWidth() >> 1), (collisionBox15.getHeight() >> 1) + collisionBox15.getY(), ResourceIDs.ANM_UI_BUTTON_FB);
-        this.mObjects.addObject(this.mButtonFacebook);
+        if (collisionBox15 != null) {
+            this.mButtonFacebook = new HUDButton(4, collisionBox15.getX() + (collisionBox15.getWidth() >> 1), (collisionBox15.getHeight() >> 1) + collisionBox15.getY(), ResourceIDs.ANM_UI_BUTTON_FB);
+            this.mObjects.addObject(this.mButtonFacebook);
+        }
         CollisionBox collisionBox16 = this.mCollisions.getCollisionBox(7);
-        this.mButtonTwitter = new HUDButton(5, collisionBox16.getX() + (collisionBox16.getWidth() >> 1), (collisionBox16.getHeight() >> 1) + collisionBox16.getY(), ResourceIDs.ANM_UI_BUTTON_TWITTER);
-        this.mDelimiterRectangle1 = new Rectangle(this.mCollisions.getCollisionBox(110), this, Rectangle.COLOR_DELIMITER);
-        this.mObjects.addObject(this.mDelimiterRectangle1);
-        this.mDelimiterRectangle2 = new Rectangle(this.mCollisions.getCollisionBox(111), this, Rectangle.COLOR_DELIMITER);
-        this.mObjects.addObject(this.mDelimiterRectangle2);
+        if (collisionBox16 != null) {
+            this.mButtonTwitter = new HUDButton(5, collisionBox16.getX() + (collisionBox16.getWidth() >> 1), (collisionBox16.getHeight() >> 1) + collisionBox16.getY(), ResourceIDs.ANM_UI_BUTTON_TWITTER);
+            this.mObjects.addObject(this.mButtonTwitter);
+        }
+        CollisionBox box110 = this.mCollisions.getCollisionBox(110);
+        if (box110 != null) {
+            this.mDelimiterRectangle1 = new Rectangle(box110, this, Rectangle.COLOR_DELIMITER);
+            this.mObjects.addObject(this.mDelimiterRectangle1);
+        }
+        CollisionBox box111 = this.mCollisions.getCollisionBox(111);
+        if (box111 != null) {
+            this.mDelimiterRectangle2 = new Rectangle(box111, this, Rectangle.COLOR_DELIMITER);
+            this.mObjects.addObject(this.mDelimiterRectangle2);
+        }
     }
 
     private void buyObjective(MissionObjective missionObjective) {
@@ -252,45 +305,61 @@ public final class WindowMission extends Window {
             return;
         }
         mMission = mission;
-        this.mButtonTwitter.setEnabled(GameEngine.getInstance().getTwitter().isAvailable());
-        this.mButtonFacebook.setVisible(mission.getFacebookPost() != null);
-        this.mButtonTwitter.setVisible(mission.getTwitterPost() != -1);
+        if (this.mButtonTwitter != null && GameEngine.getInstance().getTwitter() != null) {
+            this.mButtonTwitter.setEnabled(GameEngine.getInstance().getTwitter().isAvailable());
+        }
+        if (this.mButtonFacebook != null) {
+            this.mButtonFacebook.setVisible(mission.getFacebookPost() != null);
+        }
+        if (this.mButtonTwitter != null) {
+            this.mButtonTwitter.setVisible(mission.getTwitterPost() != -1);
+        }
         if (mission.getFacebookPost() == null && mission.getTwitterPost() == -1) {
             CollisionBox collisionBox = this.mCollisions.getCollisionBox(9);
-            this.mTextHint.setSizes(collisionBox.getX(), collisionBox.getY(), collisionBox.getWidth(), collisionBox.getHeight());
+            if (collisionBox != null && this.mTextHint != null) {
+                this.mTextHint.setSizes(collisionBox.getX(), collisionBox.getY(), collisionBox.getWidth(), collisionBox.getHeight());
+            }
             CollisionBox collisionBox2 = this.mCollisions.getCollisionBox(62);
-            this.mRectangleHint.setSizes(collisionBox2.getX(), collisionBox2.getY(), collisionBox2.getWidth(), collisionBox2.getHeight());
+            if (collisionBox2 != null && this.mRectangleHint != null) {
+                this.mRectangleHint.setSizes(collisionBox2.getX(), collisionBox2.getY(), collisionBox2.getWidth(), collisionBox2.getHeight());
+            }
         } else {
             CollisionBox collisionBox3 = this.mCollisions.getCollisionBox(3);
-            this.mTextHint.setSizes(collisionBox3.getX(), collisionBox3.getY(), collisionBox3.getWidth(), collisionBox3.getHeight());
+            if (collisionBox3 != null && this.mTextHint != null) {
+                this.mTextHint.setSizes(collisionBox3.getX(), collisionBox3.getY(), collisionBox3.getWidth(), collisionBox3.getHeight());
+            }
             CollisionBox collisionBox4 = this.mCollisions.getCollisionBox(60);
-            this.mRectangleHint.setSizes(collisionBox4.getX(), collisionBox4.getY(), collisionBox4.getWidth(), collisionBox4.getHeight());
+            if (collisionBox4 != null && this.mRectangleHint != null) {
+                this.mRectangleHint.setSizes(collisionBox4.getX(), collisionBox4.getY(), collisionBox4.getWidth(), collisionBox4.getHeight());
+            }
         }
         if (mission.getType() == 3008) {
             this.mTextTitle.setText(mission.getTitleTextID(), DCiDead.getFont(5));
             this.mRectangleDescription.setVisible(true);
             this.mTextDescription.setText(mission.getDescriptionTextID(), DCiDead.getFont(4));
-            if (this.mTextDescription.getSplittedText().length >= 3) {
+            String[] splitText = this.mTextDescription.getSplittedText();
+            if (splitText != null && splitText.length >= 3) {
                 this.mTextDescription.setText(mission.getDescriptionTextID(), DCiDead.getFont(3));
             }
             this.mTextComingSoon.setText(2850, DCiDead.getFont(5));
             this.mTextComingSoon.setVisible(true);
             this.mRectangleHint.setVisible(false);
             this.mTextHint.setVisible(false);
-            if (!DCiDead.HVGA) {
+            if (!DCiDead.HVGA && this.mImageHint != null) {
                 this.mImageHint.setVisible(false);
             }
         } else {
             this.mTextTitle.setText(mission.getTitleTextID(), DCiDead.getFont(5));
             this.mRectangleDescription.setVisible(true);
             this.mTextDescription.setText(mission.getDescriptionTextID(), DCiDead.getFont(4));
-            if (this.mTextDescription.getSplittedText().length >= 3) {
+            String[] splitText2 = this.mTextDescription.getSplittedText();
+            if (splitText2 != null && splitText2.length >= 3) {
                 this.mTextDescription.setText(mission.getDescriptionTextID(), DCiDead.getFont(3));
             }
             this.mTextComingSoon.setVisible(false);
             this.mRectangleHint.setVisible(mission.getHintTextID() != -1);
             this.mTextHint.setVisible(mission.getHintTextID() != -1);
-            if (!DCiDead.HVGA) {
+            if (!DCiDead.HVGA && this.mImageHint != null) {
                 this.mImageHint.setVisible(mission.getHintTextID() != -1);
             }
             if (mission.getHintTextID() != -1) {
@@ -298,28 +367,37 @@ public final class WindowMission extends Window {
             }
         }
         Vector objectives = mission.getObjectives();
+        int objSize = objectives != null ? objectives.size() : 0;
         int i = 0;
         while (i < 3) {
-            MissionObjective missionObjective = objectives.size() + (-1) < i ? null : (MissionObjective) objectives.elementAt(i);
+            MissionObjective missionObjective = (objectives == null || objectives.size() - 1 < i) ? null : (MissionObjective) objectives.elementAt(i);
             if (mission.getType() == 3008) {
                 missionObjective = null;
             }
             setObjective(missionObjective, i);
             i++;
         }
-        this.mDelimiterRectangle1.setVisible(objectives.size() >= 2);
-        this.mDelimiterRectangle2.setVisible(objectives.size() >= 3);
+        if (this.mDelimiterRectangle1 != null) {
+            this.mDelimiterRectangle1.setVisible(objSize >= 2);
+        }
+        if (this.mDelimiterRectangle2 != null) {
+            this.mDelimiterRectangle2.setVisible(objSize >= 3);
+        }
         this.mTextTimeRemaining.setVisible(mission.hasDuration());
         this.mRectangleTimeRemaining.setVisible(mission.hasDuration());
         if (mission.hasDuration()) {
             this.mTextTimeRemaining.setText(ToolkitHelpers.formatTime(mission.getTimeLeft() / Tuner.MINUTES_TO_MILLISECONDS, true) + " " + Toolkit.getText(29), DCiDead.getFont(2));
         }
-        CollisionBox collisionBox5 = this.mCollisions.getCollisionBox((objectives.size() + 50) - 1);
-        this.mSlotObjectives.setSize(collisionBox5.getWidth(), collisionBox5.getHeight());
-        if (mission.getType() == 3008) {
-            this.mSlotObjectives.setVisible(false);
-        } else {
-            this.mSlotObjectives.setVisible(true);
+        CollisionBox collisionBox5 = this.mCollisions.getCollisionBox((objSize + 50) - 1);
+        if (collisionBox5 != null && this.mSlotObjectives != null) {
+            this.mSlotObjectives.setSize(collisionBox5.getWidth(), collisionBox5.getHeight());
+        }
+        if (this.mSlotObjectives != null) {
+            if (mission.getType() == 3008) {
+                this.mSlotObjectives.setVisible(false);
+            } else {
+                this.mSlotObjectives.setVisible(true);
+            }
         }
         this.mBuyStepEvent = new BuyMissionStepEvent();
     }
@@ -354,18 +432,19 @@ public final class WindowMission extends Window {
         int counter = missionObjective.getCounter();
         int goal = missionObjective.getGoal();
         if (missionObjective.getType() == 2571) {
-            this.mTargetObjectiveText[i].setText(ToolkitHelpers.formatTime(goal - counter, false), 4);
+            this.mTextObjectiveDescription[i].setText(ToolkitHelpers.formatTime(goal - counter, false), 4);
         } else {
             this.mTargetObjective[i].setValues(counter, goal);
         }
         CollisionBox collisionBox = this.mCollisions.getCollisionBox(i + 40);
-        int y = collisionBox.getY() + ((collisionBox.getHeight() - this.mTargetObjective[i].getHeight()) / 2);
+        int y = collisionBox != null ? collisionBox.getY() + ((collisionBox.getHeight() - this.mTargetObjective[i].getHeight()) / 2) : 0;
         if (missionObjective.getUnlockPrice() > 0) {
-            this.mTargetObjective[i].setPosition((collisionBox.getX() - 5) - this.mTargetObjective[i].getWidth(), y);
+            this.mTargetObjective[i].setPosition((collisionBox != null ? collisionBox.getX() - 5 : 0) - this.mTargetObjective[i].getWidth(), y);
         } else {
-            this.mTargetObjective[i].setPosition(((collisionBox.getWidth() + collisionBox.getX()) - 5) - this.mTargetObjective[i].getWidth(), y);
+            this.mTargetObjective[i].setPosition((collisionBox != null ? ((collisionBox.getWidth() + collisionBox.getX()) - 5) - this.mTargetObjective[i].getWidth() : 0), y);
         }
-        int width = this.mCollisions.getCollisionBox(i + 20).getWidth();
+        CollisionBox col20 = this.mCollisions.getCollisionBox(i + 20);
+        int width = col20 != null ? col20.getWidth() : 100;
         this.mTextObjectiveDescription[i].setWidth(width);
         int x = this.mTextObjectiveDescription[i].getX() + this.mTextObjectiveDescription[i].getWidth();
         int x2 = this.mTargetObjective[i].getX();

@@ -49,6 +49,9 @@ public class DCRenderer implements GLSurfaceView.Renderer {
     }
 
     public static int getSurfaceHeight() {
+        if (_height <= 0) {
+            return com.dchoc.toolkit.Toolkit.getScreenHeight();
+        }
         return _height;
     }
 
@@ -57,6 +60,9 @@ public class DCRenderer implements GLSurfaceView.Renderer {
      * keeping HUD/window layout and touch hitboxes 1:1 aligned on edge-to-edge/cutout displays.
      */
     public static int getSurfaceWidth() {
+        if (_width <= 0) {
+            return com.dchoc.toolkit.Toolkit.getScreenWidth();
+        }
         return _width;
     }
 

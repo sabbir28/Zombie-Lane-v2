@@ -182,22 +182,32 @@ public class DCRenderer implements GLSurfaceView.Renderer {
     }
 
     @Override // android.opengl.GLSurfaceView.Renderer
-    public void onSurfaceChanged(GL10 gl10, int i, int i2) {
+    public void onSurfaceChanged(GL10 gl10, int width, int height) {
         if (gl10 == null) {
             return;
         }
+
         try {
-            gl10.glViewport(0, 0, i, i2);
-            gl10.glMatrixMode(5889);
+            // Configure OpenGL viewport to match surface dimensions
+            gl10.glViewport(0, 0, width, height);
+
+            // Configure projection matrix
+            gl10.glMatrixMode(GL10.GL_PROJECTION);
             gl10.glLoadIdentity();
-            gl10.glClear(16384);
+
+            // Clear color buffer and set clear color to black
             gl10.glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
-            gl10.glMatrixMode(5888);
+            gl10.glClear(GL10.GL_COLOR_BUFFER_BIT);
+
+            // Reset modelview matrix
+            gl10.glMatrixMode(GL10.GL_MODELVIEW);
             gl10.glLoadIdentity();
-        } catch (Throwable ignored) {
+        } catch (Throwable t) {
+            System.err.println("Error updating OpenGL surface dimensions: " + t.getMessage());
         }
-        _width = i;
-        _height = i2;
+
+        _width = width;
+        _height = height;
     }
 
     @Override // android.opengl.GLSurfaceView.Renderer

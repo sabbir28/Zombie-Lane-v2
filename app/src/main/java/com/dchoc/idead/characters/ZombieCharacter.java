@@ -19,7 +19,10 @@ import com.dchoc.spriteobject.SpriteObject;
 import com.dchoc.toolkit.ResourceIDs;
 import com.dchoc.toolkit.ToolkitHelpers;
 
-/* JADX INFO: loaded from: classes.dex */
+/**
+ * Represents a Zombie character in the isometric scene, handling AI states,
+ * movement, player aggro, crop/fence attacks, and combat hits.
+ */
 public class ZombieCharacter extends CharacterObject {
     public static final int ANIMATIONS_COUNT = 12;
     public static final int ANIMATION_ATTACK = 2;
@@ -34,8 +37,10 @@ public class ZombieCharacter extends CharacterObject {
     public static final int ANIMATION_IDLE = 0;
     public static final int ANIMATION_RESPAWN = 11;
     public static final int ANIMATION_WALK = 1;
+
     private static SpriteObject smAlertedAnimation;
     private static boolean smAnimationLoaded;
+
     private boolean mFollowing;
     private boolean mFreezed;
     private WeaponItem mHitWeapon;
@@ -58,26 +63,27 @@ public class ZombieCharacter extends CharacterObject {
 
     private boolean canFollow() {
         GameEngine gameEngine = GameEngine.getInstance();
-        boolean z = (gameEngine.isVisitingNeighbor() && gameEngine.getNeighbor().getType() == 2514) ? false : true;
-        return (!z || isZombieBoss() || this.mFreezed) ? false : true;
+        boolean isNeighborValid = !(gameEngine.isVisitingNeighbor() && gameEngine.getNeighbor().getType() == 2514);
+        return isNeighborValid && !isZombieBoss() && !this.mFreezed;
     }
 
     private boolean canMove() {
         GameEngine gameEngine = GameEngine.getInstance();
-        boolean z = (gameEngine.isVisitingNeighbor() && gameEngine.getNeighbor().getType() == 2514) ? false : true;
-        return (!z || isZombieBoss() || this.mFreezed) ? false : true;
+        boolean isNeighborValid = !(gameEngine.isVisitingNeighbor() && gameEngine.getNeighbor().getType() == 2514);
+        return isNeighborValid && !isZombieBoss() && !this.mFreezed;
     }
 
-    private boolean tryAttackCrops(boolean z) {
+    private boolean tryAttackCrops(boolean applyChance) {
         if (this.mTile != null) {
             int column = this.mTile.getColumn();
             int row = this.mTile.getRow();
             for (int i = -1; i < 1; i++) {
-                for (int i2 = -1; i2 < 1; i2++) {
-                    IsometricTile tile = this.mScene.getTile(column + i, row + i2);
+                for (int j = -1; j < 1; j++) {
+                    IsometricTile tile = this.mScene.getTile(column + i, row + j);
                     if (tile != null && tile.hasCrop()) {
                         FarmingObject crop = tile.getCrop();
-                        if (!crop.isDestroyed() && ((FarmingItem) crop.getItem()).canWither() && (!z || (z && ToolkitHelpers.getRandomInt(0, 100) < 40))) {
+                        if (!crop.isDestroyed() && ((FarmingItem) crop.getItem()).canWither() &&
+                            (!applyChance || ToolkitHelpers.getRandomInt(0, 100) < 40)) {
                             if (crop != this.mTargetCrop) {
                                 crop.attack(this);
                             }
@@ -100,8 +106,8 @@ public class ZombieCharacter extends CharacterObject {
             int column = this.mTile.getColumn();
             int row = this.mTile.getRow();
             for (int i = -1; i < 1; i++) {
-                for (int i2 = -1; i2 < 1; i2++) {
-                    IsometricTile tile = this.mScene.getTile(column + i, row + i2);
+                for (int j = -1; j < 1; j++) {
+                    IsometricTile tile = this.mScene.getTile(column + i, row + j);
                     if (tile != null && tile.hasFence()) {
                         FenceObject fence = tile.getFence();
                         if (ToolkitHelpers.getRandomInt(0, 100) < 40) {
@@ -140,19 +146,16 @@ public class ZombieCharacter extends CharacterObject {
         return true;
     }
 
-    /* JADX WARN: Code duplicated, block: B:46:0x00b7  */
-    /* JADX WARN: Code duplicated, block: B:48:0x00bb  */
     @Override // com.dchoc.idead.characters.CharacterObject
-    protected void changeState(int i) {
-        if (this.mState == i && i != 0) {
+    protected void changeState(int newState) {
+        if (this.mState == newState && newState != 0) {
             return;
         }
-        int i2;
-        int i3;
+        int animationId;
         if (this.mState == 1) {
             resetSpeed();
         }
-        switch (i) {
+        switch (newState) {
             case 0:
                 this.mAnimations.changeAnimation(0, true);
                 break;
@@ -165,41 +168,47 @@ public class ZombieCharacter extends CharacterObject {
             case 4:
                 if (!isAlive()) {
                     if (this.mHitWeapon == null) {
-                        i2 = 7;
-                    } else if (this.mHitWeapon.getDamageType() == 2110) {
-                        i2 = 8;
-                    } else if (this.mHitWeapon.getDamageType() == 2108) {
-                        i2 = 9;
-                    } else if (this.mHitWeapon.getDamageType() == 2112) {
-                        i2 = 10;
+                        animationId = 7;
                     } else {
-                        i2 = 7;
+                        int damageType = this.mHitWeapon.getDamageType();
+                        if (damageType == 2110) {
+                            animationId = 8;
+                        } else if (damageType == 2108) {
+                            animationId = 9;
+                        } else if (damageType == 2112) {
+                            animationId = 10;
+                        } else {
+                            animationId = 7;
+                        }
                     }
-                    this.mAnimations.changeAnimation(((ZombieAnimations) this.mAnimations).hasAnimation(i2) ? i2 : 7, false);
+                    this.mAnimations.changeAnimation(((ZombieAnimations) this.mAnimations).hasAnimation(animationId) ? animationId : 7, false);
                     if (this.mAlerted) {
                         this.mAlerted = false;
                         this.mScene.setUpdateAlertedObjects();
                     }
                 } else {
                     if (this.mHitWeapon == null) {
-                        i3 = 3;
-                    } else if (this.mHitWeapon.getDamageType() == 2110) {
-                        i3 = 4;
-                    } else if (this.mHitWeapon.getDamageType() == 2108) {
-                        i3 = 5;
-                    } else if (this.mHitWeapon.getDamageType() == 2112) {
-                        i3 = 6;
+                        animationId = 3;
                     } else {
-                        i3 = 3;
+                        int damageType = this.mHitWeapon.getDamageType();
+                        if (damageType == 2110) {
+                            animationId = 4;
+                        } else if (damageType == 2108) {
+                            animationId = 5;
+                        } else if (damageType == 2112) {
+                            animationId = 6;
+                        } else {
+                            animationId = 3;
+                        }
                     }
-                    this.mAnimations.changeAnimation(((ZombieAnimations) this.mAnimations).hasAnimation(i3) ? i3 : 3, false);
+                    this.mAnimations.changeAnimation(((ZombieAnimations) this.mAnimations).hasAnimation(animationId) ? animationId : 3, false);
                 }
                 break;
             case 6:
                 this.mAnimations.changeAnimation(11, false);
                 break;
         }
-        this.mState = i;
+        this.mState = newState;
     }
 
     @Override // com.dchoc.idead.isometric.IsometricObject
@@ -217,10 +226,10 @@ public class ZombieCharacter extends CharacterObject {
     }
 
     @Override // com.dchoc.idead.characters.CharacterObject
-    public void eventRecieved(int i) {
-        super.eventRecieved(i);
+    public void eventRecieved(int eventId) {
+        super.eventRecieved(eventId);
         ZombieItem zombieItem = (ZombieItem) this.mItem;
-        switch (i) {
+        switch (eventId) {
             case 4:
                 if (isFollowing()) {
                     setAlerted(false);
@@ -229,8 +238,8 @@ public class ZombieCharacter extends CharacterObject {
                 }
                 break;
             case 6:
-                int iCalculateDistance = IsometricUtils.calculateDistance(this, this.mScene.getPlayer());
-                if (!isZombieBoss() && isAlerted() && iCalculateDistance >= 8) {
+                int distanceToPlayer = IsometricUtils.calculateDistance(this, this.mScene.getPlayer());
+                if (!isZombieBoss() && isAlerted() && distanceToPlayer >= 8) {
                     setAlerted(false);
                     if (isFollowing()) {
                         setFollowing(false);
@@ -238,7 +247,7 @@ public class ZombieCharacter extends CharacterObject {
                     break;
                 } else if (!isZombieBoss() && isFollowing()) {
                     PlayerCharacter player = this.mScene.getPlayer();
-                    if (iCalculateDistance <= 1) {
+                    if (distanceToPlayer <= 1) {
                         this.mSpeed.set(0.0f, 0.0f);
                         turnTo(player.getX(), player.getY());
                         if (this.mState != 2) {
@@ -250,7 +259,7 @@ public class ZombieCharacter extends CharacterObject {
                     this.mScene.setUpdateAlertedObjects();
                     resetTargetCrop();
                     break;
-                } else if (!isZombieBoss() && iCalculateDistance <= 3) {
+                } else if (!isZombieBoss() && distanceToPlayer <= 3) {
                     alert();
                     break;
                 } else if (!zombieItem.isZombieBoss() && !tryAttackFences()) {
@@ -284,8 +293,8 @@ public class ZombieCharacter extends CharacterObject {
         changeState(0);
     }
 
-    public void init(float f, float f2, ZombieItem zombieItem) {
-        super.init(f, f2, zombieItem, Tuner.getZombieSpeed(), zombieItem.getMaxHealth());
+    public void init(float x, float y, ZombieItem zombieItem) {
+        super.init(x, y, zombieItem, Tuner.getZombieSpeed(), zombieItem.getMaxHealth());
         this.mFreezed = false;
         this.mFollowing = false;
         this.mTryHitPlayer = false;
@@ -326,15 +335,15 @@ public class ZombieCharacter extends CharacterObject {
     }
 
     @Override // com.dchoc.idead.characters.CharacterObject, com.dchoc.idead.objects.DynamicObject, com.dchoc.idead.isometric.IsometricObject
-    public int logicUpdate(int i) {
-        int iLogicUpdate = super.logicUpdate(i);
-        if (iLogicUpdate != 0) {
-            return iLogicUpdate;
+    public int logicUpdate(int elapsedTime) {
+        int baseLogicUpdate = super.logicUpdate(elapsedTime);
+        if (baseLogicUpdate != 0) {
+            return baseLogicUpdate;
         }
         if (this.mState == 0 && !isAlive()) {
             return 1;
         }
-        updateLogic(i);
+        updateLogic(elapsedTime);
         return 0;
     }
 
@@ -357,32 +366,32 @@ public class ZombieCharacter extends CharacterObject {
     }
 
     @Override // com.dchoc.idead.isometric.IsometricObject
-    public void setAlerted(boolean z) {
-        if (!z || this.mAlerted) {
+    public void setAlerted(boolean alertState) {
+        if (!alertState || this.mAlerted) {
             this.mScene.setUpdateAlertedObjects();
         } else {
             this.mScene.addAlertedZombie(this);
         }
-        super.setAlerted(z);
+        super.setAlerted(alertState);
     }
 
-    public void setFollowing(boolean z) {
-        this.mFollowing = z;
+    public void setFollowing(boolean followingState) {
+        this.mFollowing = followingState;
         if (this.mFollowing) {
             return;
         }
         changeState(0);
     }
 
-    public void setFreezed(boolean z) {
-        this.mFreezed = z;
+    public void setFreezed(boolean frozenState) {
+        this.mFreezed = frozenState;
         if (this.mFreezed) {
             changeState(0);
         }
     }
 
-    public void setSpawnID(int i) {
-        this.mSpawnID = i;
+    public void setSpawnID(int spawnID) {
+        this.mSpawnID = spawnID;
     }
 
     public void tryHitPlayer() {
@@ -392,15 +401,18 @@ public class ZombieCharacter extends CharacterObject {
         }
     }
 
-    protected void updateLogic(int i) {
+    protected void updateLogic(int elapsedTime) {
         if (this.mState != 0 || this.mFreezed) {
             return;
         }
-        this.mLogicTimer += i;
+
+        // Single correct increment of logic timer (fixed duplicate increment bug)
+        this.mLogicTimer += elapsedTime;
+
         PlayerCharacter player = this.mScene.getPlayer();
-        int iCalculateDistance = IsometricUtils.calculateDistance(this, player);
+        int distanceToPlayer = IsometricUtils.calculateDistance(this, player);
         ZombieItem zombieItem = (ZombieItem) this.mItem;
-        this.mLogicTimer += i;
+
         if (!TutorialFlow.isCompleted()) {
             if (this.mLogicTimer > this.mNextAction) {
                 attack();
@@ -410,20 +422,22 @@ public class ZombieCharacter extends CharacterObject {
             }
             return;
         }
+
         if (this.mTryHitPlayer) {
             if (zombieItem.isZombieBoss()) {
-                if (zombieItem.isZombieBoss() && iCalculateDistance <= 2) {
+                if (distanceToPlayer <= 2) {
                     player.hit();
                 }
-            } else if (iCalculateDistance <= 1) {
+            } else if (distanceToPlayer <= 1) {
                 player.hit();
             }
             this.mLogicTimer = 0;
             this.mTryHitPlayer = false;
             return;
         }
+
         if (this.mFollowing) {
-            if (iCalculateDistance > 1) {
+            if (distanceToPlayer > 1) {
                 if (this.mState == 0) {
                     moveTo(player.getX(), player.getY());
                 }
@@ -438,6 +452,7 @@ public class ZombieCharacter extends CharacterObject {
             }
             return;
         }
+
         if (zombieItem.isZombieBoss()) {
             if (this.mLogicTimer > this.mNextAction) {
                 turnTo(player.getX(), player.getY());
@@ -448,6 +463,7 @@ public class ZombieCharacter extends CharacterObject {
             }
             return;
         }
+
         if (this.mTargetFence != null) {
             if (this.mLogicTimer > this.mNextAction && tryAttackFences()) {
                 this.mLogicTimer = 0;
@@ -463,6 +479,7 @@ public class ZombieCharacter extends CharacterObject {
                 this.mNextAction = Math.abs(ToolkitHelpers.getRandomInt(5000, 10000));
             }
         }
+
         if (this.mLogicTimer > this.mNextAction) {
             if (canMove()) {
                 IsometricTile neighborTile = IsometricUtils.getNeighborTile(this.mItem, this.mTile != null ? this.mTile.getColumn() : 0, this.mTile != null ? this.mTile.getRow() : 0);

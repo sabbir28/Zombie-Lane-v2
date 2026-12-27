@@ -15,239 +15,292 @@ import com.dchoc.spriteobject.SpriteObject;
 import com.dchoc.toolkit.ToolkitHelpers;
 import java.util.Vector;
 
-/* JADX INFO: loaded from: classes.dex */
+/**
+ * Manages player character animations, equipped apparel/items rendering order,
+ * weapon swing/sound synchronization, and animation frame tracking.
+ */
 public class PlayerAnimations extends CharacterAnimations {
     private int mCurrentWeaponFrame;
     private int mGender;
     private Vector mItems;
     private WeaponItem mWeapon;
 
-    public PlayerAnimations(int i) {
-        super(i);
+    public PlayerAnimations(int initialAnimation) {
+        super(initialAnimation);
         this.mItems = new Vector(13);
     }
 
-    private void drawWeapon(float f, float f2, WeaponItem weaponItem, int i) {
-        boolean z;
-        boolean z2 = false;
+    /**
+     * Draws the player's equipped weapon during attacks and handles weapon sound effects
+     * and collision/action marks based on animation frames.
+     */
+    private void drawWeapon(float posX, float posY, WeaponItem weaponItem, int elapsedTime) {
+        boolean shouldPlaySound;
+        boolean shouldClearMarks;
         PlayerCharacter playerCharacter = (PlayerCharacter) this.mObject;
-        drawItem(f, f2, weaponItem, i);
-        SpriteObject[] animations = weaponItem.getAnimations();
-        if (playerCharacter.isAttacking() && isValidAnimation(this.mAnimation, animations)) {
-            int i2 = this.mAnimation;
-            int length = playerCharacter.getAvatar().getGender() == 1922 ? (animations.length >> 1) + i2 : i2;
-            if (this.mCurrentWeaponFrame != animations[length].getCurrentFrameIndex()) {
-                if (animations[length].getCollisionBox(11) != null) {
-                    weaponItem.playWeaponSound();
-                    z = false;
+
+        // Render base weapon item
+        drawItem(posX, posY, weaponItem, elapsedTime);
+
+        SpriteObject[] weaponAnimations = weaponItem.getAnimations();
+        if (weaponAnimations == null) {
+            return;
+        }
+
+        if (playerCharacter.isAttacking()) {
+            int baseAnimationIndex = this.mAnimation;
+            // Handle gender-specific animation layout offsets (e.g. gender 1922 uses the second half of animations)
+            int targetAnimationIndex = playerCharacter.getAvatar().getGender() == 1922
+                    ? (weaponAnimations.length >> 1) + baseAnimationIndex
+                    : baseAnimationIndex;
+
+            if (isValidAnimation(targetAnimationIndex, weaponAnimations)) {
+                SpriteObject currentWeaponAnim = weaponAnimations[targetAnimationIndex];
+                int currentFrameIndex = currentWeaponAnim.getCurrentFrameIndex();
+
+                if (this.mCurrentWeaponFrame != currentFrameIndex) {
+                    // Collision box 11 triggers weapon audio effect
+                    if (currentWeaponAnim.getCollisionBox(11) != null) {
+                        weaponItem.playWeaponSound();
+                        shouldPlaySound = false;
+                    } else {
+                        shouldPlaySound = true;
+                    }
+
+                    // Collision box 10 triggers action mark
+                    if (currentWeaponAnim.getCollisionBox(10) != null) {
+                        this.mAnimationMarks[1] = true;
+                        shouldClearMarks = false;
+                    } else {
+                        shouldClearMarks = shouldPlaySound;
+                    }
+
+                    if (shouldClearMarks) {
+                        clearMarks();
+                    }
                 } else {
-                    z = true;
-                }
-                if (animations[length].getCollisionBox(10) != null) {
-                    this.mAnimationMarks[1] = true;
-                } else {
-                    z2 = z;
-                }
-                if (z2) {
                     clearMarks();
                 }
-            } else {
-                clearMarks();
+                this.mCurrentWeaponFrame = currentFrameIndex;
             }
-            this.mCurrentWeaponFrame = animations[length].getCurrentFrameIndex();
         }
     }
 
+    /**
+     * Loads animations for all items equipped on the player avatar.
+     */
     private void loadItems() {
         PlayerCharacter playerCharacter = (PlayerCharacter) this.mObject;
         AvatarDescription avatar = playerCharacter.getAvatar();
-        Vector items = avatar.getItems();
+        Vector avatarItems = avatar.getItems();
+
         this.mItems.removeAllElements();
-        int i = 0;
-        while (true) {
-            int i2 = i;
-            if (i2 >= items.size()) {
-                break;
-            }
-            Item item = (Item) items.elementAt(i2);
+        for (int itemIndex = 0; itemIndex < avatarItems.size(); itemIndex++) {
+            Item item = (Item) avatarItems.elementAt(itemIndex);
             item.loadAnimations();
             this.mItems.addElement(item);
-            i = i2 + 1;
         }
+
         this.mWeapon = playerCharacter.isAttacking() ? playerCharacter.getAttackWeapon() : avatar.getWeapon();
         if (this.mWeapon != null) {
             this.mWeapon.loadAnimations();
         }
     }
 
+    /**
+     * Unloads animations for all equipped items and weapons.
+     */
     private void unloadItems() {
         if (this.mWeapon != null) {
             this.mWeapon.unloadAnimations();
         }
-        int i = 0;
-        while (true) {
-            int i2 = i;
-            if (i2 >= this.mItems.size()) {
-                return;
-            }
-            ((Item) this.mItems.elementAt(i2)).unloadAnimations();
-            i = i2 + 1;
+        for (int itemIndex = 0; itemIndex < this.mItems.size(); itemIndex++) {
+            ((Item) this.mItems.elementAt(itemIndex)).unloadAnimations();
         }
     }
 
+    /**
+     * Synchronizes cached items with the current avatar description (handling newly equipped or unequipped items).
+     */
     private void updateItems() {
-        int i;
         PlayerCharacter playerCharacter = (PlayerCharacter) this.mObject;
         AvatarDescription avatar = playerCharacter.getAvatar();
-        Vector items = avatar.getItems();
-        int i2 = 0;
-        while (i2 < this.mItems.size()) {
-            Item item = (Item) this.mItems.elementAt(i2);
-            if (items.indexOf(item) == -1) {
-                item.unloadAnimations();
-                ToolkitHelpers.fastRemove(i2, this.mItems);
-                i = i2;
+        Vector avatarItems = avatar.getItems();
+
+        // Remove cached items no longer equipped
+        int index = 0;
+        while (index < this.mItems.size()) {
+            Item cachedItem = (Item) this.mItems.elementAt(index);
+            if (!avatarItems.contains(cachedItem)) {
+                cachedItem.unloadAnimations();
+                ToolkitHelpers.fastRemove(index, this.mItems);
+                // Do not increment index since fastRemove swaps the last element into this position
             } else {
-                i = i2 + 1;
-            }
-            i2 = i;
-        }
-        for (int i3 = 0; i3 < items.size(); i3++) {
-            Item item2 = (Item) items.elementAt(i3);
-            if (this.mItems.indexOf(item2) == -1) {
-                item2.loadAnimations();
-                this.mItems.addElement(item2);
+                index++;
             }
         }
-        WeaponItem attackWeapon = playerCharacter.isAttacking() ? playerCharacter.getAttackWeapon() : avatar.getWeapon();
-        if (this.mWeapon != attackWeapon) {
+
+        // Add newly equipped items
+        for (int itemIndex = 0; itemIndex < avatarItems.size(); itemIndex++) {
+            Item newItem = (Item) avatarItems.elementAt(itemIndex);
+            if (!this.mItems.contains(newItem)) {
+                newItem.loadAnimations();
+                this.mItems.addElement(newItem);
+            }
+        }
+
+        // Update active weapon reference
+        WeaponItem currentAttackWeapon = playerCharacter.isAttacking() ? playerCharacter.getAttackWeapon() : avatar.getWeapon();
+        if (this.mWeapon != currentAttackWeapon) {
             if (this.mWeapon != null) {
                 this.mWeapon.unloadAnimations();
             }
-            if (attackWeapon != null) {
-                attackWeapon.loadAnimations();
+            if (currentAttackWeapon != null) {
+                currentAttackWeapon.loadAnimations();
             }
-            this.mWeapon = attackWeapon;
+            this.mWeapon = currentAttackWeapon;
         }
     }
 
     @Override // com.dchoc.idead.animation.CharacterAnimations, com.dchoc.idead.animation.Animations
-    public void changeAnimation(int i, boolean z) {
-        super.changeAnimation(i, z);
+    public void changeAnimation(int animationIndex, boolean looping) {
+        super.changeAnimation(animationIndex, looping);
         this.mCurrentWeaponFrame = 0;
     }
 
     @Override // com.dchoc.idead.animation.CharacterAnimations, com.dchoc.idead.animation.Animations
-    public void doDraw(float f, float f2) {
+    public void doDraw(float posX, float posY) {
         PlayerCharacter playerCharacter = (PlayerCharacter) this.mObject;
-        PlayerItem player = (PlayerItem) this.mObject.getItem();
+        PlayerItem playerItem = (PlayerItem) this.mObject.getItem();
         AvatarDescription avatar = playerCharacter.getAvatar();
-        if (player.getGender() != avatar.getGender()) {
-            player = ItemManager.getPlayer(avatar.getGender());
-            loadAnimations(player);
-            this.mObject.setItem(player);
+
+        // Ensure player item matches avatar gender
+        if (playerItem.getGender() != avatar.getGender()) {
+            playerItem = ItemManager.getPlayer(avatar.getGender());
+            loadAnimations(playerItem);
+            this.mObject.setItem(playerItem);
         }
-        PlayerItem playerItem = player;
+
         updateItems();
         int elapsedTime = getElapsedTime();
-        AvatarItem item = avatar.getItem(2123);
-        int i = this.mDirection == 3 ? 1 : 0;
-        for (int i2 = 0; i2 < AvatarItem.DRAWING_ORDER.length; i2++) {
-            if (2122 == AvatarItem.DRAWING_ORDER[i2]) {
-                if (item != null && item.getColorModification() != -8355712) {
+        AvatarItem specialItem = avatar.getItem(2123);
+        int flipDirection = (this.mDirection == 3) ? 1 : 0;
+
+        // Render avatar layers according to defined drawing order
+        for (int orderIndex = 0; orderIndex < AvatarItem.DRAWING_ORDER.length; orderIndex++) {
+            int drawingOrderType = AvatarItem.DRAWING_ORDER[orderIndex];
+
+            if (2122 == drawingOrderType) {
+                if (specialItem != null && specialItem.getColorModification() != -8355712) {
                     OGL.pushParameters();
-                    OGL.setColorModification(item.getColorModification());
-                    if ((this.mObject instanceof NeighborCharacter) && !GameEngineUtils.isAtNeigborsPlace() && ((NeighborCharacter) this.mObject).getProfile().isWifiFriend()) {
-                        OGL.setAlpha(0.4f);
-                    }
+                    OGL.setColorModification(specialItem.getColorModification());
+                    applyFriendAlphaIfNeeded();
                 }
+
                 if (isValidAnimation(this.mAnimation, this.mAnimations)) {
-                    this.mAnimations[this.mAnimation].draw(f, f2, i);
+                    this.mAnimations[this.mAnimation].draw(posX, posY, flipDirection);
                 }
-                if (item != null && item.getColorModification() != -8355712) {
-                    if ((this.mObject instanceof NeighborCharacter) && !GameEngineUtils.isAtNeigborsPlace() && ((NeighborCharacter) this.mObject).getProfile().isWifiFriend()) {
-                        OGL.setAlpha(0.4f);
-                    }
+
+                if (specialItem != null && specialItem.getColorModification() != -8355712) {
+                    applyFriendAlphaIfNeeded();
                     OGL.popParameters();
                 }
-            } else if (2121 == AvatarItem.DRAWING_ORDER[i2]) {
-                if (item != null && item.getColorModification() != -8355712) {
+            } else if (2121 == drawingOrderType) {
+                if (specialItem != null && specialItem.getColorModification() != -8355712) {
                     OGL.pushParameters();
-                    OGL.setColorModification(item.getColorModification());
-                    if ((this.mObject instanceof NeighborCharacter) && !GameEngineUtils.isAtNeigborsPlace() && ((NeighborCharacter) this.mObject).getProfile().isWifiFriend()) {
-                        OGL.setAlpha(0.4f);
-                    }
+                    OGL.setColorModification(specialItem.getColorModification());
+                    applyFriendAlphaIfNeeded();
                 }
+
                 SpriteObject[] torsoAnimations = playerItem.getTorsoAnimations();
                 if (isValidAnimation(this.mAnimation, torsoAnimations)) {
                     torsoAnimations[this.mAnimation].setElapsedTime(elapsedTime);
-                    torsoAnimations[this.mAnimation].draw(f, f2, i);
+                    torsoAnimations[this.mAnimation].draw(posX, posY, flipDirection);
                 }
-                if (item != null && item.getColorModification() != -8355712) {
-                    if ((this.mObject instanceof NeighborCharacter) && !GameEngineUtils.isAtNeigborsPlace() && ((NeighborCharacter) this.mObject).getProfile().isWifiFriend()) {
-                        OGL.setAlpha(0.4f);
-                    }
+
+                if (specialItem != null && specialItem.getColorModification() != -8355712) {
+                    applyFriendAlphaIfNeeded();
                     OGL.popParameters();
                 }
             }
-            AvatarItem item2 = avatar.getItem(AvatarItem.DRAWING_ORDER[i2]);
-            if (item2 != null && item2.getGender() == avatar.getGender()) {
-                drawItem(f, f2, item2, elapsedTime);
+
+            AvatarItem avatarItem = avatar.getItem(drawingOrderType);
+            if (avatarItem != null && avatarItem.getGender() == avatar.getGender()) {
+                drawItem(posX, posY, avatarItem, elapsedTime);
             }
         }
+
         if (avatar.getGender() == 43) {
             return;
         }
+
+        // Render fallback or active weapon
         if ((playerCharacter.getState() == 5 || playerCharacter.getState() == 7) && (this.mWeapon == null || this.mWeapon.getID() != 49)) {
-            WeaponItem weapon = ItemManager.getWeapon(49);
-            weapon.loadAnimations();
-            drawWeapon(f, f2, weapon, elapsedTime);
+            WeaponItem fallbackWeapon = ItemManager.getWeapon(49);
+            fallbackWeapon.loadAnimations();
+            drawWeapon(posX, posY, fallbackWeapon, elapsedTime);
         }
+
         if (this.mWeapon != null) {
-            drawWeapon(f, f2, this.mWeapon, elapsedTime);
+            drawWeapon(posX, posY, this.mWeapon, elapsedTime);
         }
     }
 
-    protected void drawItem(float f, float f2, Item item, int i) {
-        int length;
-        int colorModification;
-        SpriteObject[] animations = item.getAnimations();
-        int i2 = this.mAnimation;
-        if (item.getType() == 1911) {
-            length = i2;
+    /**
+     * Renders a generic item or apparel piece with color modification and alpha blending support.
+     */
+    protected void drawItem(float posX, float posY, Item item, int elapsedTime) {
+        SpriteObject[] itemAnimations = item.getAnimations();
+        if (itemAnimations == null) {
+            return;
+        }
+
+        int targetAnimationIndex = this.mAnimation;
+        int colorModification = -8355712; // Default no-modification color
+
+        int itemType = item.getType();
+        if (itemType == 1911) {
+            targetAnimationIndex = this.mAnimation;
             colorModification = ((AvatarItem) item).getColorModification();
-        } else if (item.getType() == 1907) {
+        } else if (itemType == 1907) {
             PlayerCharacter playerCharacter = (PlayerCharacter) this.mObject;
             AvatarDescription avatar = playerCharacter.getAvatar();
-            int animationIndex = playerCharacter.getState() == 13 ? getAnimationIndex(3) : i2;
+            int animationIndex = (playerCharacter.getState() == 13) ? getAnimationIndex(3) : this.mAnimation;
+
             if (avatar.getGender() == 1922) {
-                length = (animations.length >> 1) + animationIndex;
-                colorModification = -8355712;
+                targetAnimationIndex = (itemAnimations.length >> 1) + animationIndex;
             } else {
-                colorModification = -8355712;
-                length = animationIndex;
+                targetAnimationIndex = animationIndex;
             }
-        } else {
-            length = i2;
-            colorModification = -8355712;
         }
-        int i3 = this.mDirection == 3 ? 1 : 0;
-        if (isValidAnimation(this.mAnimation, animations)) {
-            animations[length].setElapsedTime(i);
-            if (colorModification != -8355712) {
+
+        int flipDirection = (this.mDirection == 3) ? 1 : 0;
+
+        if (isValidAnimation(targetAnimationIndex, itemAnimations)) {
+            SpriteObject spriteAnim = itemAnimations[targetAnimationIndex];
+            spriteAnim.setElapsedTime(elapsedTime);
+
+            boolean applyColorMod = (colorModification != -8355712);
+            if (applyColorMod) {
                 OGL.pushParameters();
                 OGL.setColorModification(colorModification);
-                if ((this.mObject instanceof NeighborCharacter) && !GameEngineUtils.isAtNeigborsPlace() && ((NeighborCharacter) this.mObject).getProfile().isWifiFriend()) {
-                    OGL.setAlpha(0.4f);
-                }
+                applyFriendAlphaIfNeeded();
             }
-            animations[length].draw(f, f2, i3);
-            if (colorModification != -8355712) {
-                if ((this.mObject instanceof NeighborCharacter) && !GameEngineUtils.isAtNeigborsPlace() && ((NeighborCharacter) this.mObject).getProfile().isWifiFriend()) {
-                    OGL.setAlpha(0.4f);
-                }
+
+            spriteAnim.draw(posX, posY, flipDirection);
+
+            if (applyColorMod) {
+                applyFriendAlphaIfNeeded();
                 OGL.popParameters();
             }
+        }
+    }
+
+    private void applyFriendAlphaIfNeeded() {
+        if ((this.mObject instanceof NeighborCharacter) &&
+                !GameEngineUtils.isAtNeigborsPlace() &&
+                ((NeighborCharacter) this.mObject).getProfile().isWifiFriend()) {
+            OGL.setAlpha(0.4f);
         }
     }
 

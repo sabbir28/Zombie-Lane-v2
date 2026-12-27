@@ -153,19 +153,22 @@ public final class HUDTouchArea extends HUDObject {
         float f2;
         float height;
         float f3;
-        if (!this.mHasScrollbar || this.mScrollbarState == 0) {
+        if (!this.mHasScrollbar || this.mScrollbarState == 0 || this.containerSize <= 0) {
             return;
         }
         OGL.setClip(0, 0, Toolkit.getScreenWidth(), Toolkit.getScreenHeight());
         int height2 = this.mClipArea.getHeight();
-        float f4 = (height2 / this.containerSize) * height2;
+        if (this.containerSize <= 0) {
+            return;
+        }
+        float f4 = (((float) height2) / ((float) this.containerSize)) * height2;
         if (f4 > height2) {
             f4 = height2;
         }
         if (f4 < 5.0f) {
             f4 = 5.0f;
         }
-        float f5 = (-(this.containerDelta / this.containerSize)) * height2;
+        float f5 = (-(((float) this.containerDelta) / ((float) this.containerSize))) * height2;
         if (this.containerDelta > 0) {
             f = f4 - this.containerDelta;
             f2 = 0.0f;

@@ -126,7 +126,6 @@ public class IsometricUtils {
         int i3;
         boolean z4;
         IsometricTile isometricTile;
-        Vector vectorFindPath;
         if (isometricObject == null || isometricObject2 == null) {
             return null;
         }
@@ -175,16 +174,17 @@ public class IsometricUtils {
                 tileSizeX = (isometricObject2.getTileSizeX() + column) - 1;
                 i2 = column;
             }
+            Vector localPath = new Vector(8);
             for (int i7 = i2; i7 <= tileSizeX; i7++) {
                 for (int i8 = tileSizeY2; i8 <= tileSizeY; i8++) {
                     IsometricTile tile3 = smScene.getTile(i7, i8);
-                    if (tile3 != null && (vectorFindPath = smScene.getPathfinder().findPath(x, y, tile3.getX(), tile3.getY(), z, z2)) != null && vectorFindPath.size() < size) {
+                    if (tile3 != null && smScene.getPathfinder().findPath(x, y, tile3.getX(), tile3.getY(), localPath, z, z2) && localPath.size() < size) {
                         smVector.removeAllElements();
-                        for (int i9 = 0; i9 < vectorFindPath.size(); i9++) {
-                            smVector.addElement(vectorFindPath.elementAt(i9));
+                        for (int i9 = 0; i9 < localPath.size(); i9++) {
+                            smVector.addElement(localPath.elementAt(i9));
                         }
                         z5 = true;
-                        size = vectorFindPath.size();
+                        size = localPath.size();
                         isometricTile2 = tile3;
                     }
                 }

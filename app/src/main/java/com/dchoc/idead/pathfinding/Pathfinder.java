@@ -97,7 +97,12 @@ public class Pathfinder {
         tileAt.setPathID(this.mPathID, false);
         tileAt2.setPathID(this.mPathID, false);
         addToOpen(tileAt, 0, calculateHeurestic(tileAt, tileAt2), null);
+        int nodesSearched = 0;
+        int maxNodes = Math.min(1000, this.mScene.getColumns() * this.mScene.getRows());
         while (!this.mOpen.isEmpty()) {
+            if (++nodesSearched > maxNodes) {
+                break;
+            }
             PathNode pathNodeRemoveFromOpen = removeFromOpen();
             if (pathNodeRemoveFromOpen == null) {
                 break;
@@ -119,6 +124,7 @@ public class Pathfinder {
             for (int i2 = -1; i2 < 2; i2++) {
                 for (int i4 = -1; i4 < 2; i4++) {
                     if ((i2 != 0 || i4 != 0) && (tile = this.mScene.getTile((column = currCol + i2), (row = currRow + i4))) != null) {
+                        tile.setPathID(this.mPathID, false);
                         // Prevent diagonal corner-cutting across occupied tiles or blocking fences.
                         if (i2 != 0 && i4 != 0) {
                             if (!isWalkableForDiagonalCorner(this.mScene.getTile(column, currRow), z)
@@ -126,7 +132,6 @@ public class Pathfinder {
                                 continue;
                             }
                         }
-                        tile.setPathID(this.mPathID, false);
                         boolean allowZombieOnTile = z2 || tile == tileAt2 || !tile.hasZombie();
                         if (!tile.isOccupied() && !tile.isClosed() && (z || !tile.hasFence()) && allowZombieOnTile) {
                             short stepCost = (column == currCol || row == currRow) ? (short) VERTICAL_COST : (short) DIAGONAL_COST;

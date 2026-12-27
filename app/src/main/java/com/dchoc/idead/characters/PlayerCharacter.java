@@ -239,7 +239,10 @@ public class PlayerCharacter extends CharacterObject {
 
     @Override // com.dchoc.idead.characters.CharacterObject
     protected void changeState(int i) {
-        if (this.mState == 1 && i != 1) {
+        if (this.mState == i && i != 0) {
+            return;
+        }
+        if (this.mState == 1) {
             resetSpeed();
         }
         switch (i) {
@@ -341,8 +344,14 @@ public class PlayerCharacter extends CharacterObject {
                         }
                     }
                     Vector alertedZombies = this.mScene.getAlertedZombies();
-                    for (int i5 = 0; i5 < alertedZombies.size(); i5++) {
-                        ((ZombieCharacter) alertedZombies.elementAt(i5)).eventRecieved(6);
+                    if (alertedZombies != null) {
+                        int alertedCount = alertedZombies.size();
+                        for (int i5 = 0; i5 < alertedCount && i5 < alertedZombies.size(); i5++) {
+                            ZombieCharacter zombie = (ZombieCharacter) alertedZombies.elementAt(i5);
+                            if (zombie != null && zombie.isAlive()) {
+                                zombie.eventRecieved(6);
+                            }
+                        }
                     }
                     break;
                 }

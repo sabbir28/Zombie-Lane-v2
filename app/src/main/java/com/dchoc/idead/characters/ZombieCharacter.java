@@ -144,9 +144,12 @@ public class ZombieCharacter extends CharacterObject {
     /* JADX WARN: Code duplicated, block: B:48:0x00bb  */
     @Override // com.dchoc.idead.characters.CharacterObject
     protected void changeState(int i) {
+        if (this.mState == i && i != 0) {
+            return;
+        }
         int i2;
         int i3;
-        if (this.mState == 1 && i != 1) {
+        if (this.mState == 1) {
             resetSpeed();
         }
         switch (i) {
@@ -238,7 +241,9 @@ public class ZombieCharacter extends CharacterObject {
                     if (iCalculateDistance <= 1) {
                         this.mSpeed.set(0.0f, 0.0f);
                         turnTo(player.getX(), player.getY());
-                        tryHitPlayer();
+                        if (this.mState != 2) {
+                            tryHitPlayer();
+                        }
                     } else if (player.getTile() != this.mScene.getTileAt(this.mTargetPosition.getX(), this.mTargetPosition.getY())) {
                         moveTo(player.getX(), player.getY());
                     }
@@ -382,7 +387,9 @@ public class ZombieCharacter extends CharacterObject {
 
     public void tryHitPlayer() {
         this.mTryHitPlayer = true;
-        attack();
+        if (this.mState != 2) {
+            attack();
+        }
     }
 
     protected void updateLogic(int i) {

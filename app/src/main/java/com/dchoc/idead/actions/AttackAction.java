@@ -214,7 +214,7 @@ public class AttackAction extends Action {
                 }
                 break;
             case 3:
-                if (this.mZombie.getState() == 0) {
+                if (this.mZombie.getState() == 0 || this.mZombie.getState() == 1 || this.mZombie.getState() == 2) {
                     if (this.mActor.getType() != 7 && this.mZombie.isAlive() && IsometricUtils.calculateDistance(this.mZombie, this.mActor) <= 1) {
                         changeState(4);
                     } else {
@@ -223,7 +223,7 @@ public class AttackAction extends Action {
                 }
                 break;
             case 4:
-                if (this.mZombie.getState() == 0) {
+                if (this.mZombie.getState() == 0 || this.mZombie.getState() == 14) {
                     changeState(5);
                 }
                 break;

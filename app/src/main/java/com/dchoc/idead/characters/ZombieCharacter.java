@@ -428,12 +428,10 @@ public class ZombieCharacter extends CharacterObject {
                 return;
             }
             if (this.mLogicTimer > this.mNextAction) {
-                if (player.getState() == 0 || player.getState() == 1) {
-                    turnTo(player.getX(), player.getY());
-                    tryHitPlayer();
-                }
+                turnTo(player.getX(), player.getY());
+                tryHitPlayer();
                 this.mLogicTimer = 0;
-                this.mNextAction = Math.abs(ToolkitHelpers.getRandomInt(5000, 10000));
+                this.mNextAction = Math.abs(ToolkitHelpers.getRandomInt(1500, 3000));
                 return;
             }
             return;

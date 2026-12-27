@@ -102,6 +102,7 @@ public class AllJoynService extends Service {
             AllJoynService.this.mBackgroundHandler.advertise();
         }
     };
+    public static boolean sAllJoynLoaded;
     private BusAttachmentState mBusAttachmentState = BusAttachmentState.DISCONNECTED;
     private HostChannelState mHostChannelState = HostChannelState.IDLE;
     private UseChannelState mUseChannelState = UseChannelState.IDLE;
@@ -109,6 +110,9 @@ public class AllJoynService extends Service {
     private BusAttachment mBus = createBusAttachment();
 
     private static BusAttachment createBusAttachment() {
+        if (!sAllJoynLoaded) {
+            return null;
+        }
         try {
             return new BusAttachment(AlljoynBridge.getInstance().getPackageName(), BusAttachment.RemoteMessage.Receive);
         } catch (Throwable ignored) {
@@ -118,6 +122,9 @@ public class AllJoynService extends Service {
     private SyncBusListener mBusListener = createBusListener();
 
     private SyncBusListener createBusListener() {
+        if (!sAllJoynLoaded) {
+            return null;
+        }
         try {
             return new SyncBusListener();
         } catch (Throwable ignored) {
@@ -306,7 +313,10 @@ public class AllJoynService extends Service {
         Log.i(TAG, "System.loadLibrary(\"alljoyn_java\") is started");
         try {
             System.loadLibrary("alljoyn_java");
-        } catch (Throwable ignored) {
+            sAllJoynLoaded = true;
+        } catch (Throwable t) {
+            Log.w(TAG, "alljoyn_java native library not loaded: " + t.getMessage());
+            sAllJoynLoaded = false;
         }
         Log.i(TAG, "System.loadLibrary(\"alljoyn_java\") is completed");
     }
@@ -615,7 +625,7 @@ public class AllJoynService extends Service {
     @Override // android.app.Service
     public int onStartCommand(Intent intent, int i, int i2) {
         Log.i(TAG, "onStartCommand()");
-        return 0;
+        return START_NOT_STICKY;
     }
 
     @BusSignalHandler(iface = NAME_PREFIX, signal = "sync")

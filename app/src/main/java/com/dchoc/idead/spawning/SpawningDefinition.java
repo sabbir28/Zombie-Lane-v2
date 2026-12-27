@@ -103,9 +103,10 @@ public class SpawningDefinition {
     }
 
     private void spawnObjects(int i, LocationDefinition locationDefinition) {
-        int i2 = 0;
         if (locationDefinition == null) {
+            return;
         }
+        int i2 = 0;
         if (i <= 0) {
             i = ToolkitHelpers.getRandomInt(this.mMinAmount, this.mMaxAmount);
             if (this.mMaxPercentage > 0) {
@@ -116,8 +117,11 @@ public class SpawningDefinition {
                 }
             }
         }
-        if (i != 0) {
+        if (i > 0) {
             IsometricScene scene = GameEngine.getInstance().getScene();
+            if (scene == null) {
+                return;
+            }
             switch (this.mSubType) {
                 case 113:
                 case 1988:
@@ -127,30 +131,38 @@ public class SpawningDefinition {
                 case 1993:
                 case 1995:
                     DestructibleItem destructible = ItemManager.getDestructible(this.mSpawnID);
-                    while (i2 < i) {
-                        IsometricTile isometricTileCalculateTile = locationDefinition.calculateTile(destructible);
-                        if (isometricTileCalculateTile != null) {
-                            LootObject lootObjectCreateLoot = scene.createLoot(destructible, isometricTileCalculateTile.getX(), isometricTileCalculateTile.getY());
-                            lootObjectCreateLoot.setRewardItem(ItemManager.calculateItem(this.mRewardItemsType, this.mRewardItems));
-                            if (this.mHealth != 0) {
-                                lootObjectCreateLoot.setHealth(this.mHealth);
+                    if (destructible != null) {
+                        while (i2 < i) {
+                            IsometricTile isometricTileCalculateTile = locationDefinition.calculateTile(destructible);
+                            if (isometricTileCalculateTile != null) {
+                                LootObject lootObjectCreateLoot = scene.createLoot(destructible, isometricTileCalculateTile.getX(), isometricTileCalculateTile.getY());
+                                if (lootObjectCreateLoot != null) {
+                                    lootObjectCreateLoot.setRewardItem(ItemManager.calculateItem(this.mRewardItemsType, this.mRewardItems));
+                                    if (this.mHealth != 0) {
+                                        lootObjectCreateLoot.setHealth(this.mHealth);
+                                    }
+                                    lootObjectCreateLoot.setSpawnID(this.mSpawnID);
+                                }
                             }
-                            lootObjectCreateLoot.setSpawnID(this.mSpawnID);
+                            i2++;
                         }
-                        i2++;
                     }
                     break;
                 case 2776:
                     ZombieItem zombie = ItemManager.getZombie(this.mSpawnID);
-                    while (i2 < i) {
-                        IsometricTile isometricTileCalculateTile2 = locationDefinition.calculateTile(zombie);
-                        if (isometricTileCalculateTile2 != null) {
-                            ZombieCharacter zombieCharacterCreateZombie = scene.createZombie(zombie, isometricTileCalculateTile2.getX(), isometricTileCalculateTile2.getY());
-                            zombieCharacterCreateZombie.setRewardItem(ItemManager.calculateItem(this.mRewardItemsType, this.mRewardItems));
-                            zombieCharacterCreateZombie.setSpawnID(this.mSpawnID);
-                            zombieCharacterCreateZombie.respawn();
+                    if (zombie != null) {
+                        while (i2 < i) {
+                            IsometricTile isometricTileCalculateTile2 = locationDefinition.calculateTile(zombie);
+                            if (isometricTileCalculateTile2 != null) {
+                                ZombieCharacter zombieCharacterCreateZombie = scene.createZombie(zombie, isometricTileCalculateTile2.getX(), isometricTileCalculateTile2.getY());
+                                if (zombieCharacterCreateZombie != null) {
+                                    zombieCharacterCreateZombie.setRewardItem(ItemManager.calculateItem(this.mRewardItemsType, this.mRewardItems));
+                                    zombieCharacterCreateZombie.setSpawnID(this.mSpawnID);
+                                    zombieCharacterCreateZombie.respawn();
+                                }
+                            }
+                            i2++;
                         }
-                        i2++;
                     }
                     break;
             }
@@ -172,6 +184,9 @@ public class SpawningDefinition {
         GameEngine gameEngine = GameEngine.getInstance();
         IsometricScene scene = gameEngine.getScene();
         LocationDefinition location = SpawningManager.getLocation(i2);
+        if (location == null) {
+            return false;
+        }
         int gamefield = location.getGamefield();
         if (gameEngine.isVisitingNeighbor()) {
             NeighborProfile neighbor = gameEngine.getNeighbor();
@@ -181,10 +196,10 @@ public class SpawningDefinition {
         } else if (gamefield != -1) {
             return false;
         }
-        if (this.mSubType == 2776) {
+        if (this.mSubType == 2776 && scene != null) {
             scene.updateAccessibleTiles();
         }
-        int iMin = this.mTimestamp != 0 ? Math.min(Math.max(((int) Math.abs(Timing.getTimestampDelta(this.mTimestamp))) / this.mSpawnInterval, 1), 2) : 1;
+        int iMin = (this.mTimestamp != 0 && this.mSpawnInterval > 0) ? Math.min(Math.max(((int) Math.abs(Timing.getTimestampDelta(this.mTimestamp))) / this.mSpawnInterval, 1), 2) : 1;
         for (int i3 = 0; i3 < iMin; i3++) {
             spawnObjects(i, location);
         }
@@ -242,7 +257,7 @@ public class SpawningDefinition {
             if (this.mTimestamp == 0) {
                 this.mTimestamp = Timing.getTimestamp();
             }
-            if (Timing.getTimestampDelta(this.mTimestamp) >= this.mSpawnInterval) {
+            if (this.mSpawnInterval > 0 && Timing.getTimestampDelta(this.mTimestamp) >= this.mSpawnInterval) {
                 return 2;
             }
         }

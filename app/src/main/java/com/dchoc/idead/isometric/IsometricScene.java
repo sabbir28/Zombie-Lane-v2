@@ -1831,13 +1831,12 @@ public class IsometricScene {
             }
         }
         Vector objects = getObjects(3);
-        for (int i = 0; i < objects.size(); i++) {
-            try {
-                if (((DestructibleItem) objects.elementAt(i)).getSubType() == 1993) {
+        if (objects != null) {
+            for (int i = 0; i < objects.size(); i++) {
+                IsometricObject obj = (IsometricObject) objects.elementAt(i);
+                if (obj != null && obj.getItem() != null && obj.getItem().getSubType() == 1993) {
                     return false;
                 }
-            } catch (Exception e) {
-                return false;
             }
         }
         return true;

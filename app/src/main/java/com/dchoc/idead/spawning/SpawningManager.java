@@ -89,36 +89,30 @@ public class SpawningManager {
     public static int logicUpdate(int i) {
         GameEngine gameEngine = GameEngine.getInstance();
         if (!gameEngine.isVisitingNeighbor() && !gameEngine.isLoadingHome()) {
-            SpawningDefinition spawningDefinition = null;
-            int i2 = 0;
-            while (i2 < smSpawnings.size()) {
-                SpawningDefinition spawningDefinition2 = (SpawningDefinition) smSpawnings.elementAt(i2);
-                if (spawningDefinition2.logicUpdate(i) == 2) {
+            for (int i2 = 0; i2 < smSpawnings.size(); i2++) {
+                SpawningDefinition spawningDefinition = (SpawningDefinition) smSpawnings.elementAt(i2);
+                if (spawningDefinition != null && spawningDefinition.logicUpdate(i) == 2) {
+                    spawningDefinition.execute();
                     IsometricScene scene = gameEngine.getScene();
-                    DCiDead.spawnCounter++;
-                    if (scene.spawnBossWeakZombie() && DCiDead.resetSpawnCounter()) {
-                        scene.createBossWeakZombie();
+                    if (scene != null) {
+                        DCiDead.spawnCounter++;
+                        if (scene.spawnBossWeakZombie() && DCiDead.resetSpawnCounter()) {
+                            scene.createBossWeakZombie();
+                        }
+                        if (scene.spawnPages() && DCiDead.resetSpawnCounter()) {
+                            scene.createPages();
+                        }
+                        if (scene.spawnBossVendorZombie() && DCiDead.resetSpawnCounter()) {
+                            scene.createBossVendorZombie();
+                        }
+                        if (scene.spawnHillBillyZombie() && DCiDead.resetSpawnCounter()) {
+                            scene.createHillBillyZombie();
+                        }
+                        if (scene.spawnMilitaryZombie() && DCiDead.resetSpawnCounter()) {
+                            scene.createMilitaryZombie();
+                        }
                     }
-                    if (scene.spawnPages() && DCiDead.resetSpawnCounter()) {
-                        scene.createPages();
-                    }
-                    if (scene.spawnBossVendorZombie() && DCiDead.resetSpawnCounter()) {
-                        scene.createBossVendorZombie();
-                    }
-                    if (scene.spawnHillBillyZombie() && DCiDead.resetSpawnCounter()) {
-                        scene.createHillBillyZombie();
-                    }
-                    if (scene.spawnMilitaryZombie() && DCiDead.resetSpawnCounter()) {
-                        scene.createMilitaryZombie();
-                    }
-                } else {
-                    spawningDefinition2 = spawningDefinition;
                 }
-                i2++;
-                spawningDefinition = spawningDefinition2;
-            }
-            if (spawningDefinition != null) {
-                spawningDefinition.execute();
             }
         }
         return 0;

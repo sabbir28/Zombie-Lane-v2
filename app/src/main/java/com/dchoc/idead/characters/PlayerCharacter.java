@@ -58,6 +58,7 @@ public class PlayerCharacter extends CharacterObject {
     private Action mCurrentAction;
     private boolean mDizzy;
     private int mDizzyTimer;
+    private long mLastHitTimestamp = 0;
 
     public PlayerCharacter(IsometricScene isometricScene) {
         super(isometricScene, 1);
@@ -419,6 +420,11 @@ public class PlayerCharacter extends CharacterObject {
     }
 
     public void hit() {
+        long now = System.currentTimeMillis();
+        if (now - this.mLastHitTimestamp < 1500) {
+            return;
+        }
+        this.mLastHitTimestamp = now;
         changeState(4);
         if (!DCiDead.HVGA) {
             this.mDizzy = true;
@@ -443,6 +449,7 @@ public class PlayerCharacter extends CharacterObject {
         super.init(f, f2, playerItem, Tuner.getPlayerSpeed(), 1);
         this.mDizzy = false;
         this.mDizzyTimer = 0;
+        this.mLastHitTimestamp = 0L;
         this.mActions.removeAllElements();
         this.mCurrentAction = null;
     }

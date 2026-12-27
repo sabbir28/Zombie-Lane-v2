@@ -424,7 +424,9 @@ public class ZombieCharacter extends CharacterObject {
         }
         if (this.mFollowing) {
             if (iCalculateDistance > 1) {
-                moveTo(player.getX(), player.getY());
+                if (this.mState == 0) {
+                    moveTo(player.getX(), player.getY());
+                }
                 return;
             }
             if (this.mLogicTimer > this.mNextAction) {

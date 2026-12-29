@@ -162,6 +162,26 @@ public class HUD {
         if (!WindowTooltip.isEnableTooltips() || isometricObject == null || isometricObject.getType() == 1 || isometricObject.getType() == 7) {
             return;
         }
+        if (str == null && isometricObject.getType() == 6) {
+            FarmingObject crop = (FarmingObject) isometricObject;
+            if (crop.isGrowing()) {
+                com.dchoc.idead.items.FarmingItem item = (com.dchoc.idead.items.FarmingItem) crop.getItem();
+                if (item != null) {
+                    long growingTime = item.getGrowingTime();
+                    long delta = com.dchoc.idead.Timing.getTimestampDelta(crop.getTimestamp());
+                    long remainingMs = Math.max(0L, growingTime - delta);
+                    int progressPercent = (int) Math.min(100L, (delta * 100L) / Math.max(1L, growingTime));
+                    long remainingSec = remainingMs / 1000L;
+                    long mins = remainingSec / 60L;
+                    long secs = remainingSec % 60L;
+                    str = "Growing: " + progressPercent + "% (" + mins + "m " + secs + "s left)";
+                }
+            } else if (crop.isWithered()) {
+                str = "Crop Withered! Tap to Clear.";
+            } else if (crop.isAdult()) {
+                str = "Ready to Harvest!";
+            }
+        }
         if (i != 3 || isTappedTooltipObject(isometricObject)) {
             if (TutorialFlow.isCompleted() || (!TutorialFlow.isCompleted() && TutorialFlow.getState() == 2 && isometricObject.getType() == 2)) {
                 if (i == 5) {

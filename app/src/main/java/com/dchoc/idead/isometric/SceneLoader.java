@@ -3,6 +3,7 @@ package com.dchoc.idead.isometric;
 import com.dchoc.DCiDead;
 import com.dchoc.amagicbox.Constants;
 import com.dchoc.idead.fixes.Fixes;
+import com.dchoc.idead.missions.MissionManager;
 import com.dchoc.idead.player.PlayerProfile;
 import com.dchoc.idead.servlets.Servlets;
 import com.dchoc.idead.tracking.CRMEvents;
@@ -165,6 +166,12 @@ public class SceneLoader {
             }
         }
         SpriteObject.enableTexturePurging();
+        if (scene != null) {
+            scene.updateAccessibleTiles();
+        }
+        if (i == 0) {
+            MissionManager.resetActiveMissionSpawnVerification();
+        }
         return true;
     }
 

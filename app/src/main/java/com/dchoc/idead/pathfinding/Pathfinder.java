@@ -17,12 +17,14 @@ public class Pathfinder {
     private BinaryHeap mOpen;
     private Vector mPath;
     private short mPathID;
+    private short mAccessiblePathID;
     private IsometricScene mScene;
 
     public Pathfinder(IsometricScene isometricScene) {
         this.mScene = isometricScene;
         smInstance = this;
         this.mPathID = (short) 0;
+        this.mAccessiblePathID = (short) 0;
         this.mPath = new Vector(48);
         this.mOpen = new BinaryHeap((isometricScene.getColumns() * isometricScene.getRows()) / 2);
         this.mAccessible = new Vector(isometricScene.getColumns() * isometricScene.getRows());
@@ -158,18 +160,31 @@ public class Pathfinder {
         return this.mPathID;
     }
 
+    public short getAccessiblePathID() {
+        return this.mAccessiblePathID;
+    }
+
+    private short nextAccessiblePathID() {
+        this.mAccessiblePathID = (short) (this.mAccessiblePathID + 1);
+        if (this.mAccessiblePathID == 0) {
+            this.mAccessiblePathID = 1;
+        }
+        return this.mAccessiblePathID;
+    }
+
     public void updateAccessibleNodes() {
         IsometricTile tile;
-        nextPathID();
+        nextAccessiblePathID();
+        this.mAccessible.removeAllElements();
         for (int i = 0; i < this.mScene.getColumns(); i++) {
             IsometricTile tile2 = this.mScene.getTile(i, 0);
-            tile2.setPathID(this.mPathID, true);
+            tile2.setAccessiblePathID(this.mAccessiblePathID);
             tile2.setAccessible((tile2.hasFence() || tile2.isOccupied()) ? false : true);
             if (tile2.isAccessible()) {
                 this.mAccessible.addElement(tile2);
             }
             IsometricTile tile3 = this.mScene.getTile(i, this.mScene.getRows() - 1);
-            tile3.setPathID(this.mPathID, true);
+            tile3.setAccessiblePathID(this.mAccessiblePathID);
             tile3.setAccessible((tile3.hasFence() || tile3.isOccupied()) ? false : true);
             if (tile3.isAccessible()) {
                 this.mAccessible.addElement(tile3);
@@ -177,13 +192,13 @@ public class Pathfinder {
         }
         for (int i2 = 0; i2 < this.mScene.getRows(); i2++) {
             IsometricTile tile4 = this.mScene.getTile(0, i2);
-            tile4.setPathID(this.mPathID, true);
+            tile4.setAccessiblePathID(this.mAccessiblePathID);
             tile4.setAccessible((tile4.hasFence() || tile4.isOccupied()) ? false : true);
             if (tile4.isAccessible()) {
                 this.mAccessible.addElement(tile4);
             }
             IsometricTile tile5 = this.mScene.getTile(this.mScene.getColumns() - 1, i2);
-            tile5.setPathID(this.mPathID, true);
+            tile5.setAccessiblePathID(this.mAccessiblePathID);
             tile5.setAccessible((tile5.hasFence() || tile5.isOccupied()) ? false : true);
             if (tile5.isAccessible()) {
                 this.mAccessible.addElement(tile5);
@@ -205,8 +220,8 @@ public class Pathfinder {
                 } else {
                     tile = i3 == 3 ? this.mScene.getTile(column + 1, row) : null;
                 }
-                if (tile != null && tile.getPathID() != this.mPathID) {
-                    tile.setPathID(this.mPathID, true);
+                if (tile != null && tile.getAccessiblePathID() != this.mAccessiblePathID) {
+                    tile.setAccessiblePathID(this.mAccessiblePathID);
                     boolean z = (tile.hasFence() || tile.isOccupied()) ? false : true;
                     tile.setAccessible(z);
                     if (z) {

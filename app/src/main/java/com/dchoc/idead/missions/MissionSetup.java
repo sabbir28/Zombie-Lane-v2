@@ -33,12 +33,20 @@ public class MissionSetup {
         return this.mID;
     }
 
+    public int getLocationID() {
+        return this.mLocationID;
+    }
+
     public int getMissionID() {
         return this.mMissionID;
     }
 
     public int getSpawningID() {
         return this.mSpawningID;
+    }
+
+    public int getType() {
+        return this.mType;
     }
 
     protected void loadData(DChocByteArray dChocByteArray) throws EOFException {

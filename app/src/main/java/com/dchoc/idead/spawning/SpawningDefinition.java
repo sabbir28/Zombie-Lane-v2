@@ -8,12 +8,14 @@ import com.dchoc.idead.isometric.IsometricTile;
 import com.dchoc.idead.items.DestructibleItem;
 import com.dchoc.idead.items.ItemManager;
 import com.dchoc.idead.items.ZombieItem;
+import com.dchoc.idead.missions.Mission;
 import com.dchoc.idead.missions.MissionManager;
 import com.dchoc.idead.objects.LootObject;
 import com.dchoc.idead.player.NeighborProfile;
 import com.dchoc.idead.player.PlayerProfile;
 import com.dchoc.idead.tuner.LevelDefinition;
 import com.dchoc.idead.tuner.Tuner;
+import com.dchoc.idead.tutorial.TutorialFlow;
 import com.dchoc.toolkit.DChocByteArray;
 import com.dchoc.toolkit.ToolkitHelpers;
 import java.io.EOFException;
@@ -64,7 +66,8 @@ public class SpawningDefinition {
             case 1993:
                 int i = 0;
                 for (int i2 = 0; i2 < objects[3].size(); i2++) {
-                    if (((LootObject) objects[3].elementAt(i2)).getSpawnID() == this.mSpawnID) {
+                    LootObject loot = (LootObject) objects[3].elementAt(i2);
+                    if (loot != null && loot.isAlive() && loot.getSpawnID() == this.mSpawnID) {
                         i++;
                     }
                 }
@@ -72,7 +75,8 @@ public class SpawningDefinition {
             case 2776:
                 int i3 = 0;
                 for (int i4 = 0; i4 < objects[2].size(); i4++) {
-                    if (((ZombieCharacter) objects[2].elementAt(i4)).getSpawnID() == this.mSpawnID) {
+                    ZombieCharacter zc = (ZombieCharacter) objects[2].elementAt(i4);
+                    if (zc != null && zc.isAlive() && zc.getSpawnID() == this.mSpawnID) {
                         i3++;
                     }
                 }
@@ -84,6 +88,9 @@ public class SpawningDefinition {
 
     private int getMaxAmount() {
         LevelDefinition level = Tuner.getLevel(PlayerProfile.getLevel());
+        if (level == null) {
+            return this.mSubType == 2776 ? 10 : 0;
+        }
         switch (this.mSubType) {
             case 113:
                 return level.getMaxTrash();
@@ -96,32 +103,58 @@ public class SpawningDefinition {
             case 1993:
                 return level.getMaxPaper();
             case 2776:
-                return level.getMaxZombie();
+                return Math.max((int) level.getMaxZombie(), 6);
             default:
                 return 0;
         }
+    }
+
+    private static int countAliveNonBossZombies(IsometricScene scene) {
+        if (scene == null) {
+            return 0;
+        }
+        Vector zombies = scene.getObjects(2);
+        if (zombies == null) {
+            return 0;
+        }
+        int count = 0;
+        for (int idx = 0; idx < zombies.size(); idx++) {
+            ZombieCharacter zc = (ZombieCharacter) zombies.elementAt(idx);
+            if (zc != null && zc.isAlive() && !zc.isZombieBoss()) {
+                count++;
+            }
+        }
+        return count;
     }
 
     private void spawnObjects(int i, LocationDefinition locationDefinition) {
         if (locationDefinition == null) {
             return;
         }
+        IsometricScene scene = GameEngine.getInstance().getScene();
+        if (scene == null) {
+            return;
+        }
         int i2 = 0;
-        if (i <= 0) {
+        boolean automaticWave = (i <= 0);
+        if (automaticWave) {
             i = ToolkitHelpers.getRandomInt(this.mMinAmount, this.mMaxAmount);
             if (this.mMaxPercentage > 0) {
                 int iCalculateCurrentAmount = calculateCurrentAmount();
-                int maxAmount = (getMaxAmount() * this.mMaxPercentage) / 100;
-                if (iCalculateCurrentAmount + i >= maxAmount) {
+                int totalMax = getMaxAmount();
+                int maxAmount = totalMax > 0 ? Math.max(1, ((totalMax * this.mMaxPercentage) + 99) / 100) : 0;
+                if (iCalculateCurrentAmount + i > maxAmount) {
                     i = maxAmount - iCalculateCurrentAmount;
+                }
+                if (this.mSubType == 2776 && i > 0) {
+                    int remainingSceneCap = totalMax - countAliveNonBossZombies(scene);
+                    if (i > remainingSceneCap) {
+                        i = remainingSceneCap;
+                    }
                 }
             }
         }
         if (i > 0) {
-            IsometricScene scene = GameEngine.getInstance().getScene();
-            if (scene == null) {
-                return;
-            }
             switch (this.mSubType) {
                 case 113:
                 case 1988:
@@ -150,6 +183,10 @@ public class SpawningDefinition {
                     break;
                 case 2776:
                     ZombieItem zombie = ItemManager.getZombie(this.mSpawnID);
+                    if (zombie == null && this.mSpawnID == 2982) {
+                        // CSVID_ZOMBIEELF (2982) was removed post-holiday from ZombieItems; fall back to regular PineMart zombie (804).
+                        zombie = ItemManager.getZombie(804);
+                    }
                     if (zombie != null) {
                         while (i2 < i) {
                             IsometricTile isometricTileCalculateTile2 = locationDefinition.calculateTile(zombie);
@@ -214,6 +251,14 @@ public class SpawningDefinition {
         return this.mLocationID;
     }
 
+    public int getSpawnID() {
+        return this.mSpawnID;
+    }
+
+    public int getSubType() {
+        return this.mSubType;
+    }
+
     public long getTimestamp() {
         return this.mTimestamp;
     }
@@ -222,10 +267,19 @@ public class SpawningDefinition {
         if (this.mManualExecution) {
             return false;
         }
+        if (!TutorialFlow.isCompleted()) {
+            return false;
+        }
+        if (this.mRequiredMissionID != -1) {
+            Mission requiredMission = MissionManager.getMission(this.mRequiredMissionID);
+            if (requiredMission != null && !requiredMission.isCompleted()) {
+                return false;
+            }
+        }
         if (this.mRequiredActiveMissionID != -1 && !MissionManager.isActive(this.mRequiredActiveMissionID)) {
             return false;
         }
-        int level = PlayerProfile.getLevel();
+        int level = Math.max(1, PlayerProfile.getLevel());
         if (this.mMinLevel < 0 || this.mMinLevel <= level) {
             return this.mMaxLevel < 0 || this.mMaxLevel >= level;
         }

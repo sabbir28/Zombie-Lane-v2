@@ -236,15 +236,31 @@ public class IsometricScene {
     }
 
     private IsometricTile getRandomTile() {
-        for (int i = 0; i < this.mColumns; i++) {
-            for (int i2 = 0; i2 < this.mRows; i2++) {
-                IsometricTile tile = getTile(i, i);
-                if (!tile.isOccupied()) {
+        int maxTries = this.mColumns * this.mRows;
+        for (int attempt = 0; attempt < maxTries; attempt++) {
+            int col = ToolkitHelpers.getRandomInt(0, this.mColumns - 1);
+            int row = ToolkitHelpers.getRandomInt(0, this.mRows - 1);
+            IsometricTile tile = getTile(col, row);
+            if (tile != null && !tile.isOccupied() && !tile.hasFence()) {
+                return tile;
+            }
+        }
+        for (int col = 0; col < this.mColumns; col++) {
+            for (int row = 0; row < this.mRows; row++) {
+                IsometricTile tile = getTile(col, row);
+                if (tile != null && !tile.isOccupied()) {
                     return tile;
                 }
             }
         }
         return null;
+    }
+
+    private void ensureZombieItemsLoaded() {
+        if (mRecreateZombies || zombieItemBossWeak == null) {
+            recreateZombieItems();
+            mRecreateZombies = false;
+        }
     }
 
     public static int getZombieIndex() {
@@ -546,7 +562,7 @@ public class IsometricScene {
     }
 
     public void createBossVendorZombie() {
-        ZombieCharacter zombieCharacter = (ZombieCharacter) createObject(2);
+        ensureZombieItemsLoaded();
         if (zombieItemBossVendor == null) {
             return;
         }
@@ -555,6 +571,7 @@ public class IsometricScene {
             randomTile = getRandomTile();
         }
         if (randomTile != null) {
+            ZombieCharacter zombieCharacter = (ZombieCharacter) createObject(2);
             zombieCharacter.init(randomTile.getX(), randomTile.getY(), zombieItemBossVendor);
             addObject(zombieCharacter);
             zombieCharacter.respawn();
@@ -562,7 +579,7 @@ public class IsometricScene {
     }
 
     public void createBossWeakZombie() {
-        ZombieCharacter zombieCharacter = (ZombieCharacter) createObject(2);
+        ensureZombieItemsLoaded();
         if (zombieItemBossWeak == null) {
             return;
         }
@@ -571,6 +588,7 @@ public class IsometricScene {
             randomTile = getRandomTile();
         }
         if (randomTile != null) {
+            ZombieCharacter zombieCharacter = (ZombieCharacter) createObject(2);
             zombieCharacter.init(randomTile.getX(), randomTile.getY(), zombieItemBossWeak);
             addObject(zombieCharacter);
             zombieCharacter.respawn();
@@ -675,7 +693,7 @@ public class IsometricScene {
     }
 
     public void createHillBillyZombie() {
-        ZombieCharacter zombieCharacter = (ZombieCharacter) createObject(2);
+        ensureZombieItemsLoaded();
         if (zombieItemBossHillBilly == null) {
             return;
         }
@@ -684,6 +702,7 @@ public class IsometricScene {
             randomTile = getRandomTile();
         }
         if (randomTile != null) {
+            ZombieCharacter zombieCharacter = (ZombieCharacter) createObject(2);
             zombieCharacter.init(randomTile.getX(), randomTile.getY(), zombieItemBossHillBilly);
             addObject(zombieCharacter);
             zombieCharacter.respawn();
@@ -712,7 +731,7 @@ public class IsometricScene {
     }
 
     public void createMilitaryZombie() {
-        ZombieCharacter zombieCharacter = (ZombieCharacter) createObject(2);
+        ensureZombieItemsLoaded();
         if (zombieItemMilitary == null) {
             return;
         }
@@ -721,10 +740,11 @@ public class IsometricScene {
             randomTile = getRandomTile();
         }
         if (randomTile != null) {
+            ZombieCharacter zombieCharacter = (ZombieCharacter) createObject(2);
             zombieCharacter.init(randomTile.getX(), randomTile.getY(), zombieItemMilitary);
             int randomInt = ToolkitHelpers.getRandomInt(0, 2);
             Mission mission = MissionManager.getMission(CsvIDs.CSVID_SCIENTIST1);
-            if (mission.getState() == 2 && mission.getState() != 3) {
+            if (mission != null && mission.getState() == 2 && mission.getState() != 3) {
                 switch (randomInt) {
                     case 0:
                         zombieCharacter.setRewardItem(itemBlueCard);
@@ -799,8 +819,10 @@ public class IsometricScene {
     }
 
     public void createPages() {
-        getObjects(3);
-        LootObject lootObject = (LootObject) createObject(3);
+        ensureZombieItemsLoaded();
+        if (itemPaper == null) {
+            return;
+        }
         IsometricTile randomTile = IsometricUtils.getRandomTile(itemPaper);
         if (randomTile == null) {
             randomTile = getRandomTile();
@@ -808,6 +830,7 @@ public class IsometricScene {
         if (randomTile == null) {
             return;
         }
+        LootObject lootObject = (LootObject) createObject(3);
         lootObject.init(randomTile.getX(), randomTile.getY(), itemPaper);
         addObject(lootObject);
     }
@@ -1762,13 +1785,14 @@ public class IsometricScene {
     public boolean spawnBossVendorZombie() {
         if (TutorialFlow.isCompleted()) {
             Mission mission = MissionManager.getMission(3010);
-            if (!mission.isCompleted() && mission.getState() != 2) {
+            if (mission == null || (!mission.isCompleted() && mission.getState() != 2)) {
                 return false;
             }
         }
         Vector objects = getObjects(2);
         for (int i = 0; i < objects.size(); i++) {
-            if (((ZombieItem) ((ZombieCharacter) objects.elementAt(i)).getItem()).getID() == 3011) {
+            ZombieCharacter zc = (ZombieCharacter) objects.elementAt(i);
+            if (zc != null && zc.isAlive() && ((ZombieItem) zc.getItem()).getID() == 3011) {
                 return false;
             }
         }
@@ -1778,13 +1802,14 @@ public class IsometricScene {
     public boolean spawnBossWeakZombie() {
         if (TutorialFlow.isCompleted()) {
             Mission mission = MissionManager.getMission(2310);
-            if (!mission.isCompleted() && mission.getState() != 2) {
+            if (mission == null || (!mission.isCompleted() && mission.getState() != 2)) {
                 return false;
             }
         }
         Vector objects = getObjects(2);
         for (int i = 0; i < objects.size(); i++) {
-            if (((ZombieItem) ((ZombieCharacter) objects.elementAt(i)).getItem()).getID() == 56) {
+            ZombieCharacter zc = (ZombieCharacter) objects.elementAt(i);
+            if (zc != null && zc.isAlive() && ((ZombieItem) zc.getItem()).getID() == 56) {
                 return false;
             }
         }
@@ -1794,13 +1819,14 @@ public class IsometricScene {
     public boolean spawnHillBillyZombie() {
         if (TutorialFlow.isCompleted()) {
             Mission mission = MissionManager.getMission(3114);
-            if (!mission.isCompleted() && mission.getState() != 2) {
+            if (mission == null || (!mission.isCompleted() && mission.getState() != 2)) {
                 return false;
             }
         }
         Vector objects = getObjects(2);
         for (int i = 0; i < objects.size(); i++) {
-            if (((ZombieItem) ((ZombieCharacter) objects.elementAt(i)).getItem()).getID() == 3107) {
+            ZombieCharacter zc = (ZombieCharacter) objects.elementAt(i);
+            if (zc != null && zc.isAlive() && ((ZombieItem) zc.getItem()).getID() == 3107) {
                 return false;
             }
         }
@@ -1810,13 +1836,14 @@ public class IsometricScene {
     public boolean spawnMilitaryZombie() {
         if (TutorialFlow.isCompleted()) {
             Mission mission = MissionManager.getMission(CsvIDs.CSVID_SCIENTIST1);
-            if (!mission.isCompleted() && mission.getState() != 2) {
+            if (mission == null || (!mission.isCompleted() && mission.getState() != 2)) {
                 return false;
             }
         }
         Vector objects = getObjects(2);
         for (int i = 0; i < objects.size(); i++) {
-            if (((ZombieItem) ((ZombieCharacter) objects.elementAt(i)).getItem()).getID() == 3222) {
+            ZombieCharacter zc = (ZombieCharacter) objects.elementAt(i);
+            if (zc != null && zc.isAlive() && ((ZombieItem) zc.getItem()).getID() == 3222) {
                 return false;
             }
         }

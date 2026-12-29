@@ -12,6 +12,7 @@ public class PathNode implements BinaryHeapObject {
     private PathNode mParent;
     protected byte mRow;
     private short mPathID = 0;
+    private short mAccessiblePathID = 0;
     private int mHeap = -1;
     protected boolean mOccupied = false;
     private boolean mAccessible = false;
@@ -60,7 +61,18 @@ public class PathNode implements BinaryHeapObject {
     }
 
     public boolean isAccessible() {
-        return this.mPathID == Pathfinder.getInstance().getPathID() && this.mAccessible;
+        return this.mAccessiblePathID == Pathfinder.getInstance().getAccessiblePathID() && this.mAccessible;
+    }
+
+    public short getAccessiblePathID() {
+        return this.mAccessiblePathID;
+    }
+
+    public void setAccessiblePathID(short s) {
+        if (this.mAccessiblePathID != s) {
+            this.mAccessiblePathID = s;
+            this.mAccessible = false;
+        }
     }
 
     public boolean isClosed() {

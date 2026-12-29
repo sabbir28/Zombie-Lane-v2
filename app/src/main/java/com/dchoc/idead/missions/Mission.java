@@ -206,29 +206,23 @@ public class Mission {
                 MissionManager.updateCounter(2704, 80, 1);
                 resetObjectives();
                 Vector missionSetups = MissionManager.getMissionSetups();
-                while (true) {
-                    int i3 = i2;
-                    if (i3 >= missionSetups.size()) {
-                        if (this.mMissionEvent != null) {
-                            this.mMissionEvent.trackStarted();
-                        }
-                        LinkedHashMap linkedHashMap = new LinkedHashMap();
-                        linkedHashMap.clear();
-                        linkedHashMap.put(CsvIDs.CSV_ID_NAMES[this.mID], "Level " + PlayerProfile.getLevel());
-                        FlurryAgent.logEvent("Mission Started", linkedHashMap);
-                        LinkedHashMap linkedHashMap2 = new LinkedHashMap();
-                        linkedHashMap2.put(Constants.EventParameter.USER_ACTION, Constants.UserAction.STARTED.getId());
-                        linkedHashMap2.put(Constants.EventParameter.PARAM_1, "Level:" + PlayerProfile.getLevel());
-                        DCiDead.aMBInstance.trackEvent(CRMEvents.GAME, "Mission Started", linkedHashMap2);
-                    } else {
-                        MissionSetup missionSetup = (MissionSetup) missionSetups.elementAt(i3);
-                        if (missionSetup.getMissionID() == this.mID && !missionSetup.execute()) {
-                            MissionManager.addDelayedMissionSetup(missionSetup);
-                        }
-                        i2 = i3 + 1;
+                for (int i3 = 0; i3 < missionSetups.size(); i3++) {
+                    MissionSetup missionSetup = (MissionSetup) missionSetups.elementAt(i3);
+                    if (missionSetup.getMissionID() == this.mID && !missionSetup.execute()) {
+                        MissionManager.addDelayedMissionSetup(missionSetup);
                     }
-                    break;
                 }
+                if (this.mMissionEvent != null) {
+                    this.mMissionEvent.trackStarted();
+                }
+                LinkedHashMap linkedHashMap = new LinkedHashMap();
+                linkedHashMap.clear();
+                linkedHashMap.put(CsvIDs.CSV_ID_NAMES[this.mID], "Level " + PlayerProfile.getLevel());
+                FlurryAgent.logEvent("Mission Started", linkedHashMap);
+                LinkedHashMap linkedHashMap2 = new LinkedHashMap();
+                linkedHashMap2.put(Constants.EventParameter.USER_ACTION, Constants.UserAction.STARTED.getId());
+                linkedHashMap2.put(Constants.EventParameter.PARAM_1, "Level:" + PlayerProfile.getLevel());
+                DCiDead.aMBInstance.trackEvent(CRMEvents.GAME, "Mission Started", linkedHashMap2);
                 break;
             case 3:
                 consumeObjectives();

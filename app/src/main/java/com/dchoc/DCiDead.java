@@ -1909,7 +1909,7 @@ public class DCiDead extends DChocMIDlet implements ApplicationControl {
     private static void showModernProfileSetupDialog(final Context context) {
         try {
             AlertDialog.Builder builder = new AlertDialog.Builder(context);
-            builder.setTitle("🧟 Survivor Profile Setup");
+            builder.setTitle("Survivor Profile Setup");
             builder.setMessage("Welcome to Zombie Lane! Please set up your survivor profile:");
 
             LinearLayout layout = new LinearLayout(context);

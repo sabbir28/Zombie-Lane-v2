@@ -67,29 +67,13 @@ public final class WindowOutOfCashCoins extends Window {
     public void callback(int i) {
         if (i == 18001) {
             WindowManager.closeWindow();
-            WindowManager.openWindow(22);
-            WindowMarket windowMarket = (WindowMarket) WindowManager.getWindow(22);
-            LinkedHashMap linkedHashMap = new LinkedHashMap();
-            LinkedHashMap linkedHashMap2 = new LinkedHashMap();
-            linkedHashMap.clear();
-            linkedHashMap2.clear();
-            if (mMode == 0) {
-                windowMarket.setMode(6);
-                linkedHashMap.put(CRMEvents.LEVEL, "" + PlayerProfile.getLevel());
-                FlurryAgent.logEvent("Out Of Cash Buy Clicked", linkedHashMap);
-                linkedHashMap2.put(Constants.EventParameter.USER_ACTION, Constants.UserAction.CLICKED.getId());
-                linkedHashMap2.put(Constants.EventParameter.PARAM_1, "Level:" + PlayerProfile.getLevel());
-                DCiDead.aMBInstance.trackEvent(CRMEvents.GAME, "Out Of Cash Buy Clicked", linkedHashMap2);
-                return;
-            }
-            if (mMode == 1) {
-                windowMarket.setMode(5);
-                linkedHashMap.put(CRMEvents.LEVEL, "" + PlayerProfile.getLevel());
-                FlurryAgent.logEvent("Out Of Coins Buy Clicked", linkedHashMap);
-                linkedHashMap2.put(Constants.EventParameter.USER_ACTION, Constants.UserAction.CLICKED.getId());
-                linkedHashMap2.put(Constants.EventParameter.PARAM_1, "Level:" + PlayerProfile.getLevel());
-                DCiDead.aMBInstance.trackEvent(CRMEvents.GAME, "Out Of Coins Buy Clicked", linkedHashMap2);
-            }
+            /**
+             * Legacy 2011 Billing SDK deprecation fix for Android 14 (targetSdk 34):
+             * Out-of-cash/coins buy button previously redirected to real-money payment store tabs (mode 5/6).
+             * Because real-money store servers and AIDL billing SDKs are offline/deprecated,
+             * show a clean "Store offline / unavailable" monolog/message instead of triggering a dead billing flow or hanging loading screen.
+             */
+            WindowManager.openNPCMonolog("Store offline / unavailable.", 807, null, com.dchoc.toolkit.Toolkit.getScreenWidth() / 2, com.dchoc.toolkit.Toolkit.getScreenHeight() / 2);
         }
     }
 

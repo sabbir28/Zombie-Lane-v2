@@ -320,18 +320,12 @@ public final class HUDSlot extends HUDObject {
                         }
                         z = z2;
                     } else {
-                        LinkedHashMap linkedHashMap = new LinkedHashMap();
-                        linkedHashMap.clear();
-                        linkedHashMap.put(CRMEvents.LEVEL, "" + PlayerProfile.getLevel());
-                        FlurryAgent.logEvent("Tapjoy Get Free Energy Clicked", linkedHashMap);
-                        LinkedHashMap linkedHashMap2 = new LinkedHashMap();
-                        linkedHashMap2.put(Constants.EventParameter.PRODUCT, "Tapjoy Get Free Energy Clicked");
-                        linkedHashMap2.put(Constants.EventParameter.GAME_CURRENCY_DELTA, AppEventsConstants.EVENT_PARAM_VALUE_NO);
-                        linkedHashMap2.put(Constants.EventParameter.GAME_CURRENCY_BALANCE, "" + PlayerProfile.getEnergy());
-                        linkedHashMap2.put(Constants.EventParameter.USER_ACTION, Constants.UserAction.CLICKED.getId());
-                        linkedHashMap2.put(Constants.EventParameter.PARAM_1, "Level:" + PlayerProfile.getLevel());
-                        DCiDead.aMBInstance.trackEvent(Constants.EventGroup.ECONOMY.getId(), "Earn Energy", linkedHashMap2);
-                        TapjoyWrapper.getInstance().showMarketPlace();
+                        /**
+                         * Legacy 2011 Tapjoy SDK deprecation fix for Android 14 (targetSdk 34):
+                         * The legacy 2011 Tapjoy offer wall SDK is unmaintained, deprecated, and crashes on Android 14.
+                         * Display a clean "Store offline / unavailable" monolog notification instead of calling Tapjoy.
+                         */
+                        WindowManager.openNPCMonolog("Store offline / unavailable.", 807, null, Toolkit.getScreenWidth() / 2, Toolkit.getScreenHeight() / 2);
                     }
                     break;
                 case 147:
@@ -388,36 +382,12 @@ public final class HUDSlot extends HUDObject {
                     }
                     break;
                 case 3003:
-                    if (!Statics.USE_ONLY_GOOGLE_IN_APP_PURCHASE) {
-                        switch (this.mItem.getPrice()) {
-                            case 100:
-                                googleButtonPressed = true;
-                                paypalButtonPressed = false;
-                                fortumoButtonPressed = false;
-                                callGooglePaypal();
-                                break;
-                            case 200:
-                                googleButtonPressed = false;
-                                paypalButtonPressed = false;
-                                fortumoButtonPressed = true;
-                                if (WindowMarket.mMarketMode == 6) {
-                                    cashfortumo = true;
-                                    coinfortumo = false;
-                                } else if (WindowMarket.mMarketMode == 5) {
-                                    cashfortumo = false;
-                                    coinfortumo = true;
-                                }
-                                WindowManager.closeWindow();
-                                callFortumo(cashfortumo, coinfortumo);
-                                break;
-                            case 300:
-                                googleButtonPressed = false;
-                                paypalButtonPressed = true;
-                                fortumoButtonPressed = false;
-                                callGooglePaypal();
-                                break;
-                        }
-                    }
+                    /**
+                     * Legacy Payment Method deprecation fix for Android 14 (targetSdk 34):
+                     * Fortumo SMS payments (price 200), PayPal MEP (price 300), and old Google Billing AIDL (price 100) are dead.
+                     * Intercept real-money payment clicks and display a clean "Store offline / unavailable" message instead of crashing or binding dead services.
+                     */
+                    WindowManager.openNPCMonolog("Store offline / unavailable.", 807, null, Toolkit.getScreenWidth() / 2, Toolkit.getScreenHeight() / 2);
                     break;
             }
         } else if (this.mInAppProduct == null) {
@@ -460,15 +430,13 @@ public final class HUDSlot extends HUDObject {
                         break;
                 }
             }
-        } else if (Toolkit.isNetworkAvailable()) {
-            WindowMarket windowMarket = (WindowMarket) WindowManager.getWindow(22);
-            if (this.mInAppProduct.getDchocId() == 8) {
-                windowMarket.showFlurryVideoAds();
-            } else {
-                windowMarket.startPurchase(this.mInAppProduct, this.mInAppEvent);
-            }
         } else {
-            DCiDead.getNetworkHandler().sendMessage(Message.obtain());
+            /**
+             * Legacy In-App Product purchase deprecation fix for Android 14 (targetSdk 34):
+             * Real-money product purchases cannot be processed via deprecated 2011 billing APIs.
+             * Display a clean "Store offline / unavailable" notification instead of hanging or starting dead billing flows.
+             */
+            WindowManager.openNPCMonolog("Store offline / unavailable.", 807, null, Toolkit.getScreenWidth() / 2, Toolkit.getScreenHeight() / 2);
         }
         if (z) {
         }

@@ -446,14 +446,19 @@ public class WindowMarket extends Window implements IPaymentListener {
         }
     }
 
+    /**
+     * Legacy 2011 In-App Billing / Payment SDK deprecation fix for Android 14 (targetSdk 34):
+     * The legacy 2011 billing backend servers and AIDL MarketBillingService are no longer active.
+     * Requesting available products via dead AIDL/HTTP services causes infinite loading spinners (ActivityWrapper.show)
+     * and ServiceConnection leaks.
+     * 
+     * We safely mark product fetching as completed, hide any active loading overlay, and update the store UI
+     * so that store tabs remain interactive without hanging the app.
+     */
     public void requestCashAndCoinds() {
-        if ((mMarketArea[5].getItems().size() == 0 || mMarketArea[6].getItems().size() == 0) && !mFetchingProducts) {
-            IPaymentManager usedPaymentManager = Toolkit.getUsedPaymentManager();
-            usedPaymentManager.setPaymentListener(this);
-            usedPaymentManager.requestAvailableProducts();
-            mFetchingProducts = true;
-            usedPaymentManager.logicUpdate(0);
-        }
+        mFetchingProducts = false;
+        ActivityWrapper.hide();
+        updateConnectToAppstoreLabel();
     }
 
     public void savePreviousMode() {
@@ -470,11 +475,13 @@ public class WindowMarket extends Window implements IPaymentListener {
         mMarketArea[mMarketMode].resetPosition();
         mMarketArea[mMarketMode].setVisible(true);
         updateConnectToAppstoreLabel();
-        if ((mMarketMode == 5 || mMarketMode == 6) && mFetchingProducts) {
-            ActivityWrapper.show(Toolkit.getScreenWidth() >> 1, Toolkit.getScreenHeight() >> 1);
-        } else {
-            ActivityWrapper.hide();
-        }
+        /**
+         * Deprecation fix for Android 14 (targetSdk 34):
+         * Force mFetchingProducts to false and hide ActivityWrapper overlay when switching modes,
+         * ensuring the Store UI never gets stuck with a loading spinner overlay.
+         */
+        mFetchingProducts = false;
+        ActivityWrapper.hide();
         if (!Statics.USE_ONLY_GOOGLE_IN_APP_PURCHASE && (mMarketMode == 5 || mMarketMode == 6)) {
             addPaymentItems();
         }
@@ -492,21 +499,21 @@ public class WindowMarket extends Window implements IPaymentListener {
         FlurryAgent.getAd(MIDlet.getMIDletInstance(), "Zombie_Lane_Android_Video_Ad_Space", relativeLayout, FlurryAdSize.FULLSCREEN, 5000L);
     }
 
+    /**
+     * Legacy 2011 Billing SDK deprecation fix for Android 14 (targetSdk 34):
+     * Attempting to start real-money purchases using deprecated Billing v2/v3 AIDL, PayPal MEP, or Fortumo SMS
+     * causes app crashes, ServiceConnection leaks, or stuck loading spinners (mPaymentInProgress = true).
+     *
+     * To prevent crashes and UI hangs WITHOUT unlocking paid items for free:
+     * 1. Safely close any active modal window.
+     * 2. Keep mPaymentInProgress = false and hide any loading spinners.
+     * 3. Display a clean in-game "Store offline / unavailable" notification via NPC Monolog / Toast.
+     * 4. DO NOT grant cash/coins or unlock items without a verified purchase.
+     */
     public void startPurchase(Product product, BuyCurrencyEvent buyCurrencyEvent) {
         WindowManager.closeWindow();
-        PurchaseRequest purchaseRequest = new PurchaseRequest(product, 1);
-        Toolkit.getUsedPaymentManager().purchaseProduct(purchaseRequest);
-        mInAppEvent = buyCurrencyEvent;
-        mInAppEvent.trackStarted();
-        mPaymentInProgress = true;
-        Toolkit.stopMusic();
-        Toolkit.stopSoundEffect();
-        Handler paymentHandler = DCiDead.getPaymentHandler();
-        Message messageObtainMessage = paymentHandler.obtainMessage();
-        Bundle bundle = new Bundle();
-        bundle.putInt("ProductToBuyId", purchaseRequest.getProduct().getDchocId());
-        messageObtainMessage.setData(bundle);
-        paymentHandler.sendMessage(messageObtainMessage);
-        ActivityWrapper.show(Toolkit.getScreenWidth() >> 1, (Toolkit.getScreenHeight() * 2) / 3);
+        mPaymentInProgress = false;
+        ActivityWrapper.hide();
+        WindowManager.openNPCMonolog("Store offline / unavailable.", 807, null, Toolkit.getScreenWidth() / 2, Toolkit.getScreenHeight() / 2);
     }
 }

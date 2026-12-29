@@ -160,8 +160,24 @@ public class TapjoyWrapper implements TapjoyDisplayAdNotifier, TapjoyEarnedPoint
         DCiDead.aMBInstance.trackEvent(com.dchoc.amagicbox.Constants.EventGroup.ECONOMY.getId(), "Earn Energy", linkedHashMap2);
     }
 
+    /**
+     * Legacy 2011 Tapjoy SDK deprecation fix for Android 14 (targetSdk 34):
+     * The 2011 Tapjoy offer wall SDK is deprecated and unmaintained.
+     * Intercept showMarketPlace() to prevent NPEs, SecurityExceptions, or UI hangs,
+     * and display a clean "Store offline / unavailable" NPC monolog notification.
+     */
     public void showMarketPlace() {
-        TapjoyConnect.getTapjoyConnectInstance().showOffers();
+        try {
+            TapjoyConnect instance = TapjoyConnect.getTapjoyConnectInstance();
+            if (instance != null) {
+                instance.showOffers();
+            } else {
+                WindowManager.openNPCMonolog("Store offline / unavailable.", 807, null, Toolkit.getScreenWidth() / 2, Toolkit.getScreenHeight() / 2);
+            }
+        } catch (Throwable t) {
+            Log.e("iDead", "Tapjoy SDK is deprecated on Android 14", t);
+            WindowManager.openNPCMonolog("Store offline / unavailable.", 807, null, Toolkit.getScreenWidth() / 2, Toolkit.getScreenHeight() / 2);
+        }
     }
 
     public void spendEarnedPoints(int i) {

@@ -13,12 +13,29 @@ public class FortumoPaymentManager extends PaymentActivity {
     public static final int PAYMENT_PENDING = 33;
     public static final int PAYMENT_SUCCESS = 44;
 
+    /**
+     * Legacy 2011 Fortumo SMS Billing deprecation fix for Android 14 (targetSdk 34):
+     * Fortumo SMS payment SDK is no longer supported or functional on modern Android platforms.
+     * Safely catch any initialization exceptions or missing intent parameters and finish gracefully.
+     */
     @Override // android.app.Activity
     protected void onCreate(Bundle bundle) {
         super.onCreate(bundle);
-        String string = getIntent().getExtras().getString("serviceId");
-        String string2 = getIntent().getExtras().getString("inAppSecret");
-        makePayment(new PaymentRequestBuilder().setService(string, string2).setConsumable(true).setDisplayString(getIntent().getExtras().getString("type")).build());
+        try {
+            Bundle extras = getIntent() != null ? getIntent().getExtras() : null;
+            if (extras != null) {
+                String string = extras.getString("serviceId");
+                String string2 = extras.getString("inAppSecret");
+                if (string != null && string2 != null) {
+                    makePayment(new PaymentRequestBuilder().setService(string, string2).setConsumable(true).setDisplayString(extras.getString("type")).build());
+                    return;
+                }
+            }
+        } catch (Throwable t) {
+            // Log or ignore dead Fortumo SDK initialization failures
+        }
+        setResult(PAYMENT_CANCELLED, new Intent());
+        finish();
     }
 
     @Override // com.fortumo.android.PaymentActivity

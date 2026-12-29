@@ -210,15 +210,14 @@ public class BillingService extends Service implements ServiceConnection {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
+    /**
+     * Legacy 2011 Billing v1/v2 AIDL deprecation fix for Android 14 (targetSdk 34):
+     * MarketBillingService AIDL (com.android.vending.billing.MarketBillingService.BIND) is deprecated.
+     * Attempting to bind service causes crashes, ServiceConnection leaks, or SecurityExceptions on Android 14.
+     * Safely return false to prevent binding dead background billing services.
+     */
     public boolean bindToMarketBillingService() {
-        try {
-            if (bindService(new Intent(Consts.MARKET_BILLING_SERVICE_ACTION), this, 1)) {
-                return true;
-            }
-            Log.e(TAG, "Could not bind to service.");
-        } catch (SecurityException e) {
-            Log.e(TAG, "Security exception: " + e);
-        }
+        Log.w(TAG, "MarketBillingService is deprecated on Android 14 (targetSdk 34). Service binding disabled.");
         return false;
     }
 

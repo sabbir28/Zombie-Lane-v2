@@ -40,7 +40,12 @@ public final class HUDConnectToAppstore extends HUDObject {
     @Override // com.dchoc.hud.HUDObject
     public void callback(int i) {
         if (i == 53000) {
-            ((WindowMarket) this.mParent.getParent()).requestCashAndCoinds();
+            /**
+             * Legacy 2011 Billing SDK deprecation fix for Android 14 (targetSdk 34):
+             * Tapping 'Retry' on the store overlay should not trigger dead billing AIDL connections or hang.
+             * Show a clean "Store offline / unavailable" monolog message instead.
+             */
+            WindowManager.openNPCMonolog("Store offline / unavailable.", 807, null, com.dchoc.toolkit.Toolkit.getScreenWidth() / 2, com.dchoc.toolkit.Toolkit.getScreenHeight() / 2);
         }
     }
 

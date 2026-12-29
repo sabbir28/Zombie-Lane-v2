@@ -1448,149 +1448,17 @@ public class DCiDead extends DChocMIDlet implements ApplicationControl {
     public static class PaymentHandler extends Handler {
         @Override // android.os.Handler
         public void handleMessage(Message message) {
+            /**
+             * Legacy 2011 Billing SDK deprecation fix for Android 14 (targetSdk 34):
+             * Deprecated payment SDKs (PayPal MEP, Fortumo SMS, Google In-App Billing v2/v3 AIDL) are non-functional.
+             * Safely abort real-money purchase flows, reset payment state flags, hide loading overlays,
+             * and show a clean in-game "Store offline / unavailable" notification without crashing or hanging the app.
+             */
             AndroidPaymentManager.setCurrentRequestState(0);
             WindowMarket.mPaymentInProgress = false;
-            if (!HUDSlot.googleButtonPressed || !DCiDead.googleSetupSuccessful) {
-                if (HUDSlot.paypalButtonPressed) {
-                    try {
-                        int dchocId = AndroidPaymentManager.purchaseRequest.getProduct().getDchocId();
-                        int productAmount = WindowMarket.getProductAmount(dchocId);
-                        PayPalPayment payPalPayment = new PayPalPayment();
-                        payPalPayment.setSubtotal(AndroidPaymentManager.purchaseRequest.getProduct().getPriceInBigDecimal(AndroidPaymentManager.purchaseRequest.getProduct().getPrice()));
-                        payPalPayment.setCurrencyType(DCiDead.USD);
-                        payPalPayment.setRecipient("paypal-admin@digitalchocolate.com");
-                        payPalPayment.setMerchantName("Digital Chocolate, Inc.");
-                        payPalPayment.setDescription(AndroidPaymentManager.purchaseRequest.getProduct().getDescription() + " (" + AndroidPaymentManager.purchaseRequest.getProduct().getTitle() + ") ");
-                        payPalPayment.setPaymentType(1);
-                        DCiDead.smAndroidPleaseWaitDialog = ProgressDialog.show(MIDlet.getMIDletInstance(), "", "Please wait...", true);
-                        MIDlet.getMIDletInstance().startActivityForResult(PayPal.getInstance().checkout(payPalPayment, MIDlet.getMIDletInstance()), 100000);
-                        String str = "" + (AndroidPaymentManager.purchaseRequest.getProduct().getPrice() / 1000.0f);
-                        if (DCiDead.USE_FLURRY_ANALYTICS) {
-                            if (WindowMarket.isCashProduct(dchocId)) {
-                                LinkedHashMap linkedHashMap = new LinkedHashMap();
-                                linkedHashMap.clear();
-                                linkedHashMap.put(productAmount + " Cash - " + str + " USD", "Level - " + PlayerProfile.getLevel());
-                                FlurryAgent.logEvent("Purchase Cash Started", linkedHashMap);
-                            } else {
-                                LinkedHashMap linkedHashMap2 = new LinkedHashMap();
-                                linkedHashMap2.clear();
-                                linkedHashMap2.put(productAmount + " Coins - " + str + " USD", "Level - " + PlayerProfile.getLevel());
-                                FlurryAgent.logEvent("Purchase Coins Started", linkedHashMap2);
-                            }
-                        }
-                        if (WindowMarket.isCashProduct(dchocId)) {
-                            LinkedHashMap linkedHashMap3 = new LinkedHashMap();
-                            linkedHashMap3.put(com.dchoc.amagicbox.Constants.EventParameter.PRODUCT, CRMEvents.CASH);
-                            linkedHashMap3.put(com.dchoc.amagicbox.Constants.EventParameter.PAID_CURRENCY_DELTA, "" + productAmount);
-                            linkedHashMap3.put(com.dchoc.amagicbox.Constants.EventParameter.PAID_CURRENCY_BALANCE, "" + PlayerProfile.getCash());
-                            linkedHashMap3.put(com.dchoc.amagicbox.Constants.EventParameter.REAL_CURRENCY_DELTA, "" + AMBHelper.getRealCurrecyDelta(Double.parseDouble(str)));
-                            linkedHashMap3.put(com.dchoc.amagicbox.Constants.EventParameter.USER_ACTION, com.dchoc.amagicbox.Constants.UserAction.STARTED.getId());
-                            linkedHashMap3.put(com.dchoc.amagicbox.Constants.EventParameter.PARAM_1, "Level:" + PlayerProfile.getLevel());
-                            DCiDead.aMBInstance.trackEvent(com.dchoc.amagicbox.Constants.EventGroup.ECONOMY.getId(), com.dchoc.amagicbox.Constants.EventType.PURCHASE_PC.getId(), linkedHashMap3);
-                            return;
-                        }
-                        LinkedHashMap linkedHashMap4 = new LinkedHashMap();
-                        linkedHashMap4.put(com.dchoc.amagicbox.Constants.EventParameter.PRODUCT, CRMEvents.COINS);
-                        linkedHashMap4.put(com.dchoc.amagicbox.Constants.EventParameter.PAID_CURRENCY_DELTA, "" + productAmount);
-                        linkedHashMap4.put(com.dchoc.amagicbox.Constants.EventParameter.PAID_CURRENCY_BALANCE, "" + PlayerProfile.getCoins());
-                        linkedHashMap4.put(com.dchoc.amagicbox.Constants.EventParameter.REAL_CURRENCY_DELTA, "" + AMBHelper.getRealCurrecyDelta(Double.parseDouble(str)));
-                        linkedHashMap4.put(com.dchoc.amagicbox.Constants.EventParameter.USER_ACTION, com.dchoc.amagicbox.Constants.UserAction.STARTED.getId());
-                        linkedHashMap4.put(com.dchoc.amagicbox.Constants.EventParameter.PARAM_1, "Level:" + PlayerProfile.getLevel());
-                        DCiDead.aMBInstance.trackEvent(com.dchoc.amagicbox.Constants.EventGroup.ECONOMY.getId(), com.dchoc.amagicbox.Constants.EventType.PURCHASE_PC.getId(), linkedHashMap4);
-                        return;
-                    } catch (Exception e) {
-                        Log.v("JR", ">>>>> PAYPAL ACTIVITY START FAILURE >>>>>>");
-                        return;
-                    }
-                }
-                return;
-            }
-            Log.i("PJ", "USE_GOOGLE_IN_APP_PURCHASE");
-            if (DCiDead.purchaseInfo == null) {
-                DCiDead.purchaseInfo = new PurchaseObject();
-            }
-            DCiDead.mIsItemPurchased = false;
-            int dchocId2 = AndroidPaymentManager.purchaseRequest.getProduct().getDchocId();
-            Log.i("PJ", "selected item :: " + dchocId2);
-            switch (dchocId2) {
-                case 1:
-                    DCiDead.mGoogleHandler.launchPurchaseFlow(MIDlet.getMIDletInstance(), "com.digitalchocolate.adead.coins1000", 10001, DCiDead.mPurchaseFinishedListener, null);
-                    break;
-                case 2:
-                    DCiDead.mGoogleHandler.launchPurchaseFlow(MIDlet.getMIDletInstance(), "com.digitalchocolate.adead.coins5000_sale", 10001, DCiDead.mPurchaseFinishedListener, null);
-                    break;
-                case 3:
-                    DCiDead.mGoogleHandler.launchPurchaseFlow(MIDlet.getMIDletInstance(), "com.digitalchocolate.adead.coins10000_sale", 10001, DCiDead.mPurchaseFinishedListener, null);
-                    break;
-                case 4:
-                    DCiDead.mGoogleHandler.launchPurchaseFlow(MIDlet.getMIDletInstance(), "com.digitalchocolate.adead.coins15000_sale", 10001, DCiDead.mPurchaseFinishedListener, null);
-                    break;
-                case 5:
-                    DCiDead.mGoogleHandler.launchPurchaseFlow(MIDlet.getMIDletInstance(), "com.digitalchocolate.adead.coins30000_sale", 10001, DCiDead.mPurchaseFinishedListener, null);
-                    break;
-                case 6:
-                    DCiDead.mGoogleHandler.launchPurchaseFlow(MIDlet.getMIDletInstance(), "com.digitalchocolate.adead.coins50000_sale", 10001, DCiDead.mPurchaseFinishedListener, null);
-                    break;
-                case 7:
-                    DCiDead.mGoogleHandler.launchPurchaseFlow(MIDlet.getMIDletInstance(), "com.digitalchocolate.adead.coins100000_sale", 10001, DCiDead.mPurchaseFinishedListener, null);
-                    break;
-                case 9:
-                    DCiDead.mGoogleHandler.launchPurchaseFlow(MIDlet.getMIDletInstance(), "com.digitalchocolate.adead.cash10", 10001, DCiDead.mPurchaseFinishedListener, null);
-                    break;
-                case 10:
-                    DCiDead.mGoogleHandler.launchPurchaseFlow(MIDlet.getMIDletInstance(), "com.digitalchocolate.adead.cash50", 10001, DCiDead.mPurchaseFinishedListener, null);
-                    break;
-                case 11:
-                    DCiDead.mGoogleHandler.launchPurchaseFlow(MIDlet.getMIDletInstance(), "com.digitalchocolate.adead.cash100", 10001, DCiDead.mPurchaseFinishedListener, null);
-                    break;
-                case 12:
-                    DCiDead.mGoogleHandler.launchPurchaseFlow(MIDlet.getMIDletInstance(), "com.digitalchocolate.adead.cash200", 10001, DCiDead.mPurchaseFinishedListener, null);
-                    break;
-                case 13:
-                    DCiDead.mGoogleHandler.launchPurchaseFlow(MIDlet.getMIDletInstance(), "com.digitalchocolate.adead.cash300", 10001, DCiDead.mPurchaseFinishedListener, null);
-                    break;
-                case 14:
-                    DCiDead.mGoogleHandler.launchPurchaseFlow(MIDlet.getMIDletInstance(), "com.digitalchocolate.adead.cash500_sale", 10001, DCiDead.mPurchaseFinishedListener, null);
-                    break;
-                case 15:
-                    DCiDead.mGoogleHandler.launchPurchaseFlow(MIDlet.getMIDletInstance(), "com.digitalchocolate.adead.cash1000_sale", 10001, DCiDead.mPurchaseFinishedListener, null);
-                    break;
-            }
-            Log.i("PJ", "after launch purhcase flow");
-            String str2 = "" + (AndroidPaymentManager.purchaseRequest.getProduct().getPrice() / 1000.0f);
-            int productAmount2 = WindowMarket.getProductAmount(dchocId2);
-            if (DCiDead.USE_FLURRY_ANALYTICS) {
-                if (WindowMarket.isCashProduct(dchocId2)) {
-                    LinkedHashMap linkedHashMap5 = new LinkedHashMap();
-                    linkedHashMap5.clear();
-                    linkedHashMap5.put(productAmount2 + " Cash - " + str2 + " USD", "Level - " + PlayerProfile.getLevel());
-                    FlurryAgent.logEvent("Purchase Cash Started", linkedHashMap5);
-                } else {
-                    LinkedHashMap linkedHashMap6 = new LinkedHashMap();
-                    linkedHashMap6.clear();
-                    linkedHashMap6.put(productAmount2 + " Coins - " + str2 + " USD", "Level - " + PlayerProfile.getLevel());
-                    FlurryAgent.logEvent("Purchase Coins Started", linkedHashMap6);
-                }
-            }
-            if (WindowMarket.isCashProduct(dchocId2)) {
-                LinkedHashMap linkedHashMap7 = new LinkedHashMap();
-                linkedHashMap7.put(com.dchoc.amagicbox.Constants.EventParameter.PRODUCT, CRMEvents.CASH);
-                linkedHashMap7.put(com.dchoc.amagicbox.Constants.EventParameter.PAID_CURRENCY_DELTA, "" + productAmount2);
-                linkedHashMap7.put(com.dchoc.amagicbox.Constants.EventParameter.PAID_CURRENCY_BALANCE, "" + PlayerProfile.getCash());
-                linkedHashMap7.put(com.dchoc.amagicbox.Constants.EventParameter.REAL_CURRENCY_DELTA, "" + AMBHelper.getRealCurrecyDelta(Double.parseDouble(str2)));
-                linkedHashMap7.put(com.dchoc.amagicbox.Constants.EventParameter.USER_ACTION, com.dchoc.amagicbox.Constants.UserAction.STARTED.getId());
-                linkedHashMap7.put(com.dchoc.amagicbox.Constants.EventParameter.PARAM_1, "Level:" + PlayerProfile.getLevel());
-                DCiDead.aMBInstance.trackEvent(com.dchoc.amagicbox.Constants.EventGroup.ECONOMY.getId(), com.dchoc.amagicbox.Constants.EventType.PURCHASE_PC.getId(), linkedHashMap7);
-                return;
-            }
-            LinkedHashMap linkedHashMap8 = new LinkedHashMap();
-            linkedHashMap8.put(com.dchoc.amagicbox.Constants.EventParameter.PRODUCT, CRMEvents.COINS);
-            linkedHashMap8.put(com.dchoc.amagicbox.Constants.EventParameter.PAID_CURRENCY_DELTA, "" + productAmount2);
-            linkedHashMap8.put(com.dchoc.amagicbox.Constants.EventParameter.PAID_CURRENCY_BALANCE, "" + PlayerProfile.getCoins());
-            linkedHashMap8.put(com.dchoc.amagicbox.Constants.EventParameter.REAL_CURRENCY_DELTA, "" + AMBHelper.getRealCurrecyDelta(Double.parseDouble(str2)));
-            linkedHashMap8.put(com.dchoc.amagicbox.Constants.EventParameter.USER_ACTION, com.dchoc.amagicbox.Constants.UserAction.STARTED.getId());
-            linkedHashMap8.put(com.dchoc.amagicbox.Constants.EventParameter.PARAM_1, "Level:" + PlayerProfile.getLevel());
-            DCiDead.aMBInstance.trackEvent(com.dchoc.amagicbox.Constants.EventGroup.ECONOMY.getId(), com.dchoc.amagicbox.Constants.EventType.PURCHASE_PC.getId(), linkedHashMap8);
+            ActivityWrapper.hide();
+            WindowManager.openNPCMonolog("Store offline / unavailable.", 807, null, Toolkit.getScreenWidth() / 2, Toolkit.getScreenHeight() / 2);
+            super.handleMessage(message);
         }
     }
 

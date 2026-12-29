@@ -75,7 +75,9 @@ public class ObjectLoader {
                 if (!zIsAtNeigborsPlace) {
                     AvatarDescription activeAvatar = PlayerProfile.getActiveAvatar();
                     AvatarDescription avatar = PlayerProfile.getAvatar(i2);
-                    scene.createPlayer(avatar, x, y, avatar == activeAvatar);
+                    if (avatar != null && avatar == activeAvatar) {
+                        scene.createPlayer(avatar, x, y, true);
+                    }
                 } else {
                     NeighborProfile neighbor = GameEngine.getInstance().getNeighbor();
                     scene.createNeighbor(neighbor, neighbor.getAvatar(i2), x, y);

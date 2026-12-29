@@ -93,7 +93,9 @@ public class ObjectLoaderOld {
                 if (!zIsAtNeigborsPlace) {
                     AvatarDescription activeAvatar = PlayerProfile.getActiveAvatar();
                     AvatarDescription avatar = PlayerProfile.getAvatar(i);
-                    scene.createPlayer(avatar, x, y, avatar == activeAvatar);
+                    if (avatar != null && avatar == activeAvatar) {
+                        scene.createPlayer(avatar, x, y, true);
+                    }
                     return;
                 }
                 NeighborProfile neighbor = GameEngineUtils.getNeighbor();

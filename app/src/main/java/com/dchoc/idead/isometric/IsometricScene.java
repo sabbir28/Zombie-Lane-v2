@@ -190,15 +190,22 @@ public class IsometricScene {
         for (int i = 0; i < this.mColumns; i++) {
             for (int i2 = 0; i2 < this.mRows; i2++) {
                 IsometricTile tile = getTile(i, i2);
+                if (tile == null) {
+                    continue;
+                }
                 Vec2 screen = Transform.toScreen(tile.getX(), tile.getY());
                 int x = (int) (screen.getX() - this.mCamera.getX());
                 int y = (int) (screen.getY() - this.mCamera.getY());
+                
+                // Highlight occupied grid tiles in Red (0xFF0000)
                 if (tile.isOccupied()) {
-                    OGL.setColorRGB(16711680);
+                    OGL.setColorRGB(0xFF0000);
                     OGL.drawRect(x - 5, y - 5, 10, 10);
                 }
+                
+                // Highlight accessible navigation grid tiles in Green (0x00FF00)
                 if (tile.isAccessible()) {
-                    OGL.setColorRGB(MotionEventCompat.ACTION_POINTER_INDEX_MASK);
+                    OGL.setColorRGB(0x00FF00);
                     OGL.drawRect(x - 4, y - 4, 8, 8);
                 }
             }

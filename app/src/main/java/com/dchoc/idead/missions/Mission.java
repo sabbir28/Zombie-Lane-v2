@@ -449,7 +449,12 @@ public class Mission {
     }
 
     public int getTimeLeft() {
-        return (int) (this.mDuration - Timing.getTimestampDelta(this.mAcceptanceTime));
+        if (this.mAcceptanceTime <= 0) {
+            return (int) this.mDuration;
+        }
+        long delta = Timing.getTimestampDelta(this.mAcceptanceTime);
+        long left = this.mDuration - delta;
+        return (int) (left < 0 ? 0 : left);
     }
 
     public int getTitleTextID() {

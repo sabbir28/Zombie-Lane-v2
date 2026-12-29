@@ -163,14 +163,16 @@ public class IsometricObject implements QuadtreeObject {
             }
         }
         if (this.mAlerted && !this.mHighlighted) {
-            OGL.pushParameters();
-            OGL.setColorModification(-65536);
             float animationFrameWidth = this.mAnimations.getAnimationFrameWidth();
             float animationFrameHeight = this.mAnimations.getAnimationFrameHeight();
-            float f = (animationFrameHeight + 5.0f) / animationFrameHeight;
-            OGL.setScale((animationFrameWidth + 5.0f) / animationFrameWidth, f);
-            this.mAnimations.doDraw(x, (animationFrameHeight * (f - 1.0f) * 0.5f) + y);
-            OGL.popParameters();
+            if (animationFrameWidth > 0.0f && animationFrameHeight > 0.0f) {
+                OGL.pushParameters();
+                OGL.setColorModification(-65536);
+                float f = (animationFrameHeight + 5.0f) / animationFrameHeight;
+                OGL.setScale((animationFrameWidth + 5.0f) / animationFrameWidth, f);
+                this.mAnimations.doDraw(x, (animationFrameHeight * (f - 1.0f) * 0.5f) + y);
+                OGL.popParameters();
+            }
         }
         if (this.mHighlighted) {
             OGL.pushParameters();

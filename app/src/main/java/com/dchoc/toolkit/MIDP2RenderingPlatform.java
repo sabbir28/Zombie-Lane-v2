@@ -258,23 +258,19 @@ public class MIDP2RenderingPlatform implements IRenderingPlatform {
                 }
                 int i14 = i12 * i;
                 int i15 = i13 * i;
-                int i16 = 0;
-                while (true) {
-                    int i17 = i16;
+                for (int i17 = 0; i17 < i; i17++) {
                     i5 = i9;
-                    if (i17 < i) {
-                        int i18 = i17 - i3;
-                        int i19 = i18 < 0 ? 0 : i18;
-                        int i20 = i17 + i3;
-                        if (i20 >= i) {
-                            i20 = i - 1;
-                        }
-                        int i21 = ((iArr4[i20 + i15] + iArr4[i19 + i14]) - iArr4[i19 + i15]) - iArr4[i20 + i14];
-                        i9 = i5 + 1;
-                        iArr3[i5] = (((i21 * i7) >> 16) << i8) | iArr3[i5];
-                        i16 = i17 + 1;
+                    int i18 = i17 - i3;
+                    int i19 = i18 < 0 ? 0 : i18;
+                    int i20 = i17 + i3;
+                    if (i20 >= i) {
+                        i20 = i - 1;
                     }
+                    int i21 = ((iArr4[i20 + i15] + iArr4[i19 + i14]) - iArr4[i19 + i15]) - iArr4[i20 + i14];
+                    i9 = i5 + 1;
+                    iArr3[i5] = (((i21 * i7) >> 16) << i8) | iArr3[i5];
                 }
+                i10++;
             }
         }
         return iArr3;
@@ -809,15 +805,13 @@ public class MIDP2RenderingPlatform implements IRenderingPlatform {
             while (i30 < i) {
                 int i32 = i31;
                 int i33 = ((i2 - 1) * i) + i30;
-                int i34 = i2;
-                while (true) {
-                    i34--;
-                    if (i34 >= 0) {
-                        iArr[i32] = iArr2[i33];
-                        i33 -= i;
-                        i32++;
-                    }
+                for (int i34 = i2 - 1; i34 >= 0; i34--) {
+                    iArr[i32] = iArr2[i33];
+                    i33 -= i;
+                    i32++;
                 }
+                i31 = i32;
+                i30++;
             }
             return;
         }
@@ -829,15 +823,12 @@ public class MIDP2RenderingPlatform implements IRenderingPlatform {
             }
             int i36 = i35;
             int i37 = i4;
-            int i38 = i2;
-            while (true) {
-                i38--;
-                if (i38 >= 0) {
-                    iArr[i37] = iArr2[i36];
-                    i36 += i;
-                    i37++;
-                }
+            for (int i38 = i2 - 1; i38 >= 0; i38--) {
+                iArr[i37] = iArr2[i36];
+                i36 += i;
+                i37++;
             }
+            i4 = i37;
         }
     }
 
@@ -1169,6 +1160,11 @@ public class MIDP2RenderingPlatform implements IRenderingPlatform {
                                         } else {
                                             i23 = i26;
                                         }
+                                    } else {
+                                        i19 = i23;
+                                        i20 += i18;
+                                        i21 = i22;
+                                        break;
                                     }
                                 }
                             }
@@ -1192,6 +1188,11 @@ public class MIDP2RenderingPlatform implements IRenderingPlatform {
                                         i46 += i17;
                                         i47++;
                                         i48 = i49;
+                                    } else {
+                                        i19 = i47;
+                                        i41 += i18;
+                                        i42 = i43;
+                                        break;
                                     }
                                 }
                             }
@@ -1546,13 +1547,9 @@ public class MIDP2RenderingPlatform implements IRenderingPlatform {
                 i25 = i6;
                 i27 = i32;
             } else if (zIsFilterEnabled) {
-                int i39 = scaleWidth;
-                while (true) {
-                    i39--;
-                    if (i39 >= 0) {
-                        iArr[i28] = 0;
-                        i28++;
-                    }
+                for (int i39 = scaleWidth - 1; i39 >= 0; i39--) {
+                    iArr[i28] = 0;
+                    i28++;
                 }
             }
         }

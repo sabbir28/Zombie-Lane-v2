@@ -1502,16 +1502,16 @@ public class IsometricScene {
                         z2 = true;
                     } else if (objectAt3.isHidden() && (tileAt = getTileAt(Transform.toWorldX(x, y), Transform.toWorldY(x, y))) != null) {
                         Vector objects = tileAt.getObjects();
-                        int i = 0;
-                        while (true) {
-                            if (i < objects.size()) {
-                                IsometricObject isometricObject = (IsometricObject) objects.elementAt(i);
-                                if (isometricObject == null || objectAt3 != isometricObject) {
-                                    i++;
-                                }
-                            } else {
-                                z2 = true;
+                        boolean foundOnTile = false;
+                        for (int i = 0; i < objects.size(); i++) {
+                            IsometricObject isometricObject = (IsometricObject) objects.elementAt(i);
+                            if (isometricObject != null && objectAt3 == isometricObject) {
+                                foundOnTile = true;
+                                break;
                             }
+                        }
+                        if (!foundOnTile) {
+                            z2 = true;
                         }
                     }
                     if (objectAt3 == null || z2) {
@@ -1847,105 +1847,69 @@ public class IsometricScene {
     }
 
     public void updateAlertedObjects() {
-        int i = 0;
-        while (true) {
-            int i2 = i;
-            if (i2 >= this.mAlertedObjects.size()) {
-                break;
-            }
-            ((IsometricObject) this.mAlertedObjects.elementAt(i2)).setAlerted(false);
-            i = i2 + 1;
+        for (int i = 0; i < this.mAlertedObjects.size(); i++) {
+            ((IsometricObject) this.mAlertedObjects.elementAt(i)).setAlerted(false);
         }
         this.mAlertedObjects.removeAllElements();
-        int i3 = 0;
-        while (true) {
-            int i4 = i3;
-            if (i4 >= this.mAlertedZombies.size()) {
-                break;
-            }
-            ZombieCharacter zombieCharacter = (ZombieCharacter) this.mAlertedZombies.elementAt(i4);
+
+        int zombieIdx = 0;
+        while (zombieIdx < this.mAlertedZombies.size()) {
+            ZombieCharacter zombieCharacter = (ZombieCharacter) this.mAlertedZombies.elementAt(zombieIdx);
             IsometricTile tile = zombieCharacter.getTile();
             if (zombieCharacter.isAlive() && zombieCharacter.isAlerted() && tile != null) {
                 int column = tile.getColumn();
                 int row = tile.getRow();
-                int i5 = -4;
-                while (true) {
-                    int i6 = i5;
-                    if (i6 >= 4) {
-                        break;
-                    }
-                    int i7 = -4;
-                    while (true) {
-                        int i8 = i7;
-                        if (i8 < 4) {
-                            IsometricTile tile2 = getTile(column + i6, row + i8);
-                            if (tile2 != null) {
-                                Vector objects = tile2.getObjects();
-                                int i9 = 0;
-                                while (true) {
-                                    int i10 = i9;
-                                    if (i10 < objects.size()) {
-                                        IsometricObject isometricObject = (IsometricObject) objects.elementAt(i10);
-                                        if (isometricObject.getType() != 2 && isometricObject.getType() != 1 && isometricObject.getType() != 7) {
-                                            isometricObject.setAlerted(true);
-                                            this.mAlertedObjects.addElement(isometricObject);
-                                        }
-                                        i9 = i10 + 1;
-                                    }
+                for (int dx = -4; dx < 4; dx++) {
+                    for (int dy = -4; dy < 4; dy++) {
+                        IsometricTile nearbyTile = getTile(column + dx, row + dy);
+                        if (nearbyTile != null) {
+                            Vector objects = nearbyTile.getObjects();
+                            for (int objIdx = 0; objIdx < objects.size(); objIdx++) {
+                                IsometricObject isometricObject = (IsometricObject) objects.elementAt(objIdx);
+                                if (isometricObject != null
+                                        && isometricObject.getType() != 2
+                                        && isometricObject.getType() != 1
+                                        && isometricObject.getType() != 7
+                                        && !isometricObject.isAlerted()) {
+                                    isometricObject.setAlerted(true);
+                                    this.mAlertedObjects.addElement(isometricObject);
                                 }
                             }
-                            i7 = i8 + 1;
                         }
                     }
                 }
-                i3 = i4 + 1;
+                zombieIdx++;
             } else {
-                ToolkitHelpers.fastRemove(i4, this.mAlertedZombies);
-                i3 = i4;
+                ToolkitHelpers.fastRemove(zombieIdx, this.mAlertedZombies);
             }
         }
-        Vector vector = this.mObjects[2];
-        int i11 = 0;
-        while (true) {
-            int i12 = i11;
-            if (i12 >= vector.size()) {
-                return;
-            }
-            ZombieCharacter zombieCharacter2 = (ZombieCharacter) vector.elementAt(i12);
+
+        Vector allZombies = this.mObjects[2];
+        for (int idx = 0; idx < allZombies.size(); idx++) {
+            ZombieCharacter zombieCharacter2 = (ZombieCharacter) allZombies.elementAt(idx);
             if (zombieCharacter2.isAlerted() && zombieCharacter2.isAlive() && zombieCharacter2.getTile() != null) {
                 int column2 = zombieCharacter2.getTile().getColumn();
                 int row2 = zombieCharacter2.getTile().getRow();
-                int i13 = -4;
-                while (true) {
-                    int i14 = i13;
-                    if (i14 < 4) {
-                        int i15 = -4;
-                        while (true) {
-                            int i16 = i15;
-                            if (i16 < 4) {
-                                IsometricTile tile3 = getTile(column2 + i14, row2 + i16);
-                                if (tile3 != null) {
-                                    Vector objects2 = tile3.getObjects();
-                                    int i17 = 0;
-                                    while (true) {
-                                        int i18 = i17;
-                                        if (i18 < objects2.size()) {
-                                            IsometricObject isometricObject2 = (IsometricObject) objects2.elementAt(i18);
-                                            if (isometricObject2.getType() != 2 && isometricObject2.getType() != 1 && isometricObject2.getType() != 7) {
-                                                isometricObject2.setAlerted(true);
-                                                this.mAlertedObjects.addElement(isometricObject2);
-                                            }
-                                            i17 = i18 + 1;
-                                        }
-                                    }
+                for (int dx = -4; dx < 4; dx++) {
+                    for (int dy = -4; dy < 4; dy++) {
+                        IsometricTile nearbyTile = getTile(column2 + dx, row2 + dy);
+                        if (nearbyTile != null) {
+                            Vector objects2 = nearbyTile.getObjects();
+                            for (int objIdx = 0; objIdx < objects2.size(); objIdx++) {
+                                IsometricObject isometricObject2 = (IsometricObject) objects2.elementAt(objIdx);
+                                if (isometricObject2 != null
+                                        && isometricObject2.getType() != 2
+                                        && isometricObject2.getType() != 1
+                                        && isometricObject2.getType() != 7
+                                        && !isometricObject2.isAlerted()) {
+                                    isometricObject2.setAlerted(true);
+                                    this.mAlertedObjects.addElement(isometricObject2);
                                 }
-                                i15 = i16 + 1;
                             }
                         }
                     }
                 }
             }
-            i11 = i12 + 1;
         }
     }
 

@@ -27,22 +27,18 @@ public class AddNeighborsRequest extends ServletRequestWithXml {
 
     @Override // com.dchoc.idead.servlets.ServletRequestWithXml, com.dchoc.parser.IParserHandler
     public void endDocument(IParser iParser) {
-        int i;
         if (this.mSucceed) {
-            int i2 = 0;
-            while (i2 < this.mNeighborIDs.size()) {
+            for (int i2 = 0; i2 + 1 < this.mNeighborIDs.size(); i2 += 2) {
                 String str = (String) this.mNeighborIDs.elementAt(i2);
                 String str2 = (String) this.mNeighborIDs.elementAt(i2 + 1);
-                while (true) {
-                    i = i2;
-                    if (0 < this.mSocialFriends.size()) {
-                        SocialFriend socialFriend = (SocialFriend) this.mSocialFriends.elementAt(0);
-                        if (str.equals(Platform.FB)) {
-                            if (socialFriend.getFacebookID() == null || !str2.equals(socialFriend.getFacebookID())) {
-                            }
-                        } else if (!str.equals(Platform.GAMECENTER) || socialFriend.getGameCenterID() == null || !str2.equals(socialFriend.getFacebookID())) {
+                for (int friendIdx = 0; friendIdx < this.mSocialFriends.size(); friendIdx++) {
+                    SocialFriend socialFriend = (SocialFriend) this.mSocialFriends.elementAt(friendIdx);
+                    if (str.equals(Platform.FB)) {
+                        if (socialFriend.getFacebookID() != null && str2.equals(socialFriend.getFacebookID())) {
+                            break;
                         }
-                        i2 = i + 1;
+                    } else if (str.equals(Platform.GAMECENTER) && socialFriend.getGameCenterID() != null && str2.equals(socialFriend.getGameCenterID())) {
+                        break;
                     }
                 }
             }

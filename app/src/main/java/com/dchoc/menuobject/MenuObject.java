@@ -1009,57 +1009,53 @@ public class MenuObject implements IMenu {
         for (int i10 = 0; i10 < length2; i10++) {
             int i11 = iArr2[i10] - 2;
             int i12 = i2 + itemXMargin;
-            int i13 = 0;
-            while (true) {
-                int i14 = i13;
+            for (int i14 = 0; i14 < length; i14++) {
                 int i15 = i12;
                 i6 = i8;
-                if (i14 < length) {
-                    int i16 = iArr[i14] - 8;
-                    int i17 = iArr3[i14];
-                    int width = i15 + 4;
-                    if (this.mTableItemSprites[i] != null && this.mTableItemSprites[i][i6] != null) {
-                        SpriteObject spriteObject = this.mTableItemSprites[i][i6];
-                        if ((i17 & 1) != 0) {
-                            width += (i16 - spriteObject.getWidth()) >> 1;
-                        } else if ((i17 & 4) != 0) {
-                            width += i16 - spriteObject.getWidth();
-                        }
-                        spriteObject.draw(width + spriteObject.getPivotX(), ((i17 & 2) != 0 ? ((i11 - spriteObject.getHeight()) >> 1) + i9 : (i17 & 8) != 0 ? (i11 - spriteObject.getHeight()) + i9 : i9) + spriteObject.getPivotY());
-                    } else if (this.mTableItemIcons[i] != null && this.mTableItemIcons[i][i6] != null) {
-                        Image image = this.mTableItemIcons[i][i6];
-                        if ((i17 & 1) != 0) {
-                            width += (i16 - image.getWidth()) >> 1;
-                        } else if ((i17 & 4) != 0) {
-                            width += i16 - image.getWidth();
-                        }
-                        graphics.drawImage(image, width, (i17 & 2) != 0 ? ((i11 - image.getHeight()) >> 1) + i9 : (i17 & 8) != 0 ? (i11 - image.getHeight()) + i9 : i9, 20);
-                    } else if (this.mTableItemTexts[i] != null && this.mTableItemTexts[i][i6] != null) {
-                        String[] strArr = this.mTableItemTexts[i][i6];
-                        int length3 = strArr.length * this.mTextFontHeight;
-                        int i18 = (i17 & 2) != 0 ? ((i11 - length3) >> 1) + i9 : (i17 & 8) != 0 ? (i11 - length3) + i9 : i9;
-                        for (String str : strArr) {
-                            if ((i17 & 5) != 0) {
-                                int iStringWidth = this.mTextFont.stringWidth(str);
-                                if ((i17 & 1) != 0) {
-                                    i7 = ((i16 - iStringWidth) >> 1) + width;
-                                } else if ((i17 & 4) != 0) {
-                                    i7 = (i16 - iStringWidth) + width;
-                                } else {
-                                    i7 = width;
-                                }
+                int i16 = iArr[i14] - 8;
+                int i17 = iArr3[i14];
+                int width = i15 + 4;
+                if (this.mTableItemSprites[i] != null && this.mTableItemSprites[i][i6] != null) {
+                    SpriteObject spriteObject = this.mTableItemSprites[i][i6];
+                    if ((i17 & 1) != 0) {
+                        width += (i16 - spriteObject.getWidth()) >> 1;
+                    } else if ((i17 & 4) != 0) {
+                        width += i16 - spriteObject.getWidth();
+                    }
+                    spriteObject.draw(width + spriteObject.getPivotX(), ((i17 & 2) != 0 ? ((i11 - spriteObject.getHeight()) >> 1) + i9 : (i17 & 8) != 0 ? (i11 - spriteObject.getHeight()) + i9 : i9) + spriteObject.getPivotY());
+                } else if (this.mTableItemIcons[i] != null && this.mTableItemIcons[i][i6] != null) {
+                    Image image = this.mTableItemIcons[i][i6];
+                    if ((i17 & 1) != 0) {
+                        width += (i16 - image.getWidth()) >> 1;
+                    } else if ((i17 & 4) != 0) {
+                        width += i16 - image.getWidth();
+                    }
+                    graphics.drawImage(image, width, (i17 & 2) != 0 ? ((i11 - image.getHeight()) >> 1) + i9 : (i17 & 8) != 0 ? (i11 - image.getHeight()) + i9 : i9, 20);
+                } else if (this.mTableItemTexts[i] != null && this.mTableItemTexts[i][i6] != null) {
+                    String[] strArr = this.mTableItemTexts[i][i6];
+                    int length3 = strArr.length * this.mTextFontHeight;
+                    int i18 = (i17 & 2) != 0 ? ((i11 - length3) >> 1) + i9 : (i17 & 8) != 0 ? (i11 - length3) + i9 : i9;
+                    for (String str : strArr) {
+                        if ((i17 & 5) != 0) {
+                            int iStringWidth = this.mTextFont.stringWidth(str);
+                            if ((i17 & 1) != 0) {
+                                i7 = ((i16 - iStringWidth) >> 1) + width;
+                            } else if ((i17 & 4) != 0) {
+                                i7 = (i16 - iStringWidth) + width;
                             } else {
                                 i7 = width;
                             }
-                            this.mTextFont.drawString(str, i7, i18, 20);
-                            i18 += this.mTextFontHeight;
+                        } else {
+                            i7 = width;
                         }
+                        this.mTextFont.drawString(str, i7, i18, 20);
+                        i18 += this.mTextFontHeight;
                     }
-                    i12 = i15 + iArr[i14];
-                    i13 = i14 + 1;
-                    i8 = i6 + 1;
                 }
+                i12 = i15 + iArr[i14];
+                i8 = i6 + 1;
             }
+            i9 += iArr2[i10];
         }
     }
 

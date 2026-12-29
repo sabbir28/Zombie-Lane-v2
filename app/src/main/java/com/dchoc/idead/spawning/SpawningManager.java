@@ -162,6 +162,13 @@ public class SpawningManager {
         }
         IsometricScene scene = gameEngine.getScene();
 
+        // Performance Limit: Calculate alive zombie count. If it exceeds 100, disable new zombie spawning!
+        int aliveZombies = countAliveZombies(scene);
+        if (aliveZombies >= 100) {
+            smAllZombiesClearedTimer = 0;
+            return 0;
+        }
+
         // Regular interval-based spawning (trash, rubble, grass, bushes, and periodic zombie top-ups)
         for (int i2 = 0; i2 < smSpawnings.size(); i2++) {
             SpawningDefinition spawningDefinition = (SpawningDefinition) smSpawnings.elementAt(i2);
@@ -173,7 +180,7 @@ public class SpawningManager {
 
         // Fast respawn (< 5 seconds) whenever all zombies on the home map have been cleared
         if (scene != null && TutorialFlow.isCompleted()) {
-            if (countAliveZombies(scene) == 0) {
+            if (aliveZombies == 0) {
                 smAllZombiesClearedTimer += i;
                 if (smAllZombiesClearedTimer >= ALL_ZOMBIES_CLEARED_RESPAWN_DELAY_MS) {
                     smAllZombiesClearedTimer = 0;

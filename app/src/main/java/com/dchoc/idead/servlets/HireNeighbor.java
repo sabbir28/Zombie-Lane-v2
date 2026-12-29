@@ -11,6 +11,7 @@ import com.dchoc.idead.player.NeighborProfile;
 import com.dchoc.idead.player.PlayerProfile;
 import com.dchoc.idead.tracking.CRMEvents;
 import com.dchoc.parser.IParser;
+import com.dchoc.toolkit.Toolkit;
 import com.flurry.android.FlurryAgent;
 import java.util.LinkedHashMap;
 
@@ -27,6 +28,17 @@ public class HireNeighbor extends ServletRequestWithXml {
 
     @Override // com.dchoc.idead.servlets.ServletRequest
     public void debug(String str) {
+    }
+
+    @Override // com.dchoc.idead.servlets.ServletRequest
+    public void execute() {
+        if (!Toolkit.isNetworkAvailable()) {
+            // Offline Support Fallback: Instantly succeed neighbor hiring offline
+            this.mSucceed = true;
+            endDocument(null);
+            return;
+        }
+        super.execute();
     }
 
     @Override // com.dchoc.idead.servlets.ServletRequestWithXml, com.dchoc.parser.IParserHandler

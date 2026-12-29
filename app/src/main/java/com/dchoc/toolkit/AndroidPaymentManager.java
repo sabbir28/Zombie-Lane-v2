@@ -37,7 +37,7 @@ public class AndroidPaymentManager implements IPaymentManager, Runnable {
         }
     }
 
-    private Product[] getProducts() {
+    public static Product[] getProducts() {
         DChocByteArray resourceByteArray = Toolkit.getResourceByteArray(56);
         try {
             int i = resourceByteArray.readInt();
@@ -84,7 +84,7 @@ public class AndroidPaymentManager implements IPaymentManager, Runnable {
         this.menu.setVisible();
     }
 
-    private Product readProductFromResource(DChocByteArray dChocByteArray) throws Exception {
+    private static Product readProductFromResource(DChocByteArray dChocByteArray) throws Exception {
         String str;
         int i = dChocByteArray.readInt();
         String utf = dChocByteArray.readUTF();

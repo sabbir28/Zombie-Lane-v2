@@ -68,12 +68,19 @@ public final class WindowOutOfCashCoins extends Window {
         if (i == 18001) {
             WindowManager.closeWindow();
             /**
-             * Legacy 2011 Billing SDK deprecation fix for Android 14 (targetSdk 34):
-             * Out-of-cash/coins buy button previously redirected to real-money payment store tabs (mode 5/6).
-             * Because real-money store servers and AIDL billing SDKs are offline/deprecated,
-             * show a clean "Store offline / unavailable" monolog/message instead of triggering a dead billing flow or hanging loading screen.
+             * Free Currency Claiming (Offline Store):
+             * Directs user to the free store tabs (Mode 6 for Cash, Mode 5 for Coins)
+             * where all currency packages are 100% FREE.
              */
-            WindowManager.openNPCMonolog("Store offline / unavailable.", 807, null, com.dchoc.toolkit.Toolkit.getScreenWidth() / 2, com.dchoc.toolkit.Toolkit.getScreenHeight() / 2);
+            WindowManager.openWindow(22);
+            WindowMarket windowMarket = (WindowMarket) WindowManager.getWindow(22);
+            if (windowMarket != null) {
+                if (mMode == 0) {
+                    windowMarket.setMode(6);
+                } else {
+                    windowMarket.setMode(5);
+                }
+            }
         }
     }
 

@@ -143,24 +143,9 @@ public class WindowMarket extends Window implements IPaymentListener {
         mMarketArea[2] = new HUDTouchArea(false, true, true, collisionBox, vector, false);
         mMarketArea[3] = new HUDTouchArea(false, true, true, collisionBox, createArrayForMarket(ItemManager.getItems(1907), this.WIDTH_OF_TOUCH_AREAS, 3), false);
         mMarketArea[4] = new HUDTouchArea(false, true, true, collisionBox, vector2, false);
-        if (Statics.USE_ONLY_GOOGLE_IN_APP_PURCHASE) {
-            mMarketArea[5] = new HUDTouchArea(false, true, true, collisionBox, new Vector(), false);
-            mMarketArea[6] = new HUDTouchArea(false, true, true, collisionBox, new Vector(), false);
-        } else {
-            Vector items5 = ItemManager.getItems(3003);
-            int size2 = Statics.USE_FORTUMO_PURCHASE ? items5.size() : items5.size() - 1;
-            Vector vector4 = new Vector(size2);
-            for (int i6 = 0; i6 < size2; i6++) {
-                HUDSetOfSlots.addSlotToSet(vector4, (PaymentItem) items5.elementAt(i6), this.WIDTH_OF_TOUCH_AREAS, 3);
-                mPaymentPosition = true;
-            }
-            if (vector4 != null) {
-                mPaymentItems = vector4;
-                mPaymentPosition = true;
-            }
-            mMarketArea[5] = new HUDTouchArea(false, true, true, collisionBox, vector4, false);
-            mMarketArea[6] = new HUDTouchArea(false, true, true, collisionBox, vector4, false);
-        }
+        mMarketArea[5] = new HUDTouchArea(false, true, true, collisionBox, new Vector(), false);
+        mMarketArea[6] = new HUDTouchArea(false, true, true, collisionBox, new Vector(), false);
+        populateFreeProducts();
         mConnectToAppstore = new HUDConnectToAppstore();
         mConnectToAppstore.setPosition(((collisionBox.getWidth() - mConnectToAppstore.getWidth()) / 2) + collisionBox.getX(), ((collisionBox.getHeight() - mConnectToAppstore.getHeight()) / 2) + collisionBox.getY());
         for (int i7 = 0; i7 < mMarketArea.length; i7++) {
@@ -447,17 +432,45 @@ public class WindowMarket extends Window implements IPaymentListener {
     }
 
     /**
-     * Legacy 2011 In-App Billing / Payment SDK deprecation fix for Android 14 (targetSdk 34):
-     * The legacy 2011 billing backend servers and AIDL MarketBillingService are no longer active.
-     * Requesting available products via dead AIDL/HTTP services causes infinite loading spinners (ActivityWrapper.show)
-     * and ServiceConnection leaks.
-     * 
-     * We safely mark product fetching as completed, hide any active loading overlay, and update the store UI
-     * so that store tabs remain interactive without hanging the app.
+     * Offline Store / Free Currency Deprecation Fix for Android 14 (targetSdk 34):
+     * Loads product catalog from local resources (resource 56) directly into the Cash and Coins tabs
+     * so players can claim all Cash and Coins bundles for FREE ($0.00).
+     */
+    public void populateFreeProducts() {
+        Product[] products = com.dchoc.toolkit.AndroidPaymentManager.getProducts();
+        if (products != null && products.length > 0) {
+            Vector cashVector = new Vector(products.length);
+            Vector coinVector = new Vector(products.length);
+            sortProducts(products);
+            for (int i = 0; i < products.length; i++) {
+                if (isCashProduct(products[i].getDchocId())) {
+                    HUDSetOfSlots.addSlotToSet(cashVector, products[i], this.WIDTH_OF_TOUCH_AREAS, 3);
+                } else {
+                    HUDSetOfSlots.addSlotToSet(coinVector, products[i], this.WIDTH_OF_TOUCH_AREAS, 3);
+                }
+            }
+            mCashItems = cashVector;
+            mCoinItems = coinVector;
+            if (mMarketArea[6] != null) {
+                mMarketArea[6].removeItems();
+                mMarketArea[6].addItems(cashVector);
+            }
+            if (mMarketArea[5] != null) {
+                mMarketArea[5].removeItems();
+                mMarketArea[5].addItems(coinVector);
+            }
+        }
+    }
+
+    /**
+     * Legacy In-App Billing deprecation fix for Android 14 (targetSdk 34):
+     * Since legacy payment backends are retired, populate all product bundles locally so
+     * players can claim Cash & Coins packages for FREE.
      */
     public void requestCashAndCoinds() {
         mFetchingProducts = false;
         ActivityWrapper.hide();
+        populateFreeProducts();
         updateConnectToAppstoreLabel();
     }
 
@@ -475,15 +488,10 @@ public class WindowMarket extends Window implements IPaymentListener {
         mMarketArea[mMarketMode].resetPosition();
         mMarketArea[mMarketMode].setVisible(true);
         updateConnectToAppstoreLabel();
-        /**
-         * Deprecation fix for Android 14 (targetSdk 34):
-         * Force mFetchingProducts to false and hide ActivityWrapper overlay when switching modes,
-         * ensuring the Store UI never gets stuck with a loading spinner overlay.
-         */
         mFetchingProducts = false;
         ActivityWrapper.hide();
-        if (!Statics.USE_ONLY_GOOGLE_IN_APP_PURCHASE && (mMarketMode == 5 || mMarketMode == 6)) {
-            addPaymentItems();
+        if (mMarketMode == 5 || mMarketMode == 6) {
+            populateFreeProducts();
         }
         mMenu.select(mMarketMode);
     }
@@ -500,20 +508,27 @@ public class WindowMarket extends Window implements IPaymentListener {
     }
 
     /**
-     * Legacy 2011 Billing SDK deprecation fix for Android 14 (targetSdk 34):
-     * Attempting to start real-money purchases using deprecated Billing v2/v3 AIDL, PayPal MEP, or Fortumo SMS
-     * causes app crashes, ServiceConnection leaks, or stuck loading spinners (mPaymentInProgress = true).
-     *
-     * To prevent crashes and UI hangs WITHOUT unlocking paid items for free:
-     * 1. Safely close any active modal window.
-     * 2. Keep mPaymentInProgress = false and hide any loading spinners.
-     * 3. Display a clean in-game "Store offline / unavailable" notification via NPC Monolog / Toast.
-     * 4. DO NOT grant cash/coins or unlock items without a verified purchase.
+     * Offline Store / Free Product Claiming:
+     * When a player taps any Cash or Coins product package, immediately grant the requested amount
+     * of Cash or Coins to PlayerProfile for FREE and present a clean confirmation dialog.
      */
     public void startPurchase(Product product, BuyCurrencyEvent buyCurrencyEvent) {
         WindowManager.closeWindow();
         mPaymentInProgress = false;
         ActivityWrapper.hide();
-        WindowManager.openNPCMonolog("Store offline / unavailable.", 807, null, Toolkit.getScreenWidth() / 2, Toolkit.getScreenHeight() / 2);
+        if (product != null) {
+            int dchocId = product.getDchocId();
+            int amount = getProductAmount(dchocId);
+            if (isCashProduct(dchocId)) {
+                PlayerProfile.addInAppPurchaseCash(amount);
+                WindowManager.openNPCMonolog("Claimed " + amount + " Cash for FREE!\n(Offline Store Special)", 807, null, Toolkit.getScreenWidth() / 2, Toolkit.getScreenHeight() / 2);
+            } else {
+                PlayerProfile.addInAppPurchaseCoins(amount);
+                WindowManager.openNPCMonolog("Claimed " + amount + " Coins for FREE!\n(Offline Store Special)", 807, null, Toolkit.getScreenWidth() / 2, Toolkit.getScreenHeight() / 2);
+            }
+            refreshMarket();
+        } else {
+            WindowManager.openNPCMonolog("Claimed Free Store Package!", 807, null, Toolkit.getScreenWidth() / 2, Toolkit.getScreenHeight() / 2);
+        }
     }
 }

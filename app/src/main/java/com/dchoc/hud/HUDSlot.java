@@ -213,13 +213,8 @@ public final class HUDSlot extends HUDObject {
             return;
         }
         if (this.mInAppProduct != null) {
-            if (this.mInAppProduct.getDchocId() == 8) {
-                hUDAutoTextField.setText("FREE CASH", i);
-                return;
-            } else {
-                hUDAutoTextField.setText(this.mInAppProduct.getTitle(), i);
-                return;
-            }
+            hUDAutoTextField.setText("[FREE] " + this.mInAppProduct.getTitle(), i);
+            return;
         }
         if (this.mInventoryItem != null) {
             hUDAutoTextField.setText(this.mInventoryItem.getItem().getTitle(), i);
@@ -321,11 +316,11 @@ public final class HUDSlot extends HUDObject {
                         z = z2;
                     } else {
                         /**
-                         * Legacy 2011 Tapjoy SDK deprecation fix for Android 14 (targetSdk 34):
-                         * The legacy 2011 Tapjoy offer wall SDK is unmaintained, deprecated, and crashes on Android 14.
-                         * Display a clean "Store offline / unavailable" monolog notification instead of calling Tapjoy.
+                         * Free Energy Pack Claim (Offline Store):
+                         * Grants +50 Energy/Power for free and displays a clean confirmation dialog.
                          */
-                        WindowManager.openNPCMonolog("Store offline / unavailable.", 807, null, Toolkit.getScreenWidth() / 2, Toolkit.getScreenHeight() / 2);
+                        PlayerProfile.addEnergy(50, true);
+                        WindowManager.openNPCMonolog("Claimed +50 Free Energy/Power!", 807, null, Toolkit.getScreenWidth() / 2, Toolkit.getScreenHeight() / 2);
                     }
                     break;
                 case 147:
@@ -383,11 +378,12 @@ public final class HUDSlot extends HUDObject {
                     break;
                 case 3003:
                     /**
-                     * Legacy Payment Method deprecation fix for Android 14 (targetSdk 34):
-                     * Fortumo SMS payments (price 200), PayPal MEP (price 300), and old Google Billing AIDL (price 100) are dead.
-                     * Intercept real-money payment clicks and display a clean "Store offline / unavailable" message instead of crashing or binding dead services.
+                     * Free Payment Bundle Claim (Offline Store Special):
+                     * Grants +50 Cash and +5000 Coins for free to the player profile.
                      */
-                    WindowManager.openNPCMonolog("Store offline / unavailable.", 807, null, Toolkit.getScreenWidth() / 2, Toolkit.getScreenHeight() / 2);
+                    PlayerProfile.addInAppPurchaseCash(50);
+                    PlayerProfile.addInAppPurchaseCoins(5000);
+                    WindowManager.openNPCMonolog("Claimed Free Offline Package!\n(+50 Cash & +5,000 Coins)", 807, null, Toolkit.getScreenWidth() / 2, Toolkit.getScreenHeight() / 2);
                     break;
             }
         } else if (this.mInAppProduct == null) {
@@ -432,11 +428,13 @@ public final class HUDSlot extends HUDObject {
             }
         } else {
             /**
-             * Legacy In-App Product purchase deprecation fix for Android 14 (targetSdk 34):
-             * Real-money product purchases cannot be processed via deprecated 2011 billing APIs.
-             * Display a clean "Store offline / unavailable" notification instead of hanging or starting dead billing flows.
+             * Free Store Product Claiming:
+             * Delegates product claiming to WindowMarket.startPurchase() which adds Cash or Coins directly for free.
              */
-            WindowManager.openNPCMonolog("Store offline / unavailable.", 807, null, Toolkit.getScreenWidth() / 2, Toolkit.getScreenHeight() / 2);
+            WindowMarket windowMarket = (WindowMarket) WindowManager.getWindow(22);
+            if (windowMarket != null) {
+                windowMarket.startPurchase(this.mInAppProduct, this.mInAppEvent);
+            }
         }
         if (z) {
         }
@@ -583,7 +581,7 @@ public final class HUDSlot extends HUDObject {
         if (this.mItem != null) {
             switch (this.mItem.getType()) {
                 case 101:
-                    return this.mItem.getID() == 3009 ? Toolkit.getText(2853) : Integer.toString(this.mItem.getPrice());
+                    return this.mItem.getID() == 3009 ? "FREE!" : Integer.toString(this.mItem.getPrice());
                 case 1909:
                     return Toolkit.getText(1575);
                 case 1911:
@@ -592,13 +590,13 @@ public final class HUDSlot extends HUDObject {
                     }
                     return (PlayerProfile.getInventory().getItemCount(this.mItem) > 0 || this.mItem.getPrice() <= 0) ? Toolkit.getText(134) : Integer.toString(this.mItem.getPrice());
                 case 3003:
-                    return Toolkit.getText(133);
+                    return "FREE!";
                 default:
                     return Integer.toString(this.mItem.getPrice());
             }
         }
         if (this.mInAppProduct != null) {
-            return this.mInAppProduct.getDchocId() == 8 ? "Free" : this.mInAppProduct.getPriceString();
+            return "FREE!";
         }
         if (this.mInventoryItem == null) {
             return "";

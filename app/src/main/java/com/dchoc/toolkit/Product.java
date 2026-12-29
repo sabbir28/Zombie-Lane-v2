@@ -54,8 +54,12 @@ public class Product {
         return new BigDecimal("" + (i / 1000) + "." + ((i % 1000) / 10));
     }
 
+    /**
+     * Offline Store / Free Currency Deprecation Fix:
+     * Returns "FREE!" for all store products since legacy payment backends are retired.
+     */
     public String getPriceString() {
-        return "$" + (this.price / 1000) + "." + ((this.price % 1000) / 10);
+        return "FREE!";
     }
 
     public String getThirdPartyId() {

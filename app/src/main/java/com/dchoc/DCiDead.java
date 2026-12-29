@@ -1881,7 +1881,7 @@ public class DCiDead extends DChocMIDlet implements ApplicationControl {
 
             // BACKWARDS COMPATIBILITY: If user already has a saved username or game state,
             // they are a veteran player. Automatically mark setup completed so they are never interrupted.
-            if (savedName != null && !savedName.isEmpty()) {
+            if ((savedName != null && !savedName.isEmpty()) || setupCompleted) {
                 if (!setupCompleted) {
                     SharedPreferences.Editor editor = prefs.edit();
                     editor.putBoolean("profile_setup_completed", true);
@@ -1890,17 +1890,17 @@ public class DCiDead extends DChocMIDlet implements ApplicationControl {
                 return;
             }
 
-            if (setupCompleted) {
-                return;
-            }
-
-            // Show modern profile setup dialog on UI thread for new players
-            MIDlet.getMIDletInstance().runOnUiThread(new Runnable() {
+            // Delay showing modern profile setup dialog slightly to ensure activity window token is fully attached
+            new Handler(Looper.getMainLooper()).postDelayed(new Runnable() {
                 @Override
                 public void run() {
-                    showModernProfileSetupDialog(context);
+                    try {
+                        showModernProfileSetupDialog(MIDlet.getMIDletInstance());
+                    } catch (Throwable t) {
+                        Log.e(TAG, "Error displaying modern profile setup dialog", t);
+                    }
                 }
-            });
+            }, 1000L);
         } catch (Throwable t) {
             Log.e(TAG, "Error checking modern profile setup", t);
         }

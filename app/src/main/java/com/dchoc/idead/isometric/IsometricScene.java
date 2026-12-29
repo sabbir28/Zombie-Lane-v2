@@ -113,6 +113,7 @@ public class IsometricScene {
     private IsometricObject mHighlightObject;
     private LootRewardManager mLootRewards;
     private AvatarDescription mNeighborDesAvatarDescription;
+    private long mDogAttackTimer = 0L;
     private Vector[] mObjects;
     private Vector mObjectsPool;
     private Vector mObjectsQuery;
@@ -1340,6 +1341,7 @@ public class IsometricScene {
 
     public int logicUpdate(int i) {
         int i2;
+        updateCompanionDog(i);
         this.mCamera.logicUpdate(i);
         this.mFloor.logicUpdate(i);
         this.mLootRewards.logicUpdate(i);
@@ -2035,6 +2037,39 @@ public class IsometricScene {
         }
         for (int i3 = 0; i3 < this.mObjects[2].size(); i3++) {
             ((ZombieCharacter) this.mObjects[2].elementAt(i3)).setInitialSpeed(Tuner.getZombieSpeed());
+        }
+    }
+
+    private void updateCompanionDog(int i) {
+        if (this.mPlayer == null) {
+            return;
+        }
+        this.mDogAttackTimer += (long) i;
+        if (this.mDogAttackTimer < 1000L) {
+            return;
+        }
+        this.mDogAttackTimer = 0L;
+
+        Vector zombies = this.mObjects[2];
+        if (zombies == null || zombies.isEmpty()) {
+            return;
+        }
+
+        float playerX = this.mPlayer.getX();
+        float playerY = this.mPlayer.getY();
+
+        for (int idx = 0; idx < zombies.size(); idx++) {
+            ZombieCharacter zombie = (ZombieCharacter) zombies.elementAt(idx);
+            if (zombie != null && zombie.isAlive()) {
+                float dx = zombie.getX() - playerX;
+                float dy = zombie.getY() - playerY;
+                float distSq = (dx * dx) + (dy * dy);
+                if (distSq < 22500.0f) {
+                    zombie.removeHealth(15);
+                    zombie.hit(null);
+                    break;
+                }
+            }
         }
     }
 }

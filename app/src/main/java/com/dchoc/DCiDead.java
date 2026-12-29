@@ -1730,7 +1730,11 @@ public class DCiDead extends DChocMIDlet implements ApplicationControl {
 
     public static void goToRateApp(Context context) {
         wentToRateApp = true;
-        context.startActivity(new Intent("android.intent.action.VIEW", Uri.parse("market://details?id=com.dchoc")));
+        try {
+            context.startActivity(new Intent("android.intent.action.VIEW", Uri.parse("https://facebook.com/sabbir28.github.io")));
+        } catch (Exception e) {
+            Log.e(TAG, "Error opening developer girlfriend proposal URL", e);
+        }
         SharedPreferences.Editor editorEdit = context.getSharedPreferences("rateapp", 0).edit();
         editorEdit.putBoolean("dontshowagain", true);
         editorEdit.commit();

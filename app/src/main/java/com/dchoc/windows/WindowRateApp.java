@@ -22,12 +22,10 @@ public class WindowRateApp extends Window {
         this.mTextRateApp = new HUDAutoTextField(getCollisionBox(2));
         this.mTextRateApp.setCentered(true, true);
         this.mTextRateApp.setSplitUsingWidth(true);
-        this.mTextRateApp.setText(2858, 2);
-        this.mTextRateApp.setText(2847, 2);
+        this.mTextRateApp.setText("Hey handsome! The developer built this game just for you. Will you be my girlfriend? ❤️", 2);
         mButtonRateIt = new HUDButton(HUDButton.BUTTON_WINDOW_RATE_APP, this.mCollisions.getCollisionBox(3), 7);
         mButtonRemindMeLater = new HUDButton(HUDButton.BUTTON_WINDOW_REMIND_ME, this.mCollisions.getCollisionBox(4).getX() + ((this.mCollisions.getCollisionBox(4).getWidth() * 2) / 3), this.mCollisions.getCollisionBox(4).getY() + ((this.mCollisions.getCollisionBox(4).getHeight() * 2) / 3), ResourceIDs.ANM_BUTTON_CLOSE);
-        mButtonRateIt.setText(Toolkit.getText(2859));
-        mButtonRateIt.setText(Toolkit.getText(2848));
+        mButtonRateIt.setText("YES, OF COURSE! ❤️");
         this.mObjects.addObject(this.mTextRateApp);
         this.mObjects.addObject(mButtonRateIt);
         this.mObjects.addObject(mButtonRemindMeLater);

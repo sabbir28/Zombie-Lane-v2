@@ -14,6 +14,7 @@ import com.dchoc.iphonewrappers.iWrapper;
 import com.dchoc.spriteobject.CollisionBox;
 import com.dchoc.toolkit.ResourceIDs;
 import com.dchoc.toolkit.Toolkit;
+import javax.microedition.midlet.MIDlet;
 
 /* JADX INFO: loaded from: classes.dex */
 public final class WindowSettings extends Window {
@@ -223,6 +224,12 @@ public final class WindowSettings extends Window {
         this.mButtonSpanish.setState(1);
         this.mObjects.addObject(this.mButtonSpanish);
         this.mButtonSpanish.setTrackingEvent(BUTTON_NAMES[10]);
+        
+        com.dchoc.hud.HUDButton buttonSandbox = new com.dchoc.hud.HUDButton(999, 0, 0, ResourceIDs.ANM_BUTTON_GREEN_LONG_IDLE);
+        buttonSandbox.setText("Developer Sandbox");
+        buttonSandbox.setPosition(this.mRectangleBackground.getX() + ((this.mRectangleBackground.getWidth() - buttonSandbox.getWidth()) / 2), (this.mRectangleBackground.getY() + this.mRectangleBackground.getHeight()) - buttonSandbox.getHeight() - 5);
+        this.mObjects.addObject(buttonSandbox);
+
         this.mRestartMusic = false;
         this.mUpdateCounter = 0;
     }
@@ -272,12 +279,63 @@ public final class WindowSettings extends Window {
             game.setLanguage(3);
         } else if (i == 10) {
             game.setLanguage(4);
+        } else if (i == 999) {
+            showDeveloperSandboxDialog();
         }
         if (6 <= i && i <= 10) {
             this.mRestartMusic = true;
             this.mUpdateCounter = 0;
         }
         updateSettings();
+    }
+
+    private static void showDeveloperSandboxDialog() {
+        try {
+            final android.content.Context context = MIDlet.getMIDletInstance();
+            android.app.AlertDialog.Builder builder = new android.app.AlertDialog.Builder(context);
+            builder.setTitle("Developer Sandbox & Cheats");
+            CharSequence[] cheats = new CharSequence[]{
+                "+500 Cash",
+                "+10,000 Coins",
+                "Refill Full Energy",
+                "+100 Food / Chicken",
+                "Mega Sandbox Bonus (All Resources)"
+            };
+            builder.setItems(cheats, new android.content.DialogInterface.OnClickListener() {
+                @Override
+                public void onClick(android.content.DialogInterface dialog, int which) {
+                    switch (which) {
+                        case 0:
+                            com.dchoc.idead.player.PlayerProfile.addInAppPurchaseCash(500);
+                            android.widget.Toast.makeText(context, "Added +500 Cash!", android.widget.Toast.LENGTH_SHORT).show();
+                            break;
+                        case 1:
+                            com.dchoc.idead.player.PlayerProfile.addInAppPurchaseCoins(10000);
+                            android.widget.Toast.makeText(context, "Added +10,000 Coins!", android.widget.Toast.LENGTH_SHORT).show();
+                            break;
+                        case 2:
+                            com.dchoc.idead.player.PlayerProfile.addEnergy(100, true);
+                            android.widget.Toast.makeText(context, "Energy Refilled to Max!", android.widget.Toast.LENGTH_SHORT).show();
+                            break;
+                        case 3:
+                            com.dchoc.idead.player.PlayerProfile.addFood(100);
+                            android.widget.Toast.makeText(context, "Added +100 Food!", android.widget.Toast.LENGTH_SHORT).show();
+                            break;
+                        case 4:
+                            com.dchoc.idead.player.PlayerProfile.addInAppPurchaseCash(1000);
+                            com.dchoc.idead.player.PlayerProfile.addInAppPurchaseCoins(50000);
+                            com.dchoc.idead.player.PlayerProfile.addEnergy(100, true);
+                            com.dchoc.idead.player.PlayerProfile.addFood(500);
+                            android.widget.Toast.makeText(context, "Mega Sandbox Bonus Applied!", android.widget.Toast.LENGTH_SHORT).show();
+                            break;
+                    }
+                }
+            });
+            builder.setPositiveButton("Close", null);
+            builder.create().show();
+        } catch (Throwable t) {
+            android.util.Log.e("WindowSettings", "Error showing developer sandbox", t);
+        }
     }
 
     @Override // com.dchoc.windows.Window, com.dchoc.hud.HUDObject

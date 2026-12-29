@@ -1865,6 +1865,116 @@ public class DCiDead extends DChocMIDlet implements ApplicationControl {
         }
     }
 
+    /**
+     * Modern Survivor Profile Setup with Backwards Compatibility:
+     * Prompts new players for Name, Age, and Gender on game startup.
+     * Automatically bypasses setup for existing/veteran players (backwards compatible).
+     */
+    public static void checkModernProfileSetup(final Context context) {
+        if (context == null) {
+            return;
+        }
+        try {
+            SharedPreferences prefs = context.getSharedPreferences("survivor_profile", 0);
+            boolean setupCompleted = prefs.getBoolean("profile_setup_completed", false);
+            String savedName = getSavedUserName();
+
+            // BACKWARDS COMPATIBILITY: If user already has a saved username or game state,
+            // they are a veteran player. Automatically mark setup completed so they are never interrupted.
+            if (savedName != null && !savedName.isEmpty()) {
+                if (!setupCompleted) {
+                    SharedPreferences.Editor editor = prefs.edit();
+                    editor.putBoolean("profile_setup_completed", true);
+                    editor.commit();
+                }
+                return;
+            }
+
+            if (setupCompleted) {
+                return;
+            }
+
+            // Show modern profile setup dialog on UI thread for new players
+            MIDlet.getMIDletInstance().runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    showModernProfileSetupDialog(context);
+                }
+            });
+        } catch (Throwable t) {
+            Log.e(TAG, "Error checking modern profile setup", t);
+        }
+    }
+
+    private static void showModernProfileSetupDialog(final Context context) {
+        try {
+            AlertDialog.Builder builder = new AlertDialog.Builder(context);
+            builder.setTitle("🧟 Survivor Profile Setup");
+            builder.setMessage("Welcome to Zombie Lane! Please set up your survivor profile:");
+
+            LinearLayout layout = new LinearLayout(context);
+            layout.setOrientation(LinearLayout.VERTICAL);
+            layout.setPadding(40, 20, 40, 20);
+
+            // Name Input
+            final EditText nameInput = new EditText(context);
+            nameInput.setHint("Survivor Name (e.g. Rick)");
+            nameInput.setSingleLine(true);
+            layout.addView(nameInput);
+
+            // Age Input
+            final EditText ageInput = new EditText(context);
+            ageInput.setHint("Age (e.g. 25)");
+            ageInput.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
+            ageInput.setSingleLine(true);
+            layout.addView(ageInput);
+
+            // Gender Selection
+            final android.widget.Spinner genderSpinner = new android.widget.Spinner(context);
+            String[] genders = new String[]{"Male", "Female", "Other / Undisclosed"};
+            android.widget.ArrayAdapter<String> adapter = new android.widget.ArrayAdapter<>(context, android.R.layout.simple_spinner_item, genders);
+            adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+            genderSpinner.setAdapter(adapter);
+            layout.addView(genderSpinner);
+
+            builder.setView(layout);
+
+            builder.setPositiveButton("Start Surviving!", new DialogInterface.OnClickListener() {
+                @Override
+                public void onClick(DialogInterface dialog, int which) {
+                    String name = nameInput.getText().toString().trim();
+                    String age = ageInput.getText().toString().trim();
+                    String gender = genderSpinner.getSelectedItem().toString();
+
+                    if (name.isEmpty()) {
+                        name = "Survivor";
+                    }
+
+                    // Save to SharedPreferences
+                    SharedPreferences prefs = context.getSharedPreferences("survivor_profile", 0);
+                    SharedPreferences.Editor editor = prefs.edit();
+                    editor.putBoolean("profile_setup_completed", true);
+                    editor.putString("player_name", name);
+                    editor.putString("player_age", age);
+                    editor.putString("player_gender", gender);
+                    editor.commit();
+
+                    // Update global username
+                    mName = name;
+                    saveUserName();
+
+                    Toast.makeText(context, "Welcome to Zombie Lane, " + name + "!", Toast.LENGTH_LONG).show();
+                    dialog.dismiss();
+                }
+            });
+
+            builder.setCancelable(false);
+            builder.create().show();
+        } catch (Throwable t) {
+            Log.e(TAG, "Failed to display profile setup dialog", t);
+        }
+    }
+
     private void initSounds() {
         AndroidAudioManager.initSounds(MIDlet.getMIDletInstance());
         AndroidAudioManager.loadSounds();
@@ -2978,6 +3088,7 @@ public class DCiDead extends DChocMIDlet implements ApplicationControl {
         }
         if (!this.m_appStarted) {
             initRateApp(DChocMIDlet.getInstance());
+            checkModernProfileSetup(DChocMIDlet.getInstance());
             IFAndroidHelper.getInstance().setCurrentActivity(this);
             if (IFAndroidHelper.getInstance().isWiFiAvailable()) {
                 IFAndroidHelper.getInstance().setCurrentActivity(this);

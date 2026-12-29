@@ -22,8 +22,16 @@ public class Time {
         return 1000 * j;
     }
 
+    /**
+     * Fix for 40,000+ hours timer bug on app restart:
+     * Guards against uninitialized (j <= 0) target timestamps.
+     */
     public static long getCoundownLeft(long j) {
-        return j - getTimestamp();
+        if (j <= 0) {
+            return 0;
+        }
+        long left = j - getTimestamp();
+        return left < 0 ? 0 : left;
     }
 
     public static long getDate(long j) {
@@ -46,8 +54,16 @@ public class Time {
         return getTimestamp() + j;
     }
 
+    /**
+     * Fix for 40,000+ hours elapsed time bug on app restart:
+     * Guards against uninitialized (j <= 0) timestamps.
+     */
     public static long getTimestampDelta(long j) {
-        return getTimestamp() - j;
+        if (j <= 0) {
+            return 0;
+        }
+        long delta = getTimestamp() - j;
+        return delta < 0 ? 0 : delta;
     }
 
     public static long toDays(long j) {

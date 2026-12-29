@@ -693,7 +693,8 @@ public final class HUDSlot extends HUDObject {
             }
         }
         if (this.mInAppProduct != null && this.mInAppProduct.getDchocId() == 8) {
-            this.adsAvailable = ((WindowMarket) WindowManager.getWindow(22)).flurryAdsAvailable;
+            WindowMarket windowMarket = (WindowMarket) WindowManager.getWindow(22);
+            this.adsAvailable = windowMarket != null && windowMarket.flurryAdsAvailable;
         }
         if (this.mInAppProduct != null && this.mInAppProduct.getDchocId() > 1 && this.mInAppProduct.getDchocId() < 8) {
             this.mSaleIcon = new HUDImage(ResourceIDs.ANM_ICON_50OFF);

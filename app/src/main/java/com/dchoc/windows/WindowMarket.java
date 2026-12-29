@@ -145,7 +145,6 @@ public class WindowMarket extends Window implements IPaymentListener {
         mMarketArea[4] = new HUDTouchArea(false, true, true, collisionBox, vector2, false);
         mMarketArea[5] = new HUDTouchArea(false, true, true, collisionBox, new Vector(), false);
         mMarketArea[6] = new HUDTouchArea(false, true, true, collisionBox, new Vector(), false);
-        populateFreeProducts();
         mConnectToAppstore = new HUDConnectToAppstore();
         mConnectToAppstore.setPosition(((collisionBox.getWidth() - mConnectToAppstore.getWidth()) / 2) + collisionBox.getX(), ((collisionBox.getHeight() - mConnectToAppstore.getHeight()) / 2) + collisionBox.getY());
         for (int i7 = 0; i7 < mMarketArea.length; i7++) {
